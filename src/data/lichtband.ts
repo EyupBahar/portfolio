@@ -95,6 +95,47 @@ function streue(bahnen: Arme[], punkte: number, bokeh: number, seed: number) {
   return { klein, gross };
 }
 
+/**
+ * Lichtfluss (Joker 2026-12-13 nachts, Referenz „Relay"-Standbilder: „ışık demeti bu şekilde aşağı doğru kaymalı"):
+ * EIN Band, das unter dem Hero rechts oben eintritt und sich als breiter, weicher Strom in Bögen die Startseite
+ * hinunter windet (rechts → links → rechts …). Feld 0..100 × 0..100 (viewBox, preserveAspectRatio="none") über
+ * die ganze Höhe von Kennzahlen bis Ablauf; Lichtband.astro legt es 138 % hoch ab −8 % an (Luft für die Parallaxe).
+ * Jeder Strang folgt denselben Wegpunkten mit senkrechten Tangenten (S-Bögen), versetzt um o · Breite – oben eng
+ * (scharfer Eintritt), nach unten immer breiter; die Breite schwingt je Strang leicht (Phase), so kreuzen sie sich.
+ */
+export interface Strang {
+  d: string;
+  kuehl: boolean;
+  alpha: string;
+  /** Strichstärke-Stufe 1–3, die Werte setzt das CSS je Schicht und Breite */
+  dicke: 1 | 2 | 3;
+}
+
+const FLUSS_WEG: Punkt[] = [[84, 0], [78, 8], [24, 26], [72, 44], [28, 62], [56, 82], [50, 100]];
+const FLUSS_BREITE = [1, 1.6, 5, 8, 11, 13, 14];
+
+function erzeugeFluss(anzahl: number, seed: number, streu: number): Strang[] {
+  const r = zufall(seed);
+  const out: Strang[] = [];
+  for (let i = 0; i < anzahl; i++) {
+    const o = (i / (anzahl - 1)) * 2 - 1; // −1 … 1 quer zum Fluss
+    const phase = r() * Math.PI * 2;
+    const p: Punkt[] = FLUSS_WEG.map(([x, y], k) => [
+      x + o * FLUSS_BREITE[k] * streu * (1 + 0.3 * Math.sin(k * 1.7 + phase)) + (r() - 0.5) * 1.5,
+      y,
+    ]);
+    let d = `M ${z(p[0][0])} ${z(p[0][1])}`;
+    for (let k = 1; k < p.length; k++) {
+      const [x0, y0] = p[k - 1];
+      const [x1, y1] = p[k];
+      const h = (y1 - y0) / 2;
+      d += ` C ${z(x0)} ${z(y0 + h)}, ${z(x1)} ${z(y1 - h)}, ${z(x1)} ${z(y1)}`;
+    }
+    out.push({ d, kuehl: i % 3 === 1, alpha: (0.5 + 0.5 * r()).toFixed(2), dicke: (1 + Math.floor(r() * 3)) as 1 | 2 | 3 });
+  }
+  return out;
+}
+
 const roh = erzeuge(40, 7);
 const streu = streue(roh, 46, 12, 11);
 
@@ -102,4 +143,11 @@ export const lichtband = {
   bahnen: roh.map(({ d, kuehl, stark, alpha }): Bahn => ({ d, kuehl, stark, alpha })),
   partikel: streu.klein,
   bokeh: streu.gross,
+};
+
+/** Drei Schichten desselben Flusses: weit und sehr unscharf, Schleier, feine Fäden (scharf nur oben) */
+export const lichtfluss = {
+  weich: erzeugeFluss(7, 31, 1),
+  schleier: erzeugeFluss(12, 37, 0.8),
+  faeden: erzeugeFluss(22, 41, 0.7),
 };

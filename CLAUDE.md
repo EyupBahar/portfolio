@@ -5,6 +5,23 @@ Wege zu GitHub, LinkedIn und Lebenslauf. Live unter eyupbahar.com.
 
 ## Stand
 
+2026-12-13 (nachts, nach dem Lichtfluss) — Commit + Push GitHub + Vercel-Prod (Joker „github ve vercel a gönder"):
+der Eintrag darunter (Lichtfluss) geht live, sein „Nicht committet, nicht deployt" ist damit erledigt. Gates vorher:
+`verify-build` grün (20 Routen 200, kein Überlauf 390/768/1440, Reduce, Render), GEO ok (`npm run geo` ohne
+Änderung + `verify-geo`), SEO 0 fail / 85 warn, Perf ok, Design 0, Security ok, `astro check` 0.
+2026-12-13 (nachts, nach dem Deploy) — Lichtfluss (Joker „ışık demeti alttaki section'lara da arka plan olarak
+animasyonla gelsin", Kontakt ausgenommen; danach mit zwei Relay-Standbildern „bu şekilde aşağı doğru kaymalı" →
+die zuerst gebauten Bänder je Fuge (`teil="fuge"`) sind ersetzt): EIN Strom `Lichtband teil="fluss"` (`lichtfluss`
+in `src/data/lichtband.ts`) im neuen `.lichtfluss-bereich` der `HomePage` (Kennzahlen … Ablauf), tritt rechts
+unter dem Hero scharf ein, windet sich weich und breiter werdend bis zum Ablauf; drei Schichten gleiten an der
+eigenen `view-timeline` verschieden schnell nach unten (nur transform), Reduce/ohne Scroll-Timeline still. Das
+unscharfe Nachleuchten (`teil="seite"`) ist entfernt; `--glass-grund` 0.85 → 0.9, hängt an `.lb--fluss`.
+`DESIGN.md` → Signatur 10. Gemessen (dist): `astro check` 0; Chromium 360–1920 × 600–1080 und WebKit
+390/1024×600/1440 mit/ohne Reduce kein Überlauf, 0 Konsolenfehler, Parallaxe läuft (Reduce 0), Ablauf klebt;
+Pixel-Kontrast aller Texte im Bereich Titel ≥ 3.41:1, Text ≥ 4.80:1 (DE; EN Titel ≥ 3.52:1, Text ≥ 4.80:1) – dafür Deckkraft gesenkt (vorher Titel
+1.9:1); Scroll-Probe Chrome ohne Bildausfälle; `verify-build` grün (20 Routen 200, kein Überlauf 390/768/1440,
+Reduce, Render), Design 0, Perf ok, Security ok. GEO unberührt (kein Text). Firefox nicht angesehen. Nicht
+committet, nicht deployt (der Commit 9951cae von 22:14 enthält das noch nicht).
 2026-12-13 (nachts, spät) — Commit + Push GitHub + Vercel-Prod (Joker „canliya github ve vercel a gönder"): der Eintrag
 darunter (Relay-Bewegungen, ganzer Satz; Zeitleiste nur noch Liste) geht live, sein „Nicht committet, nicht
 deployt" ist damit erledigt. Gates vorher: `verify-build` grün (20 Routen 200, kein Überlauf 390/768/1440, Reduce,
@@ -282,8 +299,11 @@ KI-Erfahrung im Lead und Kurzprofil (Angaben Joker), gleiche Punkte im CV.
 - Hero-Lichtband (`Lichtband.astro` + `src/data/lichtband.ts`, ersetzt die Lichtbahnen seit 2026-12-13 nachts): die
   Lage hängt an der Textspalte (`38ch`), der unteren Hero-Polsterung (`--section-y`), der Kennzahlen-Überlappung und
   dem Porträt. Wer eins davon oder die Generator-Werte ändert, misst die Kernlinien neu gegen Titel/Lead/Tasten/
-  Gesicht und den Textkontrast der ganzen Seite (Nachleuchten!), auch bei 1024×600 – `DESIGN.md` → Signatur 10.
-  `--glass-grund` unter den Glas-Flächen hält `--ink-soft` ≥ 4.5:1 über dem Nachleuchten.
+  Gesicht, auch bei 1024×600 – `DESIGN.md` → Signatur 10. Lichtfluss (`teil="fluss"`, in `HomePage` im
+  `.lichtfluss-bereich` = Kennzahlen … Ablauf): Deckkraft der Schichten und die Fäden-Mask sind Kontrastgrenzen
+  (Titel ≥ 3:1 über der hellsten Stelle) – wer Weg, Breite, Deckkraft, Mask oder die Sektionsfolge ändert, misst
+  den Pixel-Kontrast aller Texte im Bereich neu. `--glass-grund` (0.9) unter den Glas-Flächen hält `--ink-soft`
+  ≥ 4.5:1, sobald der Strom auf der Seite ist.
 - CSP verbietet `style="…"` und `define:vars`: Werte je Element nur über SVG-Attribute (auch Prozent), Klassen oder
   `:nth-child` (Stack 12n + k, Säulen bis 8 – bei mehr Startjahren Regeln ergänzen).
 - OG-Bilder: `npm run build && node scripts/og.mjs`, dann `/__og/og-{de,en}.html` bei 1200×630 fotografieren.
@@ -316,7 +336,7 @@ KI-Erfahrung im Lead und Kurzprofil (Angaben Joker), gleiche Punkte im CV.
 - CSP in `vercel.json` erlaubt nur `'self'` → `inlineStylesheets: 'never'`, `assetsInlineLimit: 0`.
 - Scroll-Timelines (Messspur, Vitrine, Zemin, Ablauf inkl. Punkt/Icons, Kontakt-Karte `--kontakt` – nur `entry`-Strecke,
   weil `cover` am Seitenende bei 1920×1080 nur ~55 % erreicht –, Anheften `--kontakt-yol` (Sprung `#kontakt` per
-  `scroll-margin-top` hinter das Anheften), Lichtband `scroll(root)` inkl. `licht-aus` und Nachleuchten): immer in `@supports (animation-timeline: view())` + `no-preference`,
+  `scroll-margin-top` hinter das Anheften), Lichtband `scroll(root)` inkl. `licht-aus`, Lichtfluss `--lb-fluss`): immer in `@supports (animation-timeline: view())` + `no-preference`,
   Longhands statt `animation`-Kurzform; nach Änderung in `dist/` prüfen (Lightning CSS 1.33 hält sie heil, Stand 2026-11-12).
   Feste Ebenen mit z-index < 0 → `body` ohne eigenen Grund lassen (Grund kommt von `html`).
 
@@ -325,7 +345,7 @@ KI-Erfahrung im Lead und Kurzprofil (Angaben Joker), gleiche Punkte im CV.
 | Pfad | Inhalt |
 |---|---|
 | `src/pages/` | `index`, `projekte/index` (alle Projekte), `projekte/[slug]`, `datenschutz`, `404` (DE) · `en/index`, `en/projects/index`, `en/projects/[slug]`, `en/privacy` |
-| `src/components/` | Header, Footer, Hero (Porträt + Fugen-Raster + Titel mit Serif-Akzent + Lichtband + HeroKarte ≥ 1280 px), Lichtband (`teil` hero/seite), Akzent (kursives Wort in Überschriften), Kennzahlen (Dashboard-Kacheln + Diagramme Stationen/Startjahr), Facts (+ KantonBern = Standort-Karte), Focus, Stack (Laufband + Lichtlauf), ProjectSlider (Startseite, + ProjektZeitleiste), ProjectsPage → ProjectList/ProjectRow (+ DeviceFrames, Showreel = Vitrine; /projekte/), Reveal (Reveal-Skript), Process, Contact (CTA + Kanäle, ein Panel), Messspur (Skala/Segment/Protokoll), CasePage, LegalPage; Reihenfolge + Messfeld in `HomePage` |
+| `src/components/` | Header, Footer, Hero (Porträt + Fugen-Raster + Titel mit Serif-Akzent + Lichtband + HeroKarte ≥ 1280 px), Lichtband (`teil` hero/fluss), Akzent (kursives Wort in Überschriften), Kennzahlen (Dashboard-Kacheln + Diagramme Stationen/Startjahr), Facts (+ KantonBern = Standort-Karte), Focus, Stack (Laufband + Lichtlauf), ProjectSlider (Startseite, + ProjektZeitleiste), ProjectsPage → ProjectList/ProjectRow (+ DeviceFrames, Showreel = Vitrine; /projekte/), Reveal (Reveal-Skript), Process, Contact (CTA + Kanäle, ein Panel), Messspur (Skala/Segment/Protokoll), CasePage, LegalPage; Reihenfolge + Messfeld + `.lichtfluss-bereich` in `HomePage` |
 | `src/data/` | `profile.ts` (Name, E-Mail, Links, CV-Pfade), `portrait.ts` (Glob auf `assets/portrait.*`), `stack.ts`, `focus.ts`, `process.ts`, `stats.ts` (Kennzahlen, Quellen im Kopf), `stationen.ts` (Stationen seit 2021 aus dem Lebenslauf), `lichtband.ts` (Generator des Lichtbands) – einzige Quellen, auch für GEO |
 | `src/icons/` | eigene Icons (location, now, frontend, backend, sprache, pdf, webseite, mobile-applikation, monitor, implementierung, testen, ki) + kanonisches email + Gemini-Logo (`gemini`, devicon MIT, Original-Farben); Originale `docs/icons-original/` |
 | `scripts/geo.mjs` | erzeugt `public/llms*.txt` + `.md`-Spiegel (Startseite = `startseite.md`, nie `index.md`; Projekte-Seite = `projekte.md` / `en/projects.md`); leert Projekt-Spiegel vorher |

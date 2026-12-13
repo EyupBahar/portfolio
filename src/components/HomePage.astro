@@ -52,17 +52,21 @@ const featured = (await getCollection('projects', (p) => p.id.startsWith(`${lang
   <!-- Messfeld + Messspur (futuristic-design, Joker 2026-11-12; DESIGN.md → Signatur 7): die Seite ist ein
        Messfeld – Spaltenlinien des Hero-Rasters laufen fest hinter allen Sektionen, unten die Skala. -->
   <div class="messfeld" aria-hidden="true"></div>
-  <!-- Nachleuchten des Lichtbands (Joker 2026-12-13, Referenz „Relay"; DESIGN.md → Signatur 10): fixiert hinter
-       der ganzen Seite, erscheint erst beim Scrollen – nur mit Scroll-Timeline und ohne Reduce. -->
-  <Lichtband teil="seite" />
   <Messspur teil="schiene" />
   <Hero lang={lang} />
-  <Kennzahlen lang={lang} />
-  <Facts lang={lang} />
-  <Focus lang={lang} />
-  <Stack lang={lang} />
-  <ProjectSlider lang={lang} items={featured} />
-  <Process lang={lang} />
+  <!-- Lichtfluss (Joker 2026-12-13 nachts, Referenz „Relay"; DESIGN.md → Signatur 10): ein Band tritt unter dem
+       Hero ein und windet sich hinter Kennzahlen … Ablauf hinunter, beim Scrollen rutscht es nach unten. Der Kasten
+       gibt ihm die Höhe (position: relative); kein transform/overflow hier – Messspur-Segmente sind fixed, der
+       Ablauf klebt. Vor dem Kontakt erlischt es, dort ist die Lime-Karte das Licht. -->
+  <div class="lichtfluss-bereich">
+    <Lichtband teil="fluss" />
+    <Kennzahlen lang={lang} />
+    <Facts lang={lang} />
+    <Focus lang={lang} />
+    <Stack lang={lang} />
+    <ProjectSlider lang={lang} items={featured} />
+    <Process lang={lang} />
+  </div>
   <Contact lang={lang} />
 </BaseLayout>
 
@@ -110,4 +114,6 @@ const featured = (await getCollection('projects', (p) => p.id.startsWith(`${lang
     }
   }
   @keyframes messfeld-ein { from { opacity: 0; } to { opacity: 1; } }
+
+  .lichtfluss-bereich { position: relative; }
 </style>

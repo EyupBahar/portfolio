@@ -133,16 +133,14 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
   .zeiger { display: none; }
 }
 
-/* Lichtband unter Glas (Joker 2026-12-13): wo das Nachleuchten der Startseite läuft (Lichtband.astro, nur mit
- * Scroll-Timeline und ohne Reduce), bekommen Glasflächen einen fast deckenden Grund in Seitenfarbe
- * (--glass-grund; genutzt von .panel, Focus-Karten, Stack-Panel). Über reinem Grund sieht das Glas gleich aus;
- * das Leuchten (und das Messfeld) scheint nur noch schwach durch. Ohne ihn fiel --ink-soft auf den
- * Focus-Karten auf 3.45:1 (gemessen 1440); die knappste Glasstelle liegt ohne Leuchten schon bei 4.7:1. */
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    :root:has(.lb--seite) { --glass-grund: rgb(14 16 13 / 0.85); }
-  }
-}
+/* Lichtband unter Glas (Joker 2026-12-13): wo der Lichtfluss der Startseite läuft (Lichtband.astro teil="fluss",
+ * seit 2026-12-13 nachts statt des Nachleuchtens; auch mit Reduce/ohne Scroll-Timeline, dann still),
+ * bekommen Glasflächen einen fast deckenden Grund in Seitenfarbe (--glass-grund; genutzt von .panel,
+ * Focus-Karten, Stack-Panel). Über reinem Grund sieht das Glas gleich aus; das Leuchten (und das Messfeld)
+ * scheint nur noch schwach durch. Ohne ihn fiel --ink-soft auf den Focus-Karten unter dem Nachleuchten auf
+ * 3.45:1 (gemessen 1440); die knappste Glasstelle liegt ohne Leuchten schon bei 4.7:1. 0.9 statt 0.85 seit dem
+ * Lichtfluss: Etiketten der Kennzahlen/Kurzprofil-Panels lagen bei 0.85 über dem Strom bei 4.1–4.3:1. */
+:root:has(.lb--fluss) { --glass-grund: rgb(14 16 13 / 0.9); }
 
 /* Sektionen der Startseite: gleicher Abstand nach unten, gleiche Überschrift.
  * Überschrift seit 2026-12-13 (Joker, Referenz „Relay") gross im Satzbild, Grotesk 500 eng gesetzt, ein Wort

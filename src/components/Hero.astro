@@ -24,8 +24,8 @@
  * fächert nach oben rechts (unter dem Gesicht durch) und nach unten rechts (hinter die Kennzahlen) auf.
  * Bahnen, Glow und Partikel: Lichtband.astro + src/data/lichtband.ts; hier nur Lage, Maske und Lade-Wisch.
  * Beim Laden öffnet sich einmal ein Fenster von oben rechts her (`.hero__wisch`), die Bahnen stehen darin
- * still; danach leuchtet der Scheitel auf. Beim Scrollen gleitet das Band leicht und erlischt, während das
- * Nachleuchten der Seite (Lichtband teil="seite", HomePage) übernimmt. Unter Reduce steht alles still.
+ * still; danach leuchtet der Scheitel auf. Beim Scrollen gleitet das Band leicht und erlischt; weiter unten
+ * übernimmt der Lichtfluss (Lichtband teil="fluss", HomePage). Unter Reduce steht alles still.
  */
 import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
@@ -418,8 +418,8 @@ const rolleVor = rolle && rolle.vor && !/\s$/.test(rolle.vor) ? `${rolle.vor}­`
     .hero__feld { left: 3rem; }
   }
 
-  /* Beim Scrollen erlischt das scharfe Band, während das Nachleuchten der Seite (HomePage) einblendet –
-   * gleicher Bereich 30 → 100svh. Nur opacity; das Gleiten der Bahnen steckt in Lichtband.astro. */
+  /* Beim Scrollen erlischt das scharfe Band (30 → 100svh); weiter unten trägt der Lichtfluss das Licht
+   * hinunter (HomePage). Nur opacity; das Gleiten der Bahnen steckt in Lichtband.astro. */
   @supports (animation-timeline: scroll()) {
     @media (prefers-reduced-motion: no-preference) {
       .hero__licht {

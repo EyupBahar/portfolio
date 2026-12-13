@@ -7,18 +7,23 @@
  *   zwei statische Glow-Kopien derselben Kurven (breiter Strich + filter: blur), ein radiales Leuchten im
  *   Scheitel, Partikel (scharf und Bokeh). Füllt seinen Kasten; Lage, Maske und Lade-Wisch setzt Hero.astro.
  *   Beim Scrollen gleiten Kern-Gruppen und Partikel leicht gegeneinander (nur transform).
- * teil="seite" – das Nachleuchten: dieselben Bahnen breit und stark unscharf, fixiert hinter der ganzen Seite
- *   (z-index −2, hinter dem Messfeld). Erscheint erst beim Scrollen (30 → 100svh), driftet über die Seitenlänge.
- *   Nur mit Scroll-Timeline und ohne Reduce – sonst gar nicht da (ein stehendes Leuchten ohne Bezug wäre nur
- *   Dekor über dem Text). Panels decken es ab (global.css → „Lichtband unter Panels"), Lime-Karte ist opak.
+ * teil="fluss" – der Lichtfluss der Startseite (Joker 2026-12-13 nachts, Referenz „Relay"-Standbilder: „ışık
+ *   demeti bu şekilde aşağı doğru kaymalı"; ersetzt das Nachleuchten hinter der Seite und kurz danach die Bänder in
+ *   den Fugen). Ein Band tritt unter dem Hero rechts oben ein und windet sich in Bögen bis zum Ablauf hinunter
+ *   (`lichtfluss` in src/data/lichtband.ts). HomePage legt es in `.lichtfluss-bereich` (Kennzahlen … Ablauf), es
+ *   füllt diesen Kasten absolut auf z −1 (über dem Messfeld, unter allem Inhalt), oben/unten per Mask weich.
+ *   Drei Schichten: weit + sehr unscharf, Schleier, feine Fäden (die Fäden nur oben kräftig – scharf ist das Licht
+ *   nur, wo es aus dem Hero kommt). Beim Scrollen gleiten die Schichten verschieden schnell nach unten (eigene
+ *   view-timeline, nur transform): das Licht rutscht hinter dem Inhalt hinab, die Fäden am schnellsten (vorn), der
+ *   weiche Grund am langsamsten (hinten). Reduce/ohne Scroll-Timeline: still. Panels decken es (`--glass-grund`).
  *
  * Blur ist hier bewusst erlaubt (DESIGN.md → Ausnahmen): nur als statische Ebene, animiert werden ausschliesslich
  * transform und opacity. Werte als SVG-Attribute – die CSP erlaubt kein style="".
  */
-import { lichtband } from '../data/lichtband';
+import { lichtband, lichtfluss } from '../data/lichtband';
 
 interface Props {
-  teil: 'hero' | 'seite';
+  teil: 'hero' | 'fluss';
 }
 
 const { teil } = Astro.props;
@@ -29,8 +34,12 @@ const strich = (kuehl: boolean) => `url(#${id(kuehl ? 'kuehl' : 'lime')})`;
 /* Glow-Kopien brauchen nicht jede Linie: weit = die kräftigen, nah = jede zweite */
 const weit = bahnen.filter((b) => b.stark);
 const nah = bahnen.filter((_, i) => i % 2 === 0);
-/* Seite: jede dritte Bahn reicht für das Nachleuchten */
-const seite = bahnen.filter((_, i) => i % 3 === 0);
+/* Fluss: die drei Schichten in der Reihenfolge von hinten nach vorn */
+const schichten = [
+  { name: 'weich', straenge: lichtfluss.weich },
+  { name: 'schleier', straenge: lichtfluss.schleier },
+  { name: 'faeden', straenge: lichtfluss.faeden },
+] as const;
 ---
 
 {teil === 'hero' ? (
@@ -73,24 +82,18 @@ const seite = bahnen.filter((_, i) => i % 3 === 0);
     </svg>
   </div>
 ) : (
-  <div class="lb lb--seite" aria-hidden="true">
-    <div class="lb__drift">
-      <svg class="lb__ebene lb__glow lb__glow--seite" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
-        <defs>
-          <linearGradient id={id('lime')} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="0">
-            <stop class="lb__stop lb__stop--lime" offset="0" />
-            <stop class="lb__stop lb__stop--lime lb__stop--80" offset="0.45" />
-            <stop class="lb__stop lb__stop--tinte" offset="1" />
-          </linearGradient>
-          <linearGradient id={id('kuehl')} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="0">
-            <stop class="lb__stop lb__stop--lime" offset="0" />
-            <stop class="lb__stop lb__stop--kuehl lb__stop--85" offset="0.4" />
-            <stop class="lb__stop lb__stop--kuehl lb__stop--10" offset="1" />
-          </linearGradient>
-        </defs>
-        {seite.map((b) => <path d={b.d} stroke={strich(b.kuehl)} opacity={b.alpha} />)}
-      </svg>
-    </div>
+  <div class="lb lb--fluss" aria-hidden="true">
+    {schichten.map(({ name, straenge }) => (
+      <div class={`lb__huelle lb__huelle--${name}`}>
+        <div class={`lb__schicht lb__schicht--${name}`}>
+          <svg class="lb__ebene" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+            {straenge.map((st) => (
+              <path d={st.d} opacity={st.alpha} class:list={[`d${st.dicke}`, { kuehl: st.kuehl }]} />
+            ))}
+          </svg>
+        </div>
+      </div>
+    ))}
   </div>
 )}
 
@@ -188,9 +191,9 @@ const seite = bahnen.filter((_, i) => i % 3 === 0);
    * die Glow-Kopien bleiben stehen, grössere Wege trennten Kern und Glow sichtbar. */
   @supports (animation-timeline: scroll()) {
     @media (prefers-reduced-motion: no-preference) {
-      .lb__gruppe,
-      .lb__punkte,
-      .lb__bokeh {
+      .lb--hero .lb__gruppe,
+      .lb--hero .lb__punkte,
+      .lb--hero .lb__bokeh {
         animation-duration: 1ms;
         animation-timing-function: linear;
         animation-fill-mode: both;
@@ -198,10 +201,10 @@ const seite = bahnen.filter((_, i) => i % 3 === 0);
         animation-range: 0 100svh;
       }
       .lb__gruppe { transform-box: view-box; }
-      .lb__gruppe--0 { animation-name: lb-gruppe-a; }
-      .lb__gruppe--1 { animation-name: lb-gruppe-b; }
-      .lb__punkte { animation-name: lb-punkte; }
-      .lb__bokeh { animation-name: lb-bokeh; }
+      .lb--hero .lb__gruppe--0 { animation-name: lb-gruppe-a; }
+      .lb--hero .lb__gruppe--1 { animation-name: lb-gruppe-b; }
+      .lb--hero .lb__punkte { animation-name: lb-punkte; }
+      .lb--hero .lb__bokeh { animation-name: lb-bokeh; }
       @keyframes lb-gruppe-a { to { transform: translate(-0.6px, 0.9px); } }
       @keyframes lb-gruppe-b { to { transform: translate(0.6px, 0.5px); } }
       @keyframes lb-punkte { to { transform: translate(-1.5%, 3%); } }
@@ -209,51 +212,95 @@ const seite = bahnen.filter((_, i) => i % 3 === 0);
     }
   }
 
-  /* — Seite: Nachleuchten — standardmässig nicht da (Reduce, ohne Scroll-Timeline) */
-  .lb--seite { display: none; }
-  .lb__glow--seite path { stroke-width: 12; }
+  /* — Fluss: füllt .lichtfluss-bereich (HomePage, position: relative). overflow: die Schichten sind höher als der
+   * Kasten und gleiten – ohne Schnitt verlängerten sie die Seite. Mask oben: das Licht taucht unter dem Hero auf
+   * (dort läuft das scharfe Band aus), unten: es erlischt vor dem Kontakt (dort ist die Lime-Karte das Licht). */
+  .lb--fluss {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 4%, #000 86%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 4%, #000 86%, transparent);
+  }
+  .lb__huelle {
+    position: absolute;
+    inset: 0;
+  }
+  /* Fäden nur oben kräftig (Eintritt aus dem Hero), weiter unten ein Hauch – darunter trägt der weiche Strom.
+   * Wo ein Faden einen Schleier kreuzt, liegt die hellste Stelle unter einem Titel (gemessen): nicht anheben */
+  .lb__huelle--faeden {
+    -webkit-mask-image: linear-gradient(to bottom, #000 0 12%, rgb(0 0 0 / 0.15) 30%);
+    mask-image: linear-gradient(to bottom, #000 0 12%, rgb(0 0 0 / 0.15) 30%);
+  }
+  /* 138 % hoch ab −8 %: Luft, damit die Parallaxe (bis +22 %) nirgends eine Kante zeigt */
+  .lb__schicht {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -8%;
+    height: 138%;
+  }
+  .lb--fluss path {
+    stroke: var(--accent);
+    stroke-linecap: round;
+  }
+  .lb--fluss path.kuehl { stroke: var(--lb-kuehl); }
 
-  @supports (animation-timeline: scroll()) {
+  /* Deckkraft weich/schleier = Kontrastgrenze: Titel in --ink brauchen über der hellsten Stelle ≥ 3:1
+   * (bei 0.3/0.38 nur 1.9:1) – wer sie hebt, misst den Pixel-Kontrast aller Texte im Bereich neu */
+  .lb__schicht--weich svg {
+    opacity: 0.21;
+    filter: blur(48px);
+  }
+  .lb__schicht--weich .d1 { stroke-width: 90px; }
+  .lb__schicht--weich .d2 { stroke-width: 125px; }
+  .lb__schicht--weich .d3 { stroke-width: 160px; }
+  .lb__schicht--schleier svg {
+    opacity: 0.24;
+    filter: blur(14px);
+  }
+  .lb__schicht--schleier .d1 { stroke-width: 14px; }
+  .lb__schicht--schleier .d2 { stroke-width: 22px; }
+  .lb__schicht--schleier .d3 { stroke-width: 32px; }
+  .lb__schicht--faeden svg { opacity: 0.75; }
+  .lb__schicht--faeden .d1 { stroke-width: 1px; }
+  .lb__schicht--faeden .d2 { stroke-width: 1.25px; }
+  .lb__schicht--faeden .d3 { stroke-width: 1.6px; }
+  @media (max-width: 767px) {
+    .lb__schicht--weich svg { filter: blur(28px); }
+    .lb__schicht--weich .d1 { stroke-width: 40px; }
+    .lb__schicht--weich .d2 { stroke-width: 56px; }
+    .lb__schicht--weich .d3 { stroke-width: 72px; }
+    .lb__schicht--schleier svg { filter: blur(8px); }
+    .lb__schicht--schleier .d1 { stroke-width: 7px; }
+    .lb__schicht--schleier .d2 { stroke-width: 11px; }
+    .lb__schicht--schleier .d3 { stroke-width: 16px; }
+  }
+
+  /* Aufwärts scrollen = Inhalt steigt, das Licht gleitet langsamer mit und rutscht damit sichtbar nach unten.
+   * cover 0 % (Kasten-Oberkante am unteren Bildrand) → 100 % (Unterkante am oberen): +12/+17/+22 % der Schicht –
+   * hinten langsam, vorn schnell (Tiefe). */
+  @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
-      .lb--seite {
-        display: block;
-        position: fixed;
-        z-index: -2;
-        inset: 0;
-        overflow: hidden;
-        animation-name: lb-seite-ein;
+      .lb--fluss {
+        view-timeline-name: --lb-fluss;
+        view-timeline-axis: block;
+      }
+      .lb__schicht {
         animation-duration: 1ms;
         animation-timing-function: linear;
         animation-fill-mode: both;
-        animation-timeline: scroll(root);
-        animation-range: 30svh 100svh;
+        animation-timeline: --lb-fluss;
+        animation-range: cover 0% cover 100%;
+        will-change: transform;
       }
-      /* Feld grösser als das Fenster, damit Drift und Drehung keine Kante zeigen */
-      .lb__drift {
-        position: absolute;
-        inset: -12% -16% -12% -8%;
-        /* zweite Spur: zum Seitenende (Kontakt-Karte, Fusszeile) erlischt das Nachleuchten wieder – die
-         * Lime-Karte ist dort das Licht; die Fussnoten in --ink-soft fielen sonst auf 3.5:1 (gemessen 1024×600) */
-        animation-name: lb-seite-drift, lb-seite-aus;
-        animation-duration: 1ms, 1ms;
-        animation-timing-function: linear, linear;
-        animation-fill-mode: both, both;
-        animation-timeline: scroll(root), scroll(root);
-        animation-range: 0% 100%, calc(100% - 120svh) calc(100% - 20svh);
-      }
-      /* Der Scheitel bleibt im Nachleuchten dunkel: dort liegen alle Bahnen übereinander, das war die hellste
-       * Stelle (Fussnoten-Ziffern in --ink-soft fielen auf 3.5:1, gemessen 768). Nur die Arme leuchten. */
-      .lb__glow--seite {
-        filter: blur(20px);
-        -webkit-mask-image: linear-gradient(to right, transparent 6%, #000 34%);
-        mask-image: linear-gradient(to right, transparent 6%, #000 34%);
-      }
-      @keyframes lb-seite-ein { from { opacity: 0; } to { opacity: 0.3; } }
-      @keyframes lb-seite-aus { to { opacity: 0; } }
-      @keyframes lb-seite-drift {
-        from { transform: translate(0, 0) rotate(0deg); }
-        to { transform: translate(-4%, 10%) rotate(-5deg); }
-      }
+      .lb__schicht--weich { animation-name: lb-fluss-weich; }
+      .lb__schicht--schleier { animation-name: lb-fluss-schleier; }
+      .lb__schicht--faeden { animation-name: lb-fluss-faeden; }
+      @keyframes lb-fluss-weich { to { transform: translateY(12%); } }
+      @keyframes lb-fluss-schleier { to { transform: translateY(17%); } }
+      @keyframes lb-fluss-faeden { to { transform: translateY(22%); } }
     }
   }
 
