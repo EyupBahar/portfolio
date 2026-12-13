@@ -17,18 +17,29 @@
  * der einzige angeheftete Moment); bei entry 100 % ist die Karte pixelgleich mit der statischen. Fokus im Panel
  * schaltet alle Animationen ab – Tab landet nie auf einem halb durchsichtigen Link. Reduce oder ohne
  * Scroll-Timeline (Firefox, ältere Safari): statische Karte wie bisher, keine Kachel.
+ * Anheften (Joker 2026-12-13 abends, „uçuş yok, sabitlenme var" – ersetzt „keine Anheftung" oben): ab 64rem
+ * Breite und 40rem Höhe bleibt die fertige Karte kurz stehen (position: sticky in .contact__yol, 70svh Weg);
+ * währenddessen weitet sich der Lime-Grund auf die ganze Fensterbreite und wieder zurück, und der Satz wird
+ * Wort für Wort scharf (eine unscharfe Kopie, aria-hidden, blendet aus; das scharfe Wort blendet ein). Am Ende
+ * steht die Karte wie statisch. Darunter (Handy, Tablet, niedrige Fenster) bleibt es beim Eintritt oben.
  */
 import { Icon } from 'astro-icon/components';
 import { t, anchors, type Lang } from '../i18n/ui';
 import Messspur from './Messspur.astro';
 import { profile } from '../data/profile';
 import Akzent from './Akzent.astro';
+import { akzent } from '../i18n/akzent';
 
 interface Props {
   lang: Lang;
 }
 
 const { lang } = Astro.props;
+
+/* Satz Wort für Wort (für das Scharfwerden beim Anheften); das Akzentwort aus akzent.ts kursiv – gleiche
+ * Ausgabe wie Akzent.astro, nur je Wort ein span (der Text bleibt derselbe). */
+const satz = t(lang, 'contact.headline');
+const woerter = satz.split(' ').map((w) => ({ w, akzent: w === akzent[lang]['contact.headline'] }));
 
 const channels = [
   { icon: 'email', label: t(lang, 'contact.email'), value: profile.email, href: `mailto:${profile.email}`, kind: 'mail' },
@@ -44,9 +55,17 @@ const channels = [
   <div class="container contact__rahmen">
     <h2 class="section-title" id="contact-title"><Akzent lang={lang} k="contact.title" /></h2>
 
+    <div class="contact__yol">
     <div class="panel contact__panel">
       <span class="contact__kachel" aria-hidden="true"><Icon name="email" /></span>
-      <p class="contact__headline"><Akzent lang={lang} k="contact.headline" /></p>
+      <div class="contact__satz">
+        <p class="contact__headline">
+          {woerter.map((x, i) => <>{i > 0 && ' '}<span class="contact__wort">{x.akzent ? <em class="akzent">{x.w}</em> : x.w}</span></>)}
+        </p>
+        <p class="contact__headline contact__headline--weich" aria-hidden="true">
+          {woerter.map((x, i) => <>{i > 0 && ' '}<span class="contact__wort">{x.akzent ? <em class="akzent">{x.w}</em> : x.w}</span></>)}
+        </p>
+      </div>
 
       <div class="contact__mitte">
         <p class="contact__lead">{t(lang, 'contact.lead')}</p>
@@ -74,6 +93,7 @@ const channels = [
           <span class="contact__value">{profile.region[lang]}</span>
         </li>
       </ul>
+    </div>
     </div>
   </div>
   <!-- Messprotokoll: die Messspur landet hier (DESIGN.md → Signatur 7) -->
@@ -109,6 +129,9 @@ const channels = [
     letter-spacing: -0.035em;
   }
   .contact__headline :global(.akzent) { font-size: 1.12em; }
+  /* Satz-Rahmen: Gridzelle für den Satz und seine unscharfe Kopie (die gibt es nur beim Anheften, unten) */
+  .contact__satz { position: relative; }
+  .contact__headline--weich { display: none; }
 
   /* Die gefüllte Taste auf Lime: dunkel gefüllt, Schrift Lime; Hover kehrt wie im Block um */
   .contact__panel a.db-btn { --db-b: var(--accent-ink); --db-fg: var(--accent); }
@@ -326,6 +349,113 @@ const channels = [
       }
     }
   }
+
+  /* — Anheften (Joker 2026-12-13 abends, „uçuş yok, sabitlenme var") — nur ab 64rem × 40rem (wie die
+   * Ablauf-Szene): darunter ist die Karte fast so breit wie das Fenster bzw. höher als der Platz.
+   * Die Karte (sticky) steht bei top = 90svh − K: ihr Boden liegt dann ≥ 10svh − (K − Höhe) über dem Fensterrand.
+   * K ≥ Kartenhöhe, gemessen 2026-12-13: 1024–1279 px 489–513 px → K 34rem; ab 1280 px 369–402 px → K 27rem.
+   * So ist die Karte beim Anheften schon ganz im Bild (Eintritt fertig, entry 100 %), und das Ende des
+   * Anheftens ist immer erreichbar: nach der Karte folgen 345–435 px (Protokoll, Fusszeile) ≥ K + 10svh −
+   * Kartenhöhe bis 3270 px Fensterhöhe – die Seite endet nie mitten in der Bewegung.
+   * Weg: .contact__yol bekommt 70svh Leerlauf nach der Karte; ihre Timeline --kontakt-yol (cover) misst ab
+   * „Oberkante am unteren Rand", das Anheften beginnt also bei cover (10svh + K) und dauert 70svh.
+   *   0–25 %  der Lime-Grund weitet sich auf die volle Fensterbreite (scale – die Eintritts-Animation hält
+   *           transform, beide setzen sich zusammen), 75–100 % zurück auf Kartenbreite.
+   *   Wort 1  14–40 %, Wort 2 31–57 %: die unscharfe Kopie blendet aus, das scharfe Wort ein und rückt 0.2em
+   *           nach links an seinen Platz. Vorher steht der Satz unscharf (die Kopie kommt mit dem Eintritt).
+   * Die volle Breite ragt über die Sektion hinaus → .contact schneidet seitlich ab (overflow-x: clip, kein
+   * Scroll-Container – sticky bleibt intakt; ohne clip-Unterstützung gibt es keine Scroll-Timeline, also auch
+   * diesen Pfad nicht). */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) and (width >= 64rem) and (height >= 40rem) {
+      /* Sprung #kontakt (Kopfzeile, Messspur): landet 3svh nach dem Anheften, also im Endzustand mit der Karte
+       * ganz im Bild – sonst stünde man mitten im Anheften (Satz halb unscharf). Ziel = Sektionsoberkante;
+       * Strecke bis .contact__yol = Titelblock (gleiche Werte wie .section-title in global.css, eine Zeile;
+       * gemessen 1024–2560 px: Formel = Lage ±0.04 px), 5rem = scroll-padding-top von html. */
+      .contact {
+        --kontakt-k: 34rem;
+        --kontakt-titel: calc(var(--step-2) * 1.08 + clamp(0.85rem, 0.7rem + 0.5vw, 1.25rem) + 1px + clamp(1.5rem, 1.2rem + 1.2vw, 2.5rem));
+        overflow-x: clip;
+        scroll-margin-top: calc(17svh - var(--kontakt-k) - var(--kontakt-titel) - 5rem);
+      }
+      /* Ohne clip gäbe es hier auch keine Scroll-Timeline – nur der Vollständigkeit halber. */
+      @supports not (overflow: clip) {
+        .contact { overflow-x: hidden; }
+      }
+      .contact__yol {
+        view-timeline-name: --kontakt-yol;
+        view-timeline-axis: block;
+      }
+      .contact__yol::after {
+        content: '';
+        display: block;
+        height: 70svh;
+      }
+      .contact__panel {
+        position: sticky;
+        top: calc(90svh - var(--kontakt-k));
+      }
+      .contact__panel::before {
+        --voll-sx: tan(atan2(100vw, 100cqi));
+        animation-name: kontakt-grund, kontakt-breit;
+        animation-duration: 1ms, 1ms;
+        animation-timing-function: linear, linear;
+        animation-fill-mode: both, both;
+        animation-timeline: --kontakt, --kontakt-yol;
+        animation-range-start: entry 25%, cover calc(10svh + var(--kontakt-k));
+        animation-range-end: entry 70%, cover calc(80svh + var(--kontakt-k));
+      }
+
+      .contact__wort { display: inline-block; }
+      .contact__headline--weich {
+        display: block;
+        position: absolute;
+        inset: 0;
+        filter: blur(0.14em);
+        pointer-events: none;
+      }
+      .contact__headline--weich .contact__wort {
+        opacity: 0;
+        animation-name: wort-weg;
+      }
+      .contact__headline:not(.contact__headline--weich) .contact__wort { animation-name: wort-scharf; }
+      .contact__headline .contact__wort {
+        animation-duration: 1ms;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --kontakt-yol;
+        animation-range-start: cover calc(19.8svh + var(--kontakt-k));
+        animation-range-end: cover calc(38svh + var(--kontakt-k));
+      }
+      .contact__headline .contact__wort:nth-child(n + 2) {
+        animation-range-start: cover calc(31.7svh + var(--kontakt-k));
+        animation-range-end: cover calc(49.9svh + var(--kontakt-k));
+      }
+
+      .contact__panel:focus-within .contact__headline .contact__wort,
+      .contact__panel:focus-within::before {
+        animation-name: none;
+      }
+    }
+    @media (prefers-reduced-motion: no-preference) and (width >= 80rem) and (height >= 40rem) {
+      .contact { --kontakt-k: 27rem; }
+    }
+  }
+
+  /* Fensterbreite / Kartenbreite als Zahl (Anheften: volle Breite); registriert wie --kachel-sx */
+  @property --voll-sx {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 1;
+  }
+  @keyframes kontakt-breit {
+    from { scale: 1 1; }
+    25% { scale: var(--voll-sx) 1; }
+    75% { scale: var(--voll-sx) 1; }
+    to { scale: 1 1; }
+  }
+  @keyframes wort-scharf { from { opacity: 0; translate: 0.2em 0; } }
+  @keyframes wort-weg { from { opacity: 1; } to { opacity: 0; } }
 
   /* Kachelbreite / Kartenbreite als Zahl (gesetzt am ::before, nur im bewegten Pfad). Registriert, damit
    * der cqi-Ausdruck am ::before zu einer Zahl gerechnet wird; Startwert ≈ 72/1400 für den Notfall. */

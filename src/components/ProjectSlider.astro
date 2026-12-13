@@ -25,6 +25,7 @@ import type { CollectionEntry } from 'astro:content';
 import Messspur from './Messspur.astro';
 import { t, routes, anchors, type Lang } from '../i18n/ui';
 import Akzent from './Akzent.astro';
+import ProjektZeitleiste from './ProjektZeitleiste.astro';
 
 interface Props {
   lang: Lang;
@@ -138,6 +139,9 @@ const slides = items.map((p, i) => {
         )}
       </div>
     )}
+
+    <!-- Zeitleiste aller Fallstudien (Joker 2026-12-13, Daten-Animationen) -->
+    <ProjektZeitleiste lang={lang} />
 
     <a class="db-btn db-btn--cizgi ps__alle" href={routes.projects[lang]}>
       <span class="db-btn__label">{t(lang, 'projects.all')}</span>

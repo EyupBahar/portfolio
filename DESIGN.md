@@ -15,16 +15,29 @@ gefüllte Schlusskarte (Kontakt), feine Lichtbahnen im Hero. Nach Hausregeln ang
 Eyebrows, kein Glow/Blur, keine Pillen. Krom-Titel, Bogen und Stern sind entfallen. Sektionen, Texte, JS
 unverändert. **Wo ältere Einträge unten „Stahlblau" sagen, ist heute `--accent` = Lime gemeint.**
 
+**Relay-Bewegungen, ganzer Satz (Joker 2026-12-13 nachts, 11 Standbilder der Referenz; Plan
+`~/.claude/plans/cosmic-gathering-flask-of-b9890a97-c04d-43e8-bc96-dbfc2432719e.md`):** Joker wählte alle vier
+Gruppen – Lichtband mit Glow (Signatur 10, „esnesin, Relay gibi" – bewusste Ausnahme zu „kein Glow/Blur", siehe
+unten), Hero-Karte unter dem Porträt + Zeiger-Ring (Signatur 10), Lime-Karte mit Anheften (Signatur 10, „uçuş yok,
+sabitlenme var" – ersetzt „ohne Anheftung"), Daten-Animationen aus echten Daten (Signatur 11). Ohne %-Ring, Wellen
+oder Regionen-Prozente der Referenz (nichts davon ist belegt).
+
 ## Was diese Seite NICHT ist
 
 - Blur (`backdrop-filter`), Neon-Glow, schwebende 3D-Würfel, Gradient-Blobs, Cyan-HUD. Glas ja, aber nur als
-  halbtransparentes Weiss ohne Blur (Joker 2026-11-12, Referenz „Leafora" – Signatur 1)
-- Rundungen; Skill-Balken oder Prozentangaben; Logo-Kachelwand mit Flächen und Rahmen (die Markenfarben selbst sind
+  halbtransparentes Weiss ohne Blur (Joker 2026-11-12, Referenz „Leafora" – Signatur 1). **Ausnahmen seit
+  2026-12-13 nachts (Joker):** `filter: blur()` als STATISCHE Ebene nur im Lichtband (Glow-Kopien der Bahnen,
+  Bokeh, das Nachleuchten hinter der Seite) und in der unscharfen Kopie des Kontakt-Satzes – überblendet wird nur
+  per Deckkraft, nie der Blur-Wert animiert; kein Blob, kein Glow auf Text oder Flächen. Die isometrischen
+  Säulen der Kennzahlen sind die einzige 3D-Form (flache Flächen, kein Schweben).
+- Rundungen; Skill-Balken oder Prozentangaben (die Diagramme der Signatur 11 zeigen nur belegte Zeiträume und
+  Zählungen, keine Selbsteinschätzung); Logo-Kachelwand mit Flächen und Rahmen (die Markenfarben selbst sind
   Joker-Entscheid 2026-11-09 – frei auf dem Grund, ohne Kachel)
 - Lorem-Testimonials, Kontaktformular ohne Backend, Eyebrow-Etiketten über Überschriften
 - Startup-Hype, „Hi, ich bin … 👋", Verlaufs-Hero; dunkles Hacker-Terminal mit grüner Mono (Mono bleibt
   `--ink-soft`, Lime nur als Punkt/Linie/Fläche). Verlaufsschrift: keine (die Krom-Ausnahme entfiel 2026-12-13).
-  Einzige Linien mit Verlauf: die Lichtbahnen im Hero (1 px, ohne Filter/Glow, Signatur 10)
+  Einzige Linien mit Verlauf: das Lichtband im Hero (Kernlinien 1–1.5 px, Glow nur als darunterliegende
+  statische Blur-Kopie, Signatur 10)
 - fotorealistische Geräte-Mockups (Spiegelung, Schatten), schräg gestellte Screenshots
 
 ## Sieben Felder
@@ -32,9 +45,9 @@ unverändert. **Wo ältere Einträge unten „Stahlblau" sagen, ist heute `--acc
 | Feld | Wert |
 |---|---|
 | emotional_temperature | präzise · konzentriert · **instrumental** |
-| material_reference | kühles, mattes Anthrazit-Gehäuse (eloxiert); Panels als Klarglas davor (halbtransparentes Weiss, Lichtkante oben, seit 2026-11-12) – kein Blur, keine Schatten |
+| material_reference | kühles, mattes Anthrazit-Gehäuse (eloxiert); Panels als Klarglas davor (halbtransparentes Weiss, Lichtkante oben, seit 2026-11-12) – kein Blur, keine Schatten; einziges Leuchten: das Lichtband (Signatur 10) |
 | typographic_culture | Schweizer Moderne: Schibsted Grotesk Variable für alles, Fragment Mono nur für Daten; seit 2026-12-13 EB Garamond Variable **nur kursiv** als Serif-Akzent, ein Wort je Überschrift (Signatur 10; Archivo/Krom entfallen); Sektionstitel gross im Satzbild, Grotesk 500 eng, mit Hairline (`.section-title`, vorher klein/Grossbuchstaben/gesperrt) |
-| motion_personality | stabil-präzise: kurze Wege, kein Schweben, Linien „springen" ein; ein Lade-Moment (Hero: Vorhang, seit 2026-12-13 abends dazu der Lichtbahnen-Wisch – ein Fenster öffnet sich einmal links → rechts, die Linien stehen still darin, Signatur 10); scrollgebunden seit 2026-12-13 abends auch die Kontakt-Karte (Kachel → Streifen → ganze Karte, dann der Satz Wort für Wort, ohne Anheftung, Signatur 10); scrollgebunden seit 2026-11-12 („Messfeld", Signatur 7/8): Messspur unten, Kurzprofil-Reveal, Vitrine (angeheftet), Zemin-Wechsel, Ablauf-Karten (angeheftet ab 64 rem, darunter Stapel; Signatur 5 – seit die Vitrine auf /projekte/ steht, `specs/001`, der einzige angeheftete Moment der Startseite), Projektzeilen-Reveal; einmal beim Sichtbarwerden: die Kennzahlen zählen 0 → Wert (design-blocks `animasyon--sayac` unverändert, `src/scripts/sayac.js`, Joker 2026-11-12; Endwert im Markup, Reduce/ohne JS statisch); auf Klick: Projekt-Slider (seitwärts gestaffelt, 640 ms) und Seitenübergänge Slider/Liste ↔ Fallstudie (Signatur 9, Joker 2026-11-12); scrollgebunden seit 2026-12-13: die Lichtbahnen im Hero verschieben sich in zwei Gruppen leicht, solange das Hero den Bildschirm verlässt (Signatur 10, nur Verschiebung, kein Keyframe-Loop); Dauerbewegung: die Fugen-Signale im Hero (Joker 2026-11-12, ab 1280 px, ein Signal alle 10.5 s) und das Stack-Laufband (wieder seit 2026-11-12 spät, Joker; hält bei Hover/Fokus, Pause-Taste) sowie der Dreh-Hinweis der Schwerpunkte (Joker 2026-11-13, nur Mobil-Ansicht = Touch oder < 1024 px, 6 s je Runde) unter `prefers-reduced-motion` |
+| motion_personality | stabil-präzise: kurze Wege, kein Schweben, Linien „springen" ein; ein Lade-Moment (Hero: Vorhang, seit 2026-12-13 abends dazu der Lichtbahnen-Wisch – ein Fenster öffnet sich einmal links → rechts, die Linien stehen still darin, Signatur 10); scrollgebunden seit 2026-12-13 abends auch die Kontakt-Karte (Kachel → Streifen → ganze Karte, dann der Satz Wort für Wort, ohne Anheftung, Signatur 10); scrollgebunden seit 2026-11-12 („Messfeld", Signatur 7/8): Messspur unten, Kurzprofil-Reveal, Vitrine (angeheftet), Zemin-Wechsel, Ablauf-Karten (angeheftet ab 64 rem, darunter Stapel; Signatur 5 – seit die Vitrine auf /projekte/ steht, `specs/001`, der einzige angeheftete Moment der Startseite), Projektzeilen-Reveal; einmal beim Sichtbarwerden: die Kennzahlen zählen 0 → Wert (design-blocks `animasyon--sayac` unverändert, `src/scripts/sayac.js`, Joker 2026-11-12; Endwert im Markup, Reduce/ohne JS statisch); auf Klick: Projekt-Slider (seitwärts gestaffelt, 640 ms) und Seitenübergänge Slider/Liste ↔ Fallstudie (Signatur 9, Joker 2026-11-12); scrollgebunden seit 2026-12-13: die Lichtbahnen im Hero verschieben sich in zwei Gruppen leicht, solange das Hero den Bildschirm verlässt (Signatur 10, nur Verschiebung, kein Keyframe-Loop); Dauerbewegung: die Fugen-Signale im Hero (Joker 2026-11-12, ab 1280 px, ein Signal alle 10.5 s) und das Stack-Laufband (wieder seit 2026-11-12 spät, Joker; hält bei Hover/Fokus, Pause-Taste) sowie der Dreh-Hinweis der Schwerpunkte (Joker 2026-11-13, nur Mobil-Ansicht = Touch oder < 1024 px, 6 s je Runde) unter `prefers-reduced-motion`. **Seit 2026-12-13 nachts (Relay-Bewegungen):** Lade-Moment ab 1280 px zusätzlich die Hero-Karte (≤ 3.4 s, dann still); Zeiger-Ring + Kartenneigung nur mit Maus; das Lichtband-Nachleuchten scrollgebunden hinter der ganzen Seite; die Kontakt-Karte heftet sich ab 64 × 40 rem an (zweiter angehefteter Moment der Startseite neben dem Ablauf); Daten-Animationen (Signatur 11) scrollgebunden (Ablauf-Punkt) bzw. einmal beim Sichtbarwerden (Stack-Lichtlauf 4.1 s, Diagramme ≤ 2 s) – kein Loop, Reduce/ohne JS = Endzustand |
 | photographic_language | Porträt: vorhandenes Licht, kühl, unbearbeitet – das einzige „Licht" der Seite. Screenshots flach in gezeichneten Geräten |
 | opening_ritual | Name klein, darunter die Rolle als grosser Titel mit Serif-Akzent (DE „Software-/*entwickler*", zwei Zeilen), Lead links, das Porträt als Grund des Hero (ab 1024 px hinter dem Text, rechts randlos; darunter Band 5:4 bzw. 3:2 zwischen Titel und Lead), Lichtbahnen unter den Tasten in den Auslauf des Porträts, Lebenslauf (Lime) / GitHub / LinkedIn sofort; direkt darunter die Kennzahlen als Glas-Panel (über dem Auslauf des Porträts), dann die Kurzprofil-Tafel |
 | reference_triad | siehe unten |
@@ -75,6 +88,7 @@ unverändert. **Wo ältere Einträge unten „Stahlblau" sagen, ist heute `--acc
    (`simple-icons`) in einem rahmenlosen Slot 3.5–4.5 rem, **Silber** (`--ink`), Name darunter. Pause-Taste rechts im Panel, < 768 px unter dem Band. Ausbildung &
    Zertifikate entfernt (auch GEO, `ausbildung.ts` gelöscht – Quelle bleibt der Lebenslauf). Verlauf: 2026-11-09
    Laufband in Markenfarben → 2026-11-12 Krom-Umbau ruhendes Silber-Raster + Ausbildung-Panel → Laufband in Silber.
+   Einmaliger Lichtlauf beim Sichtbarwerden (2026-12-13 nachts): Signatur 11.
 5. **Ablauf** – seit 2026-11-12 vier Glas-Karten statt Zeitstrahl (Joker: „kartlara böl, burada kal, ilk kart
    görünsün, diğerleri scroll ile gelsin"; gewählt „Reihe füllt sich"; `Process.astro`). Jede Karte: Jokers
    eigenes Icon, Nummer als Mono-Präfix im Titel (echte Reihenfolge), Text. Ab 64 rem mit Scroll-Timeline und
@@ -87,6 +101,7 @@ unverändert. **Wo ältere Einträge unten „Stahlblau" sagen, ist heute `--acc
    endet – ohne sie klebte 04 nie. Stapelkarten deckend (`--glass` über `--paper`), sonst schiene Text durch.
    Reduce, Firefox ≥ 64 rem oder niedrige Fenster: ruhige Reihe/Liste mit grauer Hairline, ohne Leerstrecke.
    Kein JS, nur transform/opacity.
+   Lime-Punkt, Icons und Zustandsquadrate seit 2026-12-13 nachts: Signatur 11.
 6. **Fugen-Raster im Hero** (Joker 2026-11-12, futuristic-design; `Hero.astro`; v2 am selben Abend: „Bild in den
    Hintergrund, Raster als Übergang – beginnt beim Text, endet im Bild"; Joker wählte „ganzer Hintergrund" +
    „Stufen entlang des Rasters") – das Porträt ist kein Panel mehr, sondern der Grund des Hero. Zelle = halbe
@@ -162,24 +177,36 @@ unverändert. **Wo ältere Einträge unten „Stahlblau" sagen, ist heute `--acc
     `ui.ts` bleibt reiner Text → Titel/Meta/JSON-LD/GEO unberührt. Einwortige Titel ohne Akzent. Hero-Rolle
     DE „Software­|*entwickler*" (Akzent in der Wortfuge, weiches Trennzeichen davor), EN „Software *Developer*";
     Kontakt „Sprechen *wir.*" / „Let's *talk.*". Farbe = Überschriftfarbe (Akzentfarbe nie auf Überschriften).
-    **Lichtbahnen (Hero):** 15 kubische Kurven (`Hero.astro`, feste Werte), SVG `preserveAspectRatio="none"`,
-    1 px (`non-scaling-stroke`, jede dritte 1.5 px), Verlauf entlang x Lime → Tinte, kein Filter. Ab 1024 px ein
-    Band am Hero-Boden, 2.5 × untere Polsterung hoch, nie über 56 % der Hero-Höhe: links flach, die Lime-Taille
-    (x 58) läuft zwischen Tasten und Kennzahlen-Kachel, erst rechts der Textspalte steigen die Bahnen in
-    Schulter/Shirt (Gesicht frei), links unten verschwinden sie hinter der Kachel. Die Rechnung: bestimmt der Text
-    die Hero-Höhe, enden die Tasten bei 60 % des Bandes, die Kachel (−½ Polsterung) beginnt bei 80 %; ein festes
-    `top: 56 %` liess bei kurzen Fenstern (1024×600) Bahnen durch Lead und Tasten laufen. Gemessen 2026-12-13
-    (Bahn-Punkte gegen Textkästen, DE+EN, 360–1920 × 600–1080): kein Treffer, Abstand zu den Tasten ≥ 28 px.
-    Nachgemessen 2026-12-13 abends (Relay-Bewegung, Geometrie unverändert, dist, Chromium + WebKit, 24 Fälle nach
-    1.6 s): kein Treffer; Abstand zu den Tasten aber bei 1024×600 nur 18 (DE) / 21 (EN) px, bei 1150×600 23 / 26 px,
-    ab 1279×600 ≥ 28 px – die „≥ 28 px" oben gelten also erst ab 1279 px Breite.
-    Darunter (< 1024 px) im unteren Teil des Porträt-Bandes, endet über dem Lead. Bewegung: beim Laden einmal der
-    Wisch (Referenz „Relay", 2026-12-13) – ein Fenster `.hero__wisch` um das SVG öffnet sich von links nach rechts
-    (Fenster `translateX(−100 % → 0)`, SVG darin gleichzeitig `+100 % → 0`, gleiche Dauer 0.9 s, Verzögerung 0.45 s
-    = Mitte des Vorhangs, `--ease`, fill `backwards`): die Linien stehen am Bildschirm still, nur die Kante wandert
-    (kein `scaleX` – das schöbe den ansteigenden Teil kurz unter den Text). Danach nur scrollgebunden
-    (`scroll(root)`, 0 → 100svh, zwei Gruppen verschieden weit, nur abwärts – weg vom Text), Reduce/ohne
-    Unterstützung still, Forced Colors aus.
+    **Lichtband (Hero, seit 2026-12-13 nachts; ersetzt die 15 Lichtbahnen vom Nachmittag):** `Lichtband.astro` +
+    `src/data/lichtband.ts` (deterministisch, LCG mit festen Seeds – jeder Build gleich): 40 kubische Bahnen
+    treffen sich in einem Scheitel links und fächern nach rechts oben und rechts unten auf (Relay-Standbild 2–4),
+    jede vierte kühl (`#7cc9d6`), jede dritte stärker; 46 Partikel + 12 Bokeh-Punkte. Ebenen von unten: radiales
+    Scheitel-Leuchten (9 × 18 rem, ≤ 1279 px 5.5 × 11, ≤ 1023 px 3 × 6), weiter Glow (starke Bahnen, 14 px,
+    `blur(22px)`, 0.32), naher Glow (jede zweite, 4 px, `blur(5px)`), Kernlinien 1/1.5 px (`non-scaling-stroke`,
+    Verlauf Lime bzw. kühl → Tinte), Bokeh (`blur(3px)`), Partikel – Blur nur statisch. Lage ab 1024 px rechts der
+    Textspalte (`left: L + 38ch − 1rem`), Höhe bis unter die Kennzahlen (`200 % − 1.5 × --section-y`, Mask läuft
+    vorher aus); darunter im unteren Teil des Porträt-Bandes. Kennzahlen `position: relative` → malt über dem Band.
+    Laden: Wisch von rechts oben (Fenster `translate(100 %, −50 %) → 0`, Feld gegenläufig, 0.9 s ab 0.45 s – die
+    Linien stehen still, nur die Kante wandert), Scheitel-Leuchten 0.35 s ab 0.95 s. Scroll (`scroll(root)`):
+    Gruppen/Partikel/Bokeh verschieben sich leicht, das scharfe Band blendet 30 → 100svh aus. **Nachleuchten**
+    (`teil="seite"`, in `HomePage`): fixiert hinter der Seite (z −2), jede dritte Bahn 12 px `blur(20px)`, Scheitel
+    per Mask abgedunkelt, kein Blob; 30 → 100svh auf 0.3, driftet über die Seite (translate/rotate), blendet vor
+    dem Seitenende aus (sonst Fusszeile 3.5:1). Damit `--ink-soft` auf Glas ≥ 4.5:1 bleibt, liegt unter `.panel`,
+    Schwerpunkt-Rückseiten und Stack-Glas `--glass-grund` (rgb(14 16 13 / 0.85), nur wenn das Nachleuchten läuft).
+    Gemessen 2026-12-13 (dist, Chromium, DE+EN, 360–1920 × 600–1080): 0 Kernpunkte in Titel, Lead, Tasten oder
+    Gesicht (16/16), Scheitel-Leuchten frei von Text und Gesicht, Abstand Kinn 116–146 px (1024–1440), 4 px bei
+    1920; Textkontrast über der ganzen Seite ohne echte Unterschreitung (knappste 4.79:1, 1024×600). Reduce/ohne
+    Scroll-Timeline: Band still, kein Nachleuchten; Forced Colors aus.
+    **Hero-Karte + Zeiger (2026-12-13 nachts, nur ≥ 1280 px):** `HeroKarte.astro`, aria-hidden (der Inhalt steht in
+    Ablauf und Projekten). Glas-Karte rechts unter dem Porträt (links an 52 % der Bildbreite, Container-Einheiten
+    `--imgW` an `.hero__visual`), Gesicht frei; 3D gekippt (`rotateY(−11°) rotateX(5°)`, Analyse-Knoten
+    `translateZ`). Inhalt echt: die vier Ablauf-Schritte als 2 × 2-Fluss mit „nein"-Rückweg Prüfung → Umsetzung
+    (Titel aus `process.ts`/`ui.ts`, Kurzzeilen `karte.*`), Protokoll = die drei Live-Fallstudien nach Ende des
+    Zeitraums. Laden einmal (1.0–3.4 s): Karte, Punkte laufen die Kanten, Knoten blinken, Protokollzeilen – danach
+    still. `src/scripts/zeiger.ts` (K1, nur `hover: hover` + `pointer: fine`, nicht Reduce): quadratischer Ring
+    1.75 rem folgt der Maus (rAF, Faktor 0.3, ruht wenn angekommen), über Links/Tasten 1.5×; über dem Hero neigt
+    die Karte ±5° mit. Touch/Reduce/Forced Colors: kein Ring. Ab 1920 px ragt die Karte über die Containerkante
+    (bis x 1821 bei Container 1660) – bewusst, sie gehört zum randlosen Porträt.
     **Lime-Schlusskarte:** das Kontakt-Panel ist Lime gefüllt (`--accent`), Schrift `--accent-ink`, leise
     `--accent-soft`, Hairlines `--accent-line`, Taste dunkel gefüllt, Indikator und Fokusring dunkel.
     Seit 2026-12-13 abends (Referenz „Relay", deren Logo-Kachel → Panel) scrollgebunden aufgezogen, ohne Anheftung:
@@ -194,6 +221,45 @@ unverändert. **Wo ältere Einträge unten „Stahlblau" sagen, ist heute `--acc
     T-Form aus Kachel und Grund und Text ausserhalb des Grundes (`--accent-ink` = `--paper`, „echen wir.") – deshalb
     geändert. `:focus-within` schaltet alle Animationen der Karte ab (Tab → sofort Endzustand). Reduce oder ohne
     `animation-timeline` (Firefox, ältere Safari): statische Karte wie vorher, keine Kachel.
+    **Anheften (2026-12-13 nachts, Joker „uçuş yok, sabitlenme var"; ersetzt „ohne Anheftung"):** ab 64 × 40 rem
+    klebt die fertige Karte 70svh lang (`position: sticky` in `.contact__yol`, `top: 90svh − K`, K = 34 rem bis
+    1279 px, 27 rem darüber ≥ Kartenhöhe 489–513 bzw. 369–402 px – die Karte steht ganz im Bild, das Ende ist
+    vor dem Seitenende erreichbar). Timeline `--kontakt-yol` (cover ab 10svh + K): 0–25 % weitet sich der
+    Lime-Grund auf die volle Fensterbreite (`scale`, setzt sich mit dem `transform` des Aufziehens zusammen;
+    `--voll-sx: tan(atan2(100vw, 100cqi))`, `.contact` schneidet seitlich mit `overflow-x: clip`), 75–100 %
+    zurück; der Satz steht vorher unscharf (statische Kopie `blur(0.14em)`, aria-hidden) und wird Wort für Wort
+    scharf (je Wort Kopie aus, Wort ein + 0.2em Versatz; Wort 1 14–40 %, Wort 2 31–57 %). Sprung `#kontakt`
+    landet 3svh nach dem Anheften (`scroll-margin-top` aus K, Titelblock und `scroll-padding-top`), also im
+    Endzustand; `:focus-within` → Endzustand. Darunter (< 64 rem oder < 40 rem hoch) nur das Aufziehen wie
+    oben. Gemessen (dist, Chromium + WebKit, DE+EN, 1024×768–2560×1440): Karte steht während des Anheftens
+    (top konstant), volle Breite 1.07–1.83 ×, Wörter 0 → 1, Seitenende Identität; Sprung im Endzustand, Karte
+    ganz im Bild; Fokus mitten im Anheften → sofort Endzustand; kein Überlauf, Konsole 0. Pixel Endzustand gegen
+    dieselbe Stelle ohne Animation: nur Glyphenkanten (Chromium-Ebene der Animation, max 90/255 im Satz).
+
+11. **Daten-Animationen** (Joker 2026-12-13 nachts, Referenz „Relay"; nur echte Daten, kein Loop, Reduce/ohne
+    JS/ohne Timeline = Endzustand, der dem statischen Bild entspricht). Einmal-Auslöser `src/scripts/sichtbar.ts`
+    (K1: `data-sichtbar` → `is-sichtbar` bei 35 % im Bild, Vorzustand nur mit `html.sichtbar-js`).
+    – **Ablauf** (`Process.astro`): jede Karte hat oben rechts ein Lime-Quadrat „Schritt erreicht" (< 64 rem in
+      der Ecke). In der Szene starten Icon (0.4) und Quadrat (aus) gedämpft; ein Lime-Punkt läuft mit der
+      Messlinie zur nächsten Karte (gleiche Strecke contain 20–30 / 46–56 / 72–82 %), blendet an ihrem Rand aus,
+      dann gehen dort Icon und Quadrat an (29–32 / 55–58 / 81–84 %, Karte 01 bei 2–6 %). Im Stapel geht jedes
+      Icon mit seiner eigenen view()-Timeline an (cover 20–35 %), bevor die Karte klebt.
+    – **Stack** (`Stack.astro`): Lichtlauf einmal beim Sichtbarwerden – Marken 0.45 → 1 im 0.35-s-Takt (12 ×,
+      4.1 s), ein Lime-Punkt läuft im Slot zur nächsten Marke und kommt an, wenn sie angeht; Punkt und Marke sitzen
+      im Slot, laufen mit dem Band, die Kopie im selben Takt (nth-child 12n + k). Laufband, Tempo, Pause unverändert.
+    – **Kennzahlen** (`Kennzahlen.astro`): zweites Panel. „Stationen seit 2021": ein Band über die Monate bis zum
+      Build-Monat, Anstellungen Lime, Deutschkurs/Weiterbildung gedämpft (`src/data/stationen.ts` aus dem
+      Lebenslauf, dieselben Daten wie die öffentlichen Web-CVs; die Kurs-Zeiten stehen drin, weil das Band sonst
+      Lücken zeigte, die der Lebenslauf füllt; keine Firmennamen), zieht sich 1.4 s von links auf. „Fallstudien nach
+      Startjahr": isometrische Säulen (SVG, Front/Seite/Deckel, höchste Lime), gezählt aus der Collection (erstes
+      MM/JJJJ in `period`), jedes Jahr dazwischen auch leer (2021: 1, 2025: 1, 2026: 5), wachsen im 0.1-s-Takt.
+    – **Projekt-Zeitleiste** (`ProjektZeitleiste.astro` unter dem Slider): nur noch Liste – alle Fallstudien nach
+      Beginn, Titel als Link links, Zeitraum in Mono rechts. Die Balken-Grafik auf der Monatsachse ist entfernt
+      (Joker 2026-12-13, „Liste bleibt"); keine Animation.
+    Positionen in SVG-Attributen (CSP: kein `style="…"`), Prozent statt gedehntem viewBox wo Text mitläuft.
+    GEO-Spiegel der Startseite enthält Stationen, Säulen-Zahlen und Zeitleiste. Gemessen (dist, Chromium, DE+EN,
+    320–1920): Stack-Lauf fertig nach 4.4 s, Diagramme 2.5 s, danach 0 laufende Animationen, Endwerte = statische
+    Werte; Reduce und ohne JS sofort Endzustand; kein Überlauf, Konsole 0.
 
 ## Gegenprobe (frontend-design §3)
 

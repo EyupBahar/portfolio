@@ -5,6 +5,34 @@ Wege zu GitHub, LinkedIn und Lebenslauf. Live unter eyupbahar.com.
 
 ## Stand
 
+2026-12-13 (nachts, spät) — Commit + Push GitHub + Vercel-Prod (Joker „canliya github ve vercel a gönder"): der Eintrag
+darunter (Relay-Bewegungen, ganzer Satz; Zeitleiste nur noch Liste) geht live, sein „Nicht committet, nicht
+deployt" ist damit erledigt. Gates vorher: `verify-build` grün (20 Routen 200, kein Überlauf 390/768/1440, Reduce,
+Render), GEO ok (`npm run geo` + `verify-geo`), SEO 0 fail / 85 warn, Perf ok, Design 0, `astro check` 0. Frischer
+Review (Commit-Kapi) eingearbeitet: Zeiger-Ring sprang über Links auf das 1.5-Fache der Koordinaten (`scale` wirkte
+auf `transform`) → Lage jetzt per `translate`, gemessen Chromium + WebKit 1440/1024 Abstand 0 px; Karten-Neigung nur
+Maus und ≥ 1280 px; Ring wächst nur über Links/Tasten; totes Feld in `HeroKarte` entfernt. Offen gelassen (Hinweise):
+`period`-Format ohne Schema-Prüfung, Monats-Parser an fünf Stellen, Gleichstand bei der höchsten Säule.
+2026-12-13 (nachts, spät) — Relay-Bewegungen, ganzer Satz (Joker, 11 Screenshots „Relay"; gewählt: alle vier Gruppen,
+Glow/Blur darf sein, Hero-Karte unter dem Porträt ≥ 1280 px, Kontakt „Anheften statt Flug", alle vier Daten-Animationen,
+nur echte Daten; Plan `~/.claude/plans/cosmic-gathering-flask-of-b9890a97-c04d-43e8-bc96-dbfc2432719e.md`; `DESIGN.md` →
+Signatur 10/11). Nicht im Commit `6bdf3d1` der anderen Session. Lichtband (`Lichtband.astro`, `src/data/lichtband.ts`:
+40 Bahnen, statisches Glühen, Partikel; Seite: festes Nachleuchten hinter allen Sektionen, `scroll(root)`), Hero-Karte
+(`HeroKarte.astro`: Ablauf + letzte Auslieferungen, Neigung) + Zeiger-Ring (`zeiger.ts`, nur feine Maus), Kontakt
+angeheftet (`.contact__yol`, Grund auf volle Breite, Satz Wort für Wort unscharf → scharf, `#kontakt` springt per
+`scroll-margin-top` in den Endzustand), Ablauf-Datenpunkt (läuft mit der Messlinie, Icon + Status-Quadrat leuchten an;
+< 64 rem je Karte), Stack-Lichtlauf (einmal, 12 × 0.35 s), Kennzahlen-Diagramme (Stationen-Band aus dem CV, iso Säulen
+Fallstudien je Startjahr), Projekt-Zeitleiste unter dem Slider (Balken-Grafik danach entfernt, Joker: nur Liste Titel +
+Zeitraum); Auslöser `sichtbar.ts`; GEO-Spiegel um die drei Listen.
+Gemessen (dist, Chromium; WebKit: Kontakt, Sprung, Hero-Karte, Daten): Kernlinien schneiden weder Text noch Gesicht
+(16 Fälle, 360–1920, DE+EN); Kontrast über dem Nachleuchten 1440/1024×600/1920 DE+EN 0 unter Schwelle (knappste
+4.79:1), 390/768 nur Verdeckung im Ablauf-Stapel (Folgekarte liegt über dem Text); Hero-Karte ab 1280 sichtbar, 1279
+nicht, Abstand Gesicht 21 px / Kennzahlen 8–11 px, nach 5 s keine laufende Animation, Ring nicht bei Touch/Reduce;
+Kontakt: Kartenlage beim Anheften konstant (1024×768 147 … 2560×1440 864 px), Grund volle Breite (Scale 1.07–1.83),
+Seitenende Endzustand, 1024×600/768/390 ohne Anheften; `#kontakt` Endzustand mit ganzer Karte (WebKit 2560 erst nach
+2 s); Daten-Endzustand = statisch, Stack fertig ≤ 4.4 s, Reduce/ohne JS sofort Endzustand, DOM = Daten; kein Überlauf,
+Konsole 0 (320–2560). `astro check` 0, `verify-build` grün (20 Routen 200, kein Überlauf, Reduce, Render), Design 0,
+Perf ok, GEO ok, SEO 0 fail / 85 warn. Firefox nicht angesehen. Nicht committet, nicht deployt.
 2026-12-13 (nachts) — Commit + Push GitHub + Vercel-Prod (Joker „al canlıya"): alle Einträge darunter seit 2026-11-19
 (Porträt-Tausch, Lime-Umbau, Zwischenzeugnis, Berufsbezeichnung, Relay-Bewegungen) gehen live, ihre „Nicht committet,
 nicht deployt"-Vermerke sind damit erledigt. Porträt-Dateien mit committet (`src/assets/portrait.webp`,
@@ -242,16 +270,22 @@ KI-Erfahrung im Lead und Kurzprofil (Angaben Joker), gleiche Punkte im CV.
 - Stack: Astro 7.4 (statisch, SSG), TypeScript strict, scoped CSS + Custom Properties (kein Tailwind).
   Schriften `@fontsource`: Schibsted Grotesk Variable + Fragment Mono; EB Garamond Variable nur kursiv
   (`wght-italic.css`, Import in `BaseLayout`) für den Serif-Akzent. JS nur der Reveal (`Reveal.astro`), das Zurückdrehen der Schwerpunkt-Wendekarten in der Mobil-Ansicht (Touch; < 1024 px auch Maus),
-  der Projekt-Slider (`ProjectSlider.astro`), die Pause-Taste des Stack-Laufbands, der Kennzahlen-Zähler (`src/scripts/sayac.js`, design-blocks `animasyon--sayac`) und die Seitenübergänge
-  (`src/scripts/uebergang.ts`, klassisch `public/vt-ziel.js`) (alle K1; ohne JS bleibt alles sichtbar, die Slider-Karten stehen untereinander).
+  der Projekt-Slider (`ProjectSlider.astro`), die Pause-Taste des Stack-Laufbands, der Kennzahlen-Zähler (`src/scripts/sayac.js`, design-blocks `animasyon--sayac`), die Seitenübergänge
+  (`src/scripts/uebergang.ts`, klassisch `public/vt-ziel.js`), der Zeiger-Ring + Neigung der Hero-Karte
+  (`src/scripts/zeiger.ts`, nur Maus) und der Einmal-Auslöser der Daten-Animationen (`src/scripts/sichtbar.ts`)
+  (alle K1; ohne JS bleibt alles sichtbar bzw. im Endzustand, die Slider-Karten stehen untereinander).
   Icons: `astro-icon` + `@iconify-json/ph` (Phosphor) + `@iconify-json/simple-icons` (Stack-Marken) + eigene in
   `src/icons/` (Originale `docs/icons-original/`). Regeln in `DESIGN.md` → Icons. Thema dunkel, Farben nur aus `tokens.css` (Ausnahme: Markenfarben der KI-Marken in `Facts.astro`; Stack-Logos seit 2026-11-12 Silber).
 - Serif-Akzent (Joker 2026-12-13): je Überschrift höchstens EIN Wort kursiv, festgelegt in `src/i18n/akzent.ts`,
   gesetzt von `Akzent.astro`; `ui.ts` bleibt reiner Text (Titel, JSON-LD, GEO unberührt). Keine Verlaufsschrift –
   Krom (`.krom`, Archivo, Bogen/Stern) ist seit 2026-12-13 entfernt (Joker).
-- Hero-Lichtbahnen: die Lage hängt an der unteren Hero-Polsterung (`--section-y`) und der Kennzahlen-Überlappung
-  (−½ `--section-y`). Wer eins davon, die Textspalte oder die Bahn-Werte ändert, misst die Bahnen neu gegen die
-  Textkästen, auch bei kurzen Fenstern (1024×600) – `DESIGN.md` → Signatur 10.
+- Hero-Lichtband (`Lichtband.astro` + `src/data/lichtband.ts`, ersetzt die Lichtbahnen seit 2026-12-13 nachts): die
+  Lage hängt an der Textspalte (`38ch`), der unteren Hero-Polsterung (`--section-y`), der Kennzahlen-Überlappung und
+  dem Porträt. Wer eins davon oder die Generator-Werte ändert, misst die Kernlinien neu gegen Titel/Lead/Tasten/
+  Gesicht und den Textkontrast der ganzen Seite (Nachleuchten!), auch bei 1024×600 – `DESIGN.md` → Signatur 10.
+  `--glass-grund` unter den Glas-Flächen hält `--ink-soft` ≥ 4.5:1 über dem Nachleuchten.
+- CSP verbietet `style="…"` und `define:vars`: Werte je Element nur über SVG-Attribute (auch Prozent), Klassen oder
+  `:nth-child` (Stack 12n + k, Säulen bis 8 – bei mehr Startjahren Regeln ergänzen).
 - OG-Bilder: `npm run build && node scripts/og.mjs`, dann `/__og/og-{de,en}.html` bei 1200×630 fotografieren.
 - Berufsbezeichnung: einzige Quelle `ui.ts` → `hero.role` (Hero, Titel, JSON-LD, OG-Alt, og.mjs, geo.mjs, cv-web.mjs).
 - Web-CV: `node scripts/cv-web.mjs` druckt `public/cv/Eyup_Bahar_CV_{DE,EN}.pdf` aus Jokers Bewerbungs-CVs
@@ -280,8 +314,9 @@ KI-Erfahrung im Lead und Kurzprofil (Angaben Joker), gleiche Punkte im CV.
   entfernt hat (Issue #13944); Kantonskarte bleibt ohne sichtbare Quellenangabe, Herleitung (BFS/swisstopo über
   swiss-maps) steht im Kopf von `KantonBern.astro`. Nicht erneut als offen führen.
 - CSP in `vercel.json` erlaubt nur `'self'` → `inlineStylesheets: 'never'`, `assetsInlineLimit: 0`.
-- Scroll-Timelines (Messspur, Vitrine, Zemin, Ablauf, Kontakt-Karte `--kontakt` – nur `entry`-Strecke, weil `cover` am
-  Seitenende bei 1920×1080 nur ~55 % erreicht): immer in `@supports (animation-timeline: view())` + `no-preference`,
+- Scroll-Timelines (Messspur, Vitrine, Zemin, Ablauf inkl. Punkt/Icons, Kontakt-Karte `--kontakt` – nur `entry`-Strecke,
+  weil `cover` am Seitenende bei 1920×1080 nur ~55 % erreicht –, Anheften `--kontakt-yol` (Sprung `#kontakt` per
+  `scroll-margin-top` hinter das Anheften), Lichtband `scroll(root)` inkl. `licht-aus` und Nachleuchten): immer in `@supports (animation-timeline: view())` + `no-preference`,
   Longhands statt `animation`-Kurzform; nach Änderung in `dist/` prüfen (Lightning CSS 1.33 hält sie heil, Stand 2026-11-12).
   Feste Ebenen mit z-index < 0 → `body` ohne eigenen Grund lassen (Grund kommt von `html`).
 
@@ -290,8 +325,8 @@ KI-Erfahrung im Lead und Kurzprofil (Angaben Joker), gleiche Punkte im CV.
 | Pfad | Inhalt |
 |---|---|
 | `src/pages/` | `index`, `projekte/index` (alle Projekte), `projekte/[slug]`, `datenschutz`, `404` (DE) · `en/index`, `en/projects/index`, `en/projects/[slug]`, `en/privacy` |
-| `src/components/` | Header, Footer, Hero (Porträt + Fugen-Raster + Titel mit Serif-Akzent + Lichtbahnen), Akzent (kursives Wort in Überschriften), Kennzahlen (Dashboard-Kacheln), Facts (+ KantonBern = Standort-Karte), Focus, Stack (Laufband), ProjectSlider (Startseite), ProjectsPage → ProjectList/ProjectRow (+ DeviceFrames, Showreel = Vitrine; /projekte/), Reveal (Reveal-Skript), Process, Contact (CTA + Kanäle, ein Panel), Messspur (Skala/Segment/Protokoll), CasePage, LegalPage; Reihenfolge + Messfeld in `HomePage` |
-| `src/data/` | `profile.ts` (Name, E-Mail, Links, CV-Pfade), `portrait.ts` (Glob auf `assets/portrait.*`), `stack.ts`, `focus.ts`, `process.ts`, `stats.ts` (Kennzahlen, Quellen im Kopf) – einzige Quellen, auch für GEO |
+| `src/components/` | Header, Footer, Hero (Porträt + Fugen-Raster + Titel mit Serif-Akzent + Lichtband + HeroKarte ≥ 1280 px), Lichtband (`teil` hero/seite), Akzent (kursives Wort in Überschriften), Kennzahlen (Dashboard-Kacheln + Diagramme Stationen/Startjahr), Facts (+ KantonBern = Standort-Karte), Focus, Stack (Laufband + Lichtlauf), ProjectSlider (Startseite, + ProjektZeitleiste), ProjectsPage → ProjectList/ProjectRow (+ DeviceFrames, Showreel = Vitrine; /projekte/), Reveal (Reveal-Skript), Process, Contact (CTA + Kanäle, ein Panel), Messspur (Skala/Segment/Protokoll), CasePage, LegalPage; Reihenfolge + Messfeld in `HomePage` |
+| `src/data/` | `profile.ts` (Name, E-Mail, Links, CV-Pfade), `portrait.ts` (Glob auf `assets/portrait.*`), `stack.ts`, `focus.ts`, `process.ts`, `stats.ts` (Kennzahlen, Quellen im Kopf), `stationen.ts` (Stationen seit 2021 aus dem Lebenslauf), `lichtband.ts` (Generator des Lichtbands) – einzige Quellen, auch für GEO |
 | `src/icons/` | eigene Icons (location, now, frontend, backend, sprache, pdf, webseite, mobile-applikation, monitor, implementierung, testen, ki) + kanonisches email + Gemini-Logo (`gemini`, devicon MIT, Original-Farben); Originale `docs/icons-original/` |
 | `scripts/geo.mjs` | erzeugt `public/llms*.txt` + `.md`-Spiegel (Startseite = `startseite.md`, nie `index.md`; Projekte-Seite = `projekte.md` / `en/projects.md`); leert Projekt-Spiegel vorher |
 | `public/og/` | OG-Bilder 1200×630 (DE/EN), aus Seiten-Fonts und Tokens gerendert |
@@ -334,6 +369,12 @@ KI-Erfahrung im Lead und Kurzprofil (Angaben Joker), gleiche Punkte im CV.
   gesetzt, 2026-11-13 öffentlich sichtbar) → URL-Prüfung Startseite → „Indexierung beantragen"; Googles Favicon-Dienst
   am 2026-11-13 abends noch 404; optional ein grösseres PNG-Icon (192², Google empfiehlt > 48 px) zusätzlich einbinden — Joker
 - [offen] Pinocchio-Screenshots zeigen Logo und Glas „Pinocchio Ristorante-Pizzeria" — Nutzungsrecht klären — Joker
+- [offen] Relay-Bewegungen 2026-12-13 nachts, Entwürfe in `ui.ts` — Freigabe Joker: Hero-Karte `karte.*` (u. a.
+  Status „aktiv", Kurzzeilen „Ziel · Inhalte · Daten", „Build · Typen · Tests"), `stats.stationen/anstellung/
+  weiterbildung/proJahr`, `projects.zeitleiste`; Stationen-Band zeigt die Deutschkurs-Zeiten 10/2023–09/2024 und
+  04/2025–05/2026 (stehen im öffentlichen Web-CV; ohne sie zeigte das Band Lücken) — behalten oder Band weglassen?
+  Säulen zählen nach Startjahr (Kent Ormanı = 2021, der Plan nannte 2022). Zeiger-Ring quadratisch (Ecken 0);
+  Hero-Karte ragt ab 1920 px über die Containerkante (bewusst).
 
 ## Pflege
 

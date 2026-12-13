@@ -19,11 +19,13 @@
  * Lime-Umbau (Joker 2026-12-13, Referenz „Relay"; DESIGN.md → Signatur 10): die Rolle ist der grosse Titel
  * in der Grotesk, ein Teil davon als Serif-Akzent (DE „Software|entwickler" in der Wortfuge, EN „Developer");
  * der Name steht klein darüber. Krom-Stahl, Bogen und Stern (2026-11-12) sind entfallen.
- * Lichtbahnen: ein Bündel feiner Linien unter dem Text quer durch den unteren Teil des Hero, rechts ansteigend
- * in den Auslauf des Porträts – SVG, 1 px, Lime → Tinte, kein Filter/Glow. Sie verschieben sich beim Scrollen
- * leicht (Scroll-Timeline, nur transform); ohne Unterstützung oder unter Reduce stehen sie still.
- * Beim Laden öffnet sich einmal ein Fenster über den Lichtbahnen von links nach rechts (2026-12-13,
- * `.hero__wisch`); die Linien stehen darin still, unter Reduce ohne Bewegung.
+ * Lichtband (Joker 2026-12-13 abends, „esnesin, Relay gibi"; ersetzt die 15 Lichtbahnen ohne Glow): ein Bündel
+ * aus ~40 Bahnen läuft rechts neben dem Text, unter den Tasten, in einem leuchtenden Scheitel zusammen und
+ * fächert nach oben rechts (unter dem Gesicht durch) und nach unten rechts (hinter die Kennzahlen) auf.
+ * Bahnen, Glow und Partikel: Lichtband.astro + src/data/lichtband.ts; hier nur Lage, Maske und Lade-Wisch.
+ * Beim Laden öffnet sich einmal ein Fenster von oben rechts her (`.hero__wisch`), die Bahnen stehen darin
+ * still; danach leuchtet der Scheitel auf. Beim Scrollen gleitet das Band leicht und erlischt, während das
+ * Nachleuchten der Seite (Lichtband teil="seite", HomePage) übernimmt. Unter Reduce steht alles still.
  */
 import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
@@ -31,6 +33,8 @@ import { t, type Lang } from '../i18n/ui';
 import { akzent, teile } from '../i18n/akzent';
 import { profile } from '../data/profile';
 import { portrait } from '../data/portrait';
+import Lichtband from './Lichtband.astro';
+import HeroKarte from './HeroKarte.astro';
 
 interface Props {
   lang: Lang;
@@ -48,22 +52,6 @@ const bahnen = Array.from({ length: 28 }, (_, i) => i);
 const rolleText = t(lang, 'hero.role');
 const rolle = teile(rolleText, akzent[lang]['hero.role']);
 const rolleVor = rolle && rolle.vor && !/\s$/.test(rolle.vor) ? `${rolle.vor}­` : rolle?.vor;
-
-/* Lichtbahnen: 15 kubische Kurven in einem 100×100-Feld (gestreckt, der Strich bleibt 1 px). Links flach
- * unter dem Text, Taille bei x 58, erst rechts davon fächern sie nach oben auf. Ab 1024 px gilt im Feld:
- * die Tasten enden spätestens bei y 60, die Kennzahlen-Kachel deckt ab y 80 (siehe .hero__licht) – bis
- * x 58 bleiben die Bahnen bei y ≥ 66, die Taille (66.5–73.5) liegt mitten im freien Streifen. Alle Werte
- * fest – kein Zufall, jeder Build gleich. Jede dritte Bahn etwas kräftiger; zwei Gruppen verschieben sich
- * beim Scrollen verschieden. */
-const lichtBahnen = Array.from({ length: 15 }, (_, i) => {
-  const m = i - 7;
-  const y0 = 76 + i * 1.6; // links: 76–98.4, grossteils hinter der Kachel
-  const yT = 70 + m * 0.5; // Taille: eng beieinander
-  const y1 = 8 + i * 3.6; // rechts: 8–58
-  const f = (n: number) => n.toFixed(1);
-  const d = `M -2 ${f(y0)} C 18 ${f(y0 + 1)}, 36 ${f(yT + 3)}, 58 ${f(yT)} S 84 ${f(y1 + 12)}, 102 ${f(y1)}`;
-  return { d, stark: i % 3 === 1, gruppe: i % 2 };
-});
 ---
 
 <section class="hero" aria-labelledby="hero-title">
@@ -97,29 +85,20 @@ const lichtBahnen = Array.from({ length: 15 }, (_, i) => {
           <span class="signal"></span>
           <span class="signal"></span>
         </div>
-        {/* Lichtbahnen zuletzt: über dem Foto, unter dem Text (das ganze Visual liegt auf z-index −1) */}
+        {/* Lichtband zuletzt: über dem Foto, unter dem Text (das ganze Visual liegt auf z-index −1).
+          * __licht schneidet fest zu (kein Überlauf beim Wisch), __wisch ist das wandernde Fenster,
+          * __lichtfeld fährt gegenläufig, __feld setzt den Scheitel an seinen Platz. */}
         <div class="hero__licht" aria-hidden="true">
           <div class="hero__wisch">
-            <svg class="hero__bahnen" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
-              <defs>
-                <linearGradient id="hero-licht-verlauf" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="0">
-                  <stop offset="0" stop-color="var(--accent)" stop-opacity="0" />
-                  <stop offset="0.22" stop-color="var(--accent)" stop-opacity="0.55" />
-                  <stop offset="0.4" stop-color="var(--accent)" stop-opacity="0.95" />
-                  <stop offset="0.7" stop-color="var(--ink)" stop-opacity="0.45" />
-                  <stop offset="1" stop-color="var(--ink)" stop-opacity="0" />
-                </linearGradient>
-              </defs>
-              {[0, 1].map((g) => (
-                <g class={`hero__bahngruppe hero__bahngruppe--${g}`}>
-                  {lichtBahnen.filter((b) => b.gruppe === g).map((b) => (
-                    <path d={b.d} class:list={{ stark: b.stark }} />
-                  ))}
-                </g>
-              ))}
-            </svg>
+            <div class="hero__lichtfeld">
+              <div class="hero__feld">
+                <Lichtband teil="hero" />
+              </div>
+            </div>
           </div>
         </div>
+        {/* Arbeits-Panel rechts unten, über dem Band – erst ab 1280 px (HeroKarte.astro) */}
+        <HeroKarte lang={lang} />
       </div>
     )}
 
@@ -188,42 +167,35 @@ const lichtBahnen = Array.from({ length: 15 }, (_, i) => {
   /* Serif-Akzent im Titel: Garamond-Kursive etwas grösser (x-Höhe), Zeilenhöhe wie die Grotesk */
   .hero__role :global(.akzent) { font-size: 1.12em; }
 
-  /* — Lichtbahnen (Signatur 10, Joker 2026-12-13) — mobil im unteren Teil des Bandes, rechts ansteigend;
-   * das Feld endet über dem Lead (bottom), die Maske lässt die Bahnen dorthin nur weich auslaufen – bei
-   * 70 % verschwand die Lime-Taille (y 66–74) schon halb. Gradient entlang x: links Lime, rechts Tinte. */
+  /* — Lichtband (Signatur 10, Joker 2026-12-13) — mobil im unteren Teil des Bandes, rechts vom Gesicht
+   * (das sitzt bei 21–52 % der Breite): Feld ab 60 %, Scheitel auf halber Höhe des Streifens. Der Streifen
+   * endet über dem Lead (bottom), die Maske lässt das Band dorthin weich auslaufen. */
   .hero__licht {
     position: absolute;
     left: 0;
     right: 0;
-    top: 40%;
+    top: 45%;
     bottom: calc(var(--zelle) + var(--row-gap));
     overflow: hidden;
     pointer-events: none;
-    -webkit-mask-image: linear-gradient(to bottom, #000 85%, transparent);
-    mask-image: linear-gradient(to bottom, #000 85%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, #000 75%, transparent);
+    mask-image: linear-gradient(to bottom, #000 75%, transparent);
   }
-  /* Wisch-Fenster (Lade-Moment, unten): deckt sich genau mit .hero__licht – die Bahnen bekommen darin
-   * dieselbe Box wie vorher direkt im Feld */
-  .hero__wisch {
+  /* Wisch-Fenster und Gegenfahrt (Lade-Moment, unten): beide decken sich genau mit .hero__licht */
+  .hero__wisch,
+  .hero__lichtfeld {
     position: absolute;
     inset: 0;
-    overflow: hidden;
   }
-  .hero__bahnen {
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    overflow: visible;
+  .hero__wisch { overflow: hidden; }
+  .hero__feld {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 60%;
   }
-  .hero__bahnen path {
-    fill: none;
-    stroke: url(#hero-licht-verlauf);
-    stroke-width: 1;
-    vector-effect: non-scaling-stroke;
-    opacity: 0.55;
-  }
-  .hero__bahnen path.stark { stroke-width: 1.5; opacity: 0.9; }
-  /* Forced Colors: Linien sind Dekor – weg, statt in Systemfarbe über das Foto zu laufen */
+  /* Forced Colors: das Band ist Dekor – weg, statt in Systemfarbe über das Foto zu laufen */
   @media (forced-colors: active) {
     .hero__licht { display: none; }
   }
@@ -425,50 +397,54 @@ const lichtBahnen = Array.from({ length: 15 }, (_, i) => {
       height: auto;
     }
 
-    /* Lichtbahnen: unteres Hero-Band über die ganze Breite – links unter den Tasten flach, rechts
-     * steigen sie in den Auslauf des Porträts (Schulter/Shirt, das Gesicht bleibt frei: es sitzt bei
-     * ~32 % der Höhe, das Band beginnt nie über 56 %). Höhe = 2.5 × untere Polsterung: bestimmt der Text
-     * die Hero-Höhe (kurze Fenster), enden die Tasten genau eine Polsterung über dem Boden, also bei
-     * 60 % des Bandes; die Kennzahlen-Kachel (margin-top −½ Polsterung) beginnt bei 80 %. Die Bahnen
-     * laufen links dazwischen und hinter die Kachel. */
+    /* Lichtband: das Feld beginnt rechts vom Text – Schriftgrösse wie der Lead, damit 38ch hier genau die
+     * Lead-Breite ist (ab 1024 px begrenzt immer 38ch, nie die Spalte; die Tasten enden davor). Höhe so, dass
+     * der Scheitel (50 %) bei H − ¾ Polsterung liegt: zwischen Tasten-Ende (H − 1 Polsterung) und Kennzahlen
+     * (H − ½). Das Feld reicht weit unter das Hero; die Maske ist ab Kennzahlen-Oberkante + 8rem zu, dort
+     * deckt das Panel (Kennzahlen.astro liegt deshalb positioniert darüber). Gemessen 1024–1920: kein Kernpunkt
+     * in Titel, Lead, Tasten, Gesicht (src/data/lichtband.ts). 3rem Vorlauf links, damit das Leuchten im
+     * Scheitel nicht an der Kante abreisst. */
     .hero__licht {
-      top: max(56%, 100% - 2.5 * var(--section-y));
-      bottom: 0;
-      -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent);
-      mask-image: linear-gradient(to bottom, #000 80%, transparent);
+      font-size: clamp(1.125rem, 1.009rem + 0.476vw, 1.438rem);
+      left: calc(var(--L) + 38ch - 1rem);
+      top: 0;
+      bottom: auto;
+      height: calc(200% - 1.5 * var(--section-y));
+      -webkit-mask-image: linear-gradient(to bottom,
+        #000 calc(50% + 0.25 * var(--section-y)), transparent calc(50% + 0.25 * var(--section-y) + 8rem));
+      mask-image: linear-gradient(to bottom,
+        #000 calc(50% + 0.25 * var(--section-y)), transparent calc(50% + 0.25 * var(--section-y) + 8rem));
     }
+    .hero__feld { left: 3rem; }
   }
 
-  /* Lichtbahnen bewegen sich nur mit dem Scrollen: zwei Gruppen verschieben sich verschieden weit, solange
-   * das Hero den ersten Bildschirm verlässt (Werte in SVG-Einheiten = % des Feldes). Nur nach unten – weg
-   * von Lead und Tasten (gerahmte Tasten sind durchsichtig). Nur transform. */
+  /* Beim Scrollen erlischt das scharfe Band, während das Nachleuchten der Seite (HomePage) einblendet –
+   * gleicher Bereich 30 → 100svh. Nur opacity; das Gleiten der Bahnen steckt in Lichtband.astro. */
   @supports (animation-timeline: scroll()) {
     @media (prefers-reduced-motion: no-preference) {
-      .hero__bahngruppe {
-        transform-box: view-box;
+      .hero__licht {
+        animation-name: licht-aus;
         animation-duration: 1ms;
         animation-timing-function: linear;
         animation-fill-mode: both;
         animation-timeline: scroll(root);
-        animation-range: 0 100svh;
+        animation-range: 30svh 100svh;
       }
-      .hero__bahngruppe--0 { animation-name: licht-a; }
-      .hero__bahngruppe--1 { animation-name: licht-b; }
-      @keyframes licht-a { to { transform: translate(-4px, 6px); } }
-      @keyframes licht-b { to { transform: translate(4px, 3px); } }
+      @keyframes licht-aus { to { opacity: 0; } }
     }
   }
 
-  /* Lade-Moment der Lichtbahnen (Joker 2026-12-13, Referenz „Relay"): einmal öffnet sich ein Fenster von
-   * links nach rechts. Das Fenster (.hero__wisch) fährt von −100 % auf 0, das SVG darin gleichzeitig von
-   * +100 % auf 0 – beide Prozent meinen dieselbe Breite, die Summe ist in jedem Bild 0: die Linien stehen am
-   * Bildschirm still, nur die Kante wandert (kein scaleX – das schöbe den ansteigenden Teil kurz unter den
-   * Text). Dauer, Verzögerung und Kurve deshalb identisch, sonst zittern die Linien. Verzögerung 0.45 s =
-   * Mitte des Vorhangs (bahn-auf 0.2–0.92 s), Ende 1.35 s. backwards: vor dem Start zu, danach keine
-   * stehengebliebene transform-Ebene. Die Scroll-Verschiebung hängt an den g-Gruppen und läuft unberührt. */
+  /* Lade-Moment des Lichtbands (Joker 2026-12-13, Referenz „Relay"): einmal öffnet sich ein Fenster von oben
+   * rechts her. Das Fenster (.hero__wisch) fährt von (+100 %, −50 %) auf 0, das Feld darin gleichzeitig von
+   * (−100 %, +50 %) auf 0 – beide Prozent meinen dieselbe Box, die Summe ist in jedem Bild 0: die Bahnen stehen
+   * am Bildschirm still, nur die Kanten wandern (Enden oben rechts zuerst, der Scheitel zuletzt). Dauer,
+   * Verzögerung und Kurve deshalb identisch, sonst zittern die Bahnen. .hero__licht schneidet fest zu, das
+   * verschobene Fenster erzeugt keinen Überlauf. Verzögerung 0.45 s = Mitte des Vorhangs (bahn-auf 0.2–0.92 s),
+   * Ende 1.35 s; der Scheitel leuchtet ab 0.95 s auf (Lichtband.astro). backwards: vor dem Start zu, danach
+   * keine stehengebliebene transform-Ebene. */
   @media (prefers-reduced-motion: no-preference) {
     .hero__wisch,
-    .hero__bahnen {
+    .hero__lichtfeld {
       animation-duration: 0.9s;
       animation-timing-function: var(--ease);
       animation-delay: 0.45s;
@@ -476,15 +452,21 @@ const lichtBahnen = Array.from({ length: 15 }, (_, i) => {
       animation-fill-mode: backwards;
     }
     .hero__wisch { animation-name: wisch-fenster; }
-    .hero__bahnen { animation-name: wisch-bahnen; }
-    @keyframes wisch-fenster { from { transform: translateX(-100%); } }
-    @keyframes wisch-bahnen { from { transform: translateX(100%); } }
+    .hero__lichtfeld { animation-name: wisch-feld; }
+    @keyframes wisch-fenster { from { transform: translate(100%, -50%); } }
+    @keyframes wisch-feld { from { transform: translate(-100%, 50%); } }
   }
 
   /* ab 1280 px: Lead schmaler (6 Spalten) → Foto zwei Zellen früher; Signale in der Bahn über dem
    * Titel und unter den Buttons, vom Textende her ins Bild */
   @media (min-width: 1280px) {
-    .hero__visual { --k: 8; }
+    /* size-Container: die Hero-Karte rechnet mit der Bildbreite (--imgW, wie beim img unten) – dafür braucht
+     * sie die Höhe des Visuals (cqh). Das Visual ist absolut mit inset 0, seine Grösse hängt nicht am Inhalt. */
+    .hero__visual {
+      --k: 8;
+      --imgW: max(100cqh / 0.94, 100cqi - var(--p));
+      container-type: size;
+    }
 
     .hero__signale {
       display: block;

@@ -12,6 +12,12 @@
  * deckend, sonst schiene der Text der unteren durch das Glas.
  * Reduce, ohne Timeline (≥ 64 rem) oder zu niedriges Fenster: ruhige Reihe bzw. Liste ohne Leerstrecke.
  * Kein JS, nur transform/opacity.
+ *
+ * Datenpunkt (Joker 2026-12-13, Referenz „Relay"): jede Karte trägt oben rechts ein Lime-Quadrat „Schritt
+ * erreicht", das Icon steht dann voll. In der Szene startet beides gedämpft (Icon 0.4, Quadrat aus); ein
+ * Lime-Punkt läuft mit der Messlinie zur nächsten Karte und verschwindet an ihrem Rand, dann gehen dort
+ * Icon und Quadrat an. < 64 rem geht jedes Icon mit seiner eigenen view()-Timeline an, bevor die Karte
+ * klebt. Endzustand = statischer Zustand (alle vier an).
  */
 import { Icon } from 'astro-icon/components';
 import { t, anchors, type Lang, type UiKey } from '../i18n/ui';
@@ -80,6 +86,18 @@ const { lang } = Astro.props;
     height: 100%;
     color: var(--ink);
   }
+  /* Lime-Quadrat „Schritt erreicht": ausserhalb des Flusses (die Karte ist position: relative), Ecken 0 wie
+   * überall. < 64 rem in der Ecke (Mitte des Innenabstands) – auf Titelhöhe kam es bei 320 px EN bis auf
+   * 2 px an „Implementation"; ab 64 rem auf Höhe der Icon-Mitte, wo die Messlinie ankommt (eigene Zeile). */
+  .process__ikon::after {
+    content: '';
+    position: absolute;
+    top: calc(var(--panel-pad) / 2 - 0.25rem);
+    right: calc(var(--panel-pad) / 2 - 0.25rem);
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--accent);
+  }
   .process__kopf {
     font-family: var(--font-body);
     font-size: clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem);
@@ -116,6 +134,10 @@ const { lang } = Astro.props;
       padding: var(--karte-pad);
     }
     .process__text { grid-column: auto; }
+    .process__ikon::after {
+      top: calc(var(--karte-pad) + var(--ikon) / 2 - 0.25rem);
+      right: var(--karte-pad);
+    }
     /* left: 100 % = Innenkante des 1-px-Rands → + 1px, damit die Linie genau die Fuge füllt */
     .process__karte:not(:last-child)::after {
       content: '';
@@ -172,6 +194,64 @@ const { lang } = Astro.props;
       .process__karte:nth-child(1)::after { animation-range: contain 20% contain 30%; }
       .process__karte:nth-child(2)::after { animation-range: contain 46% contain 56%; }
       .process__karte:nth-child(3)::after { animation-range: contain 72% contain 82%; }
+
+      /* Lime-Punkt an der Spitze der Linie: startet mittig auf ihrem Anfang, läuft die Fuge entlang
+       * (gleiche Strecke wie die Linie), blendet am Rand der nächsten Karte aus. Danach geht dort das Icon an. */
+      .process__karte:not(:last-child)::before {
+        content: '';
+        position: absolute;
+        top: calc(var(--karte-pad) + var(--ikon) / 2 - 0.25rem + 0.5px);
+        left: calc(100% + 1px - 0.25rem);
+        width: 0.5rem;
+        height: 0.5rem;
+        background: var(--accent);
+        animation-name: process-punkt;
+        animation-duration: 1ms;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --ablauf;
+      }
+      .process__karte:nth-child(1)::before { animation-range: contain 20% contain 30%; }
+      .process__karte:nth-child(2)::before { animation-range: contain 46% contain 56%; }
+      .process__karte:nth-child(3)::before { animation-range: contain 72% contain 82%; }
+
+      .process__ikon,
+      .process__ikon::after {
+        animation-duration: 1ms;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --ablauf;
+      }
+      .process__ikon { animation-name: process-ikon; }
+      .process__ikon::after { animation-name: process-an; }
+      .process__karte:nth-child(1) .process__ikon,
+      .process__karte:nth-child(1) .process__ikon::after { animation-range: contain 2% contain 6%; }
+      .process__karte:nth-child(2) .process__ikon,
+      .process__karte:nth-child(2) .process__ikon::after { animation-range: contain 29% contain 32%; }
+      .process__karte:nth-child(3) .process__ikon,
+      .process__karte:nth-child(3) .process__ikon::after { animation-range: contain 55% contain 58%; }
+      .process__karte:nth-child(4) .process__ikon,
+      .process__karte:nth-child(4) .process__ikon::after { animation-range: contain 81% contain 84%; }
+    }
+  }
+
+  /* Stapel < 64 rem: jedes Icon geht an, während seine Karte von unten hereinkommt – vor dem Kleben
+   * (cover 35 % liegt bei 390–1023 px unter jeder Klebe-Höhe). Ohne Timeline/Reduce: an. */
+  @supports (animation-timeline: view()) {
+    @media (max-width: 63.9375rem) and (prefers-reduced-motion: no-preference) {
+      .process__ikon,
+      .process__ikon::after {
+        animation-duration: 1ms;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --ablauf-ikon;
+        animation-range: cover 20% cover 35%;
+      }
+      .process__ikon {
+        view-timeline-name: --ablauf-ikon;
+        animation-name: process-ikon;
+      }
+      .process__ikon::after { animation-name: process-an; }
     }
   }
 
@@ -220,4 +300,12 @@ const { lang } = Astro.props;
     from { transform: scaleX(0); }
     to { transform: scaleX(1); }
   }
+  @keyframes process-punkt {
+    from { opacity: 0; transform: none; }
+    12% { opacity: 1; }
+    82% { opacity: 1; }
+    to { opacity: 0; transform: translateX(var(--fuge)); }
+  }
+  @keyframes process-ikon { from { opacity: 0.4; } }
+  @keyframes process-an { from { opacity: 0; } }
 </style>

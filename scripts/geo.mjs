@@ -13,10 +13,30 @@ import { focus } from '../src/data/focus.ts';
 import { stack } from '../src/data/stack.ts';
 import { process } from '../src/data/process.ts';
 import { stats } from '../src/data/stats.ts';
+import { stationen } from '../src/data/stationen.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const pub = join(root, 'public');
 const SITE = 'https://eyupbahar.com';
+
+const mmjjjj = (s) => `${s.slice(5, 7)}/${s.slice(0, 4)}`;
+
+// Fallstudien nach Startjahr (erstes MM/JJJJ in period), jedes Jahr dazwischen – wie Kennzahlen.astro
+function proJahr(projects) {
+  const jahre = projects.map((p) => Number(/\d{2}\/(\d{4})/.exec(p.period)?.[1])).filter(Number.isFinite);
+  const out = [];
+  for (let j = Math.min(...jahre); j <= Math.max(...jahre); j++) out.push([j, jahre.filter((x) => x === j).length]);
+  return out;
+}
+
+// Beginn, dann Ende aus period („MM/JJJJ" oder „MM/JJJJ – MM/JJJJ") – gleiche Ordnung wie ProjektZeitleiste.astro
+function zeitIndex(period) {
+  const m = period.match(/\d{2}\/\d{4}/g) ?? [];
+  const mon = (x) => Number(x.slice(3, 7)) * 12 + Number(x.slice(0, 2)) - 1;
+  const von = m[0] ? mon(m[0]) : Infinity;
+  const bis = m[1] ? mon(m[1]) : von;
+  return von * 1000 + bis;
+}
 
 function readProjects(lang) {
   const dir = join(root, 'src/content/projects', lang);
@@ -64,6 +84,15 @@ for (const lang of ['de', 'en']) {
     `- ${projects.length} ${u['stats.cases']}`,
     `- ${stats.languages} ${u['stats.languages']}`,
     '',
+    // Diagramme unter den Kennzahlen (2026-12-13) – gleiche Daten wie Kennzahlen.astro
+    `### ${u['stats.stationen']}`,
+    '',
+    ...stationen.map((s) => `- ${mmjjjj(s.von)} – ${s.bis ? mmjjjj(s.bis) : u['stats.heute']}: ${u[`stats.${s.art}`]}`),
+    '',
+    `### ${u['stats.proJahr']}`,
+    '',
+    ...proJahr(projects).map(([j, n]) => `- ${j}: ${n}`),
+    '',
     `## ${u['facts.label']}`,
     '',
     `- ${u['facts.location']}: ${profile.region[lang]}`,
@@ -96,6 +125,13 @@ for (const lang of ['de', 'en']) {
       .map((p) => `- [${p.title}](${SITE}${routes.project(p.slug)[lang]}): ${p.summary}`),
     '',
     `[${u['projects.all']}](${SITE}${routes.projects[lang]})`,
+    '',
+    // Zeitleiste unter dem Slider (ProjektZeitleiste.astro, 2026-12-13): alle Fallstudien nach Beginn
+    `### ${u['projects.zeitleiste']}`,
+    '',
+    ...[...projects]
+      .sort((a, b) => zeitIndex(a.period) - zeitIndex(b.period))
+      .map((p) => `- ${p.period}: [${p.title}](${SITE}${routes.project(p.slug)[lang]})`),
     '',
     `## ${u['contact.title']}`,
     '',

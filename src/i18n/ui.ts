@@ -71,6 +71,13 @@ export const ui = {
     'stats.companies': 'Unternehmen',
     'stats.cases': 'Fallstudien',
     'stats.languages': 'Sprachen',
+    // Kennzahlen-Diagramme (Joker 2026-12-13, Entwurf → CLAUDE.md Offene Punkte): Stationen aus dem Lebenslauf
+    // (src/data/stationen.ts), Fallstudien aus der Collection nach dem ersten Jahr von `period`
+    'stats.stationen': 'Stationen seit 2021',
+    'stats.anstellung': 'Anstellung',
+    'stats.weiterbildung': 'Deutschkurs · Weiterbildung',
+    'stats.heute': 'heute',
+    'stats.proJahr': 'Fallstudien nach Startjahr',
     'contact.headline': 'Sprechen wir.',
 
     // Ablauf (Entwurf: beschreibt die tatsächliche Arbeitsweise mit automatisierten Prüfungen)
@@ -87,6 +94,19 @@ export const ui = {
     'process.ship.title': 'Auslieferung',
     'process.ship.text': 'Deployment auf Vercel, Dokumentation für die Übergabe.',
 
+    // Hero-Karte (Joker 2026-12-13, Referenz „Relay"; Entwurf → CLAUDE.md Offene Punkte). Dekor, aria-hidden;
+    // die Unterzeilen sind Kurzformen der process.*.text oben, die Liste kommt aus der Collection.
+    'karte.titel': 'Ablauf',
+    'karte.umfang': '{n} Schritte · 1 Prüfung',
+    'karte.status': 'aktiv',
+    'karte.analysis': 'Ziel · Inhalte · Daten',
+    'karte.build': 'Astro · TypeScript',
+    'karte.review': 'Build · Typen · Tests',
+    'karte.ship': 'Vercel',
+    'karte.ja': 'ja',
+    'karte.nein': 'nein',
+    'karte.log': 'Letzte Auslieferungen',
+
     // CTA-Band (Entwurf, hängt am offenen Punkt „Status")
     'cta.text': 'Ich suche eine Stelle als Softwareentwickler im Raum Bern.',
     'cta.contact': 'Kontakt aufnehmen',
@@ -99,6 +119,7 @@ export const ui = {
     'projects.stack': 'Stack',
     'projects.mobileAlt': 'Dieselbe Startseite in der mobilen Ansicht',
     'projects.all': 'Alle Projekte',
+    'projects.zeitleiste': 'Alle Fallstudien im Zeitverlauf', // Entwurf 2026-12-13 → Offene Punkte
     // Projekte-Seite /projekte/ (specs/001-projekt-slider). Beschreibung nur aus den Projektdaten.
     'projects.page.title': 'Projekte',
     'projects.page.metaTitle': 'Projekte: Websites und Web-Applikationen',
@@ -184,6 +205,11 @@ export const ui = {
     'stats.companies': 'Companies',
     'stats.cases': 'Case studies',
     'stats.languages': 'Languages',
+    'stats.stationen': 'Positions since 2021',
+    'stats.anstellung': 'Employment',
+    'stats.weiterbildung': 'German course · training',
+    'stats.heute': 'today',
+    'stats.proJahr': 'Case studies by start year',
     'contact.headline': "Let's talk.",
 
     'process.title': 'How I work',
@@ -199,6 +225,17 @@ export const ui = {
     'process.ship.title': 'Delivery',
     'process.ship.text': 'Deployment on Vercel, documentation for the handover.',
 
+    'karte.titel': 'Workflow',
+    'karte.umfang': '{n} steps · 1 check',
+    'karte.status': 'active',
+    'karte.analysis': 'Goal · content · data',
+    'karte.build': 'Astro · TypeScript',
+    'karte.review': 'Build · types · tests',
+    'karte.ship': 'Vercel',
+    'karte.ja': 'yes',
+    'karte.nein': 'no',
+    'karte.log': 'Latest deliveries',
+
     'cta.text': 'I am looking for a position as a software developer in the Bern area.',
     'cta.contact': 'Get in touch',
 
@@ -210,6 +247,7 @@ export const ui = {
     'projects.stack': 'Stack',
     'projects.mobileAlt': 'The same home page in the mobile view',
     'projects.all': 'All projects',
+    'projects.zeitleiste': 'All case studies over time',
     'projects.page.title': 'Projects',
     'projects.page.metaTitle': 'Projects: websites and web applications',
     'projects.page.description':

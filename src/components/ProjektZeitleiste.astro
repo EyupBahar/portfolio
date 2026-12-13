@@ -1,0 +1,97 @@
+---
+/**
+ * Projekt-Zeitleiste unter dem Slider (Joker 2026-12-13; nur echte Daten): alle Fallstudien der Sprache, nach
+ * Beginn sortiert (dann Ende; Monate aus `period`, Format „MM/JJJJ" oder „MM/JJJJ – MM/JJJJ"), je Zeile Titel
+ * (Link zur Fallstudie) links, Zeitraum rechts. Die Balken-Grafik ist entfernt (Joker 2026-12-13, „Liste bleibt").
+ */
+import { getCollection } from 'astro:content';
+import { t, routes, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+/* „MM/JJJJ" → Monatsindex, nur für die Sortierung */
+const mon = (s: string) => Number(s.slice(3, 7)) * 12 + Number(s.slice(0, 2)) - 1;
+const zeilen = (await getCollection('projects', (p) => p.id.startsWith(`${lang}/`)))
+  .map((p) => {
+    const m = p.data.period.match(/\d{2}\/\d{4}/g) ?? [];
+    const von = m[0] ? mon(m[0]) : NaN;
+    const bis = m[1] ? mon(m[1]) : von;
+    const slug = p.id.replace(`${lang}/`, '');
+    return { titel: p.data.title, period: p.data.period, href: routes.project(slug)[lang], von, bis };
+  })
+  .filter((z) => Number.isFinite(z.von))
+  .sort((a, b) => a.von - b.von || a.bis - b.bis);
+---
+
+<div class="panel zl">
+  <h3 class="mono zl__titel">{t(lang, 'projects.zeitleiste')}</h3>
+  <ol class="zl__liste" role="list">
+    {zeilen.map((z) => (
+      <li class="zl__zeile">
+        <a class="zl__name" href={z.href}>{z.titel}</a>
+        <span class="mono zl__zeit">{z.period}</span>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .zl {
+    --zl-pad: clamp(1.1rem, 0.8rem + 1.2vw, 1.75rem);
+    display: grid;
+    gap: 1rem;
+    margin-top: var(--panel-gap);
+    padding: var(--zl-pad);
+  }
+  /* Kopf wie die Kennzahlen-Bezeichnungen: Mono, klein, Lime-Quadrat (Ecken 0), keine Grossbuchstaben */
+  .zl__titel {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    color: var(--ink-soft);
+    font-size: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+    font-weight: 400;
+    line-height: 1.35;
+  }
+  .zl__titel::before {
+    content: '';
+    flex: none;
+    width: 0.375rem;
+    height: 0.375rem;
+    background: var(--accent);
+    transform: translateY(-0.1em);
+  }
+
+  .zl__liste {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* Name links, Zeitraum rechts – jede Breite */
+  .zl__zeile {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.35rem 1rem;
+    padding-block: 0.7rem;
+    border-top: 1px solid var(--hairline);
+  }
+  .zl__name {
+    color: var(--ink);
+    text-decoration: none;
+    text-underline-offset: 0.2em;
+  }
+  .zl__name:hover,
+  .zl__name:focus-visible { text-decoration: underline; }
+  .zl__zeit {
+    color: var(--ink-soft);
+    font-size: 0.75rem;
+    white-space: nowrap;
+    text-align: right;
+  }
+</style>

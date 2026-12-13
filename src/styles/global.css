@@ -105,8 +105,43 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
  * Lichtkante oben, kein Schatten, kein Radius (DESIGN.md → Signatur 1). Innenabstand --panel-pad. */
 .panel {
   background: var(--glass);
+  background-color: var(--glass-grund, transparent);
   border: 1px solid var(--glass-edge);
   border-top-color: var(--glass-light);
+}
+
+/* Zeiger-Ring (Joker 2026-12-13, Referenz „Relay"): entsteht in src/scripts/zeiger.ts (nur Startseite, feiner
+ * Zeiger, ohne Reduce) und folgt der Maus; die Position setzt das Skript als `translate` (nicht `transform`, sonst
+ * skaliert `scale` die Verschiebung mit). Quadratisch (Ecken 0),
+ * 1px Lime, über Links/Tasten grösser. Nie Ersatz für den nativen Zeiger, nie Klickziel. */
+.zeiger {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 90;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: -0.875rem 0 0 -0.875rem;
+  border: 1px solid var(--accent);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s var(--ease), scale 0.2s var(--ease);
+}
+.zeiger.is-da { opacity: 0.8; }
+.zeiger.is-ueber { scale: 1.5; }
+@media (forced-colors: active), (prefers-reduced-motion: reduce) {
+  .zeiger { display: none; }
+}
+
+/* Lichtband unter Glas (Joker 2026-12-13): wo das Nachleuchten der Startseite läuft (Lichtband.astro, nur mit
+ * Scroll-Timeline und ohne Reduce), bekommen Glasflächen einen fast deckenden Grund in Seitenfarbe
+ * (--glass-grund; genutzt von .panel, Focus-Karten, Stack-Panel). Über reinem Grund sieht das Glas gleich aus;
+ * das Leuchten (und das Messfeld) scheint nur noch schwach durch. Ohne ihn fiel --ink-soft auf den
+ * Focus-Karten auf 3.45:1 (gemessen 1440); die knappste Glasstelle liegt ohne Leuchten schon bei 4.7:1. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :root:has(.lb--seite) { --glass-grund: rgb(14 16 13 / 0.85); }
+  }
 }
 
 /* Sektionen der Startseite: gleicher Abstand nach unten, gleiche Überschrift.

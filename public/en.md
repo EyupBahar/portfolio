@@ -9,6 +9,24 @@ I build websites and web applications with Astro, Next.js, Angular and React, AI
 - 7 Case studies
 - 3 Languages
 
+### Positions since 2021
+
+- 10/2021 – 10/2022: Employment
+- 10/2022 – 09/2023: Employment
+- 10/2023 – 09/2024: German course · training
+- 10/2024 – 03/2025: Employment
+- 04/2025 – 05/2026: German course · training
+- 06/2026 – today: Employment
+
+### Case studies by start year
+
+- 2021: 1
+- 2022: 0
+- 2023: 0
+- 2024: 0
+- 2025: 1
+- 2026: 5
+
 ## At a glance
 
 - Location: Bern area, Switzerland
@@ -43,6 +61,16 @@ Astro, Next.js, Angular, React, TypeScript, Node.js, Supabase, Firebase, Postgre
 - [Euphrat Reinigung](https://eyupbahar.com/en/projects/euphrat-reinigung/): Website for a cleaning company in the Bern region – five service pages, eight local pages for local search, quote requests through a form and quick contact via WhatsApp and phone on mobile.
 
 [All projects](https://eyupbahar.com/en/projects/)
+
+### All case studies over time
+
+- 10/2021 – 10/2022: [Kemerburgaz Kent Ormanı](https://eyupbahar.com/en/projects/kent-ormani/)
+- 11/2025 – 01/2026: [Pinocchio Shop](https://eyupbahar.com/en/projects/pinocchio-shop/)
+- 06/2026: [Helvetia Machine](https://eyupbahar.com/en/projects/helvetia-machine/)
+- 06/2026 – 10/2026: [Zweirad Gisin](https://eyupbahar.com/en/projects/zweirad-gisin/)
+- 07/2026 – 10/2026: [Norsk med Rita](https://eyupbahar.com/en/projects/norskmedrita/)
+- 09/2026 – 11/2026: [SMASH Münsingen](https://eyupbahar.com/en/projects/smash-muensingen/)
+- 09/2026 – 11/2026: [Euphrat Reinigung](https://eyupbahar.com/en/projects/euphrat-reinigung/)
 
 ## Contact
 

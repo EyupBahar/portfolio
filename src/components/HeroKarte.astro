@@ -1,0 +1,304 @@
+---
+/**
+ * Hero-Karte (Joker 2026-12-13, Referenz „Relay"; DESIGN.md → Signatur 10): ein kleines, schräg gestelltes
+ * Arbeits-Panel rechts unten im Hero, über Schulter und Shirt – das Gesicht bleibt frei. Nur ab 1280 px; darunter
+ * fehlt der Platz neben dem Gesicht. Reiner Dekor (aria-hidden): dieselbe Information steht im Ablauf und in den
+ * Projekten.
+ *
+ * Inhalt nur aus echten Quellen: die vier Schritte aus src/data/process.ts mit Titeln aus ui.ts (Unterzeilen =
+ * Kurzformen der Ablauf-Texte), der Prüfungs-Zweig „ja → Auslieferung / nein → zurück zur Umsetzung" wie im
+ * Ablauf beschrieben, „Letzte Auslieferungen" = die drei Projekte mit Live-Website und dem jüngsten Ende ihres
+ * Zeitraums (period), bei Gleichstand nach order – ändert sich die Collection, ändert sich die Liste.
+ *
+ * Lage (Hero.astro liefert --p, --imgW, --gutter, --section-y): links bündig 1.5rem rechts vom Gesicht (Gesicht
+ * = 21–52 % der Bildbreite), unten 1.5rem über den Kennzahlen, Breite bis 26rem bzw. bis zum Rand.
+ * Bewegung: einmal beim Laden (nach dem Lichtband) läuft ein Punkt Analyse → Umsetzung → Prüfung → Auslieferung,
+ * die Knoten blinken bei seiner Ankunft, die Liste kommt Zeile für Zeile – Ende nach 3.4 s, danach steht alles.
+ * Mit feinem Zeiger neigt sich die Karte leicht zum Zeiger (src/scripts/zeiger.ts, ±5°). Reduce: Endzustand.
+ */
+import { getCollection } from 'astro:content';
+import { t, type Lang, type UiKey } from '../i18n/ui';
+import { process } from '../data/process';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const ende = (period: string) => {
+  const m = [...period.matchAll(/(\d{2})\/(\d{4})/g)].pop();
+  return m ? { text: `${m[1]}/${m[2]}`, wert: Number(m[2]) * 12 + Number(m[1]) } : { text: '', wert: 0 };
+};
+const auslieferungen = (await getCollection('projects', (p) => p.id.startsWith(`${lang}/`)))
+  .filter((p) => p.data.liveUrl)
+  .map((p) => ({ titel: p.data.title, order: p.data.order, ende: ende(p.data.period) }))
+  .sort((a, b) => b.ende.wert - a.ende.wert || a.order - b.order)
+  .slice(0, 3);
+
+const schritte = process.map((s) => ({
+  titel: t(lang, `process.${s.key}.title` as UiKey),
+  unter: t(lang, `karte.${s.key}` as UiKey),
+}));
+---
+
+<div class="hk" aria-hidden="true">
+  <div class="hk__flaeche" data-hk>
+    <div class="hk__kopf">
+      <span class="hk__titel">{t(lang, 'karte.titel')}</span>
+      <span class="hk__mono">{t(lang, 'karte.umfang').replace('{n}', String(schritte.length))}</span>
+      <span class="hk__status hk__mono">{t(lang, 'karte.status')}</span>
+    </div>
+
+    <div class="hk__fluss">
+      {schritte.map((s, i) => (
+        <div class={`hk__knoten hk__knoten--${i + 1}`}>
+          <span class="hk__nr hk__mono">{String(i + 1).padStart(2, '0')}</span>
+          <span class="hk__name">{s.titel}</span>
+          <span class="hk__unter hk__mono">{s.unter}</span>
+        </div>
+      ))}
+      {/* Kanten: a = Analyse → Umsetzung, b = Umsetzung ↓ Prüfung (daneben „nein" ↑ zurück), c = Prüfung → Auslieferung („ja") */}
+      <span class="hk__kante hk__kante--a"><span class="hk__lauf"></span></span>
+      <span class="hk__kante hk__kante--b"><span class="hk__lauf"></span></span>
+      <span class="hk__kante hk__kante--zurueck"><span class="hk__marke hk__mono">{t(lang, 'karte.nein')}</span></span>
+      <span class="hk__kante hk__kante--c"><span class="hk__lauf"></span><span class="hk__marke hk__mono">{t(lang, 'karte.ja')}</span></span>
+    </div>
+
+    <div class="hk__log">
+      <span class="hk__mono">{t(lang, 'karte.log')}</span>
+      <ol class="hk__liste" role="list">
+        {auslieferungen.map((a) => (
+          <li class="hk__zeile">
+            <span class="hk__datum hk__mono">{a.ende.text}</span>
+            <span class="hk__projekt">{a.titel}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</div>
+
+<style>
+  .hk { display: none; }
+
+  @media (min-width: 1280px) {
+    .hk {
+      display: block;
+      position: absolute;
+      left: calc(var(--p) + 0.52 * var(--imgW) + 1.5rem);
+      width: min(26rem, 100cqi - var(--p) - 0.52 * var(--imgW) - 1.5rem - var(--gutter));
+      bottom: calc(0.5 * var(--section-y) + 1.5rem);
+      perspective: 1100px;
+      perspective-origin: 0% 50%;
+      pointer-events: none;
+    }
+  }
+
+  /* Fläche: Glas auf fast deckendem Grund – das Lichtband läuft dahinter nur noch als Schimmer durch.
+   * Schräg gestellt, die rechte Kante näher (wie Relay); --zx/--zy setzt zeiger.ts (−1 … 1). */
+  .hk__flaeche {
+    --zx: 0;
+    --zy: 0;
+    position: relative;
+    transform-style: preserve-3d;
+    transform: rotateY(calc(-11deg + var(--zx) * 5deg)) rotateX(calc(5deg - var(--zy) * 5deg));
+    transform-origin: 0% 50%;
+    transition: transform 0.25s var(--ease);
+    background: var(--glass), rgb(12 14 11 / 0.9);
+    border: 1px solid var(--glass-edge);
+    border-top-color: var(--glass-light);
+    font-size: 0.8125rem;
+    line-height: 1.3;
+  }
+
+  .hk__mono {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    color: var(--ink-soft);
+  }
+
+  .hk__kopf {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .hk__titel { font-weight: 500; }
+  .hk__status {
+    margin-left: auto;
+    color: var(--accent);
+  }
+  .hk__status::before {
+    content: '';
+    display: inline-block;
+    width: 0.375rem;
+    height: 0.375rem;
+    margin-right: 0.4rem;
+    background: var(--accent);
+    vertical-align: 0.05em;
+  }
+
+  /* Fluss: 2 × 2, Kanten in den Zwischenräumen */
+  .hk__fluss {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 2.25rem minmax(0, 1fr);
+    grid-template-rows: auto 2.5rem auto;
+    padding: 1rem;
+    transform-style: preserve-3d;
+  }
+  .hk__knoten {
+    position: relative;
+    display: grid;
+    gap: 0.1rem;
+    padding: 0.5rem 0.65rem;
+    background: var(--band);
+    border: 1px solid var(--hairline-strong);
+  }
+  /* Lime-Rahmen als eigene Ebene: blinkt bei Ankunft (nur opacity); die Auslieferung bleibt hell */
+  .hk__knoten::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border: 1px solid var(--accent);
+    opacity: 0;
+  }
+  .hk__knoten--4::after { opacity: 1; }
+  .hk__knoten--1 { grid-area: 1 / 1; transform: translateZ(1.75rem); } /* Start ragt aus der Karte */
+  .hk__knoten--2 { grid-area: 1 / 3; }
+  .hk__knoten--3 { grid-area: 3 / 3; }
+  .hk__knoten--4 { grid-area: 3 / 1; }
+  .hk__nr { font-size: 0.625rem; }
+  .hk__name { font-weight: 500; }
+  .hk__unter { font-size: 0.625rem; } /* darf umbrechen – abgeschnitten las sich „Da…" (1280/1440) */
+
+  .hk__kante { position: relative; }
+  .hk__kante::before {
+    content: '';
+    position: absolute;
+    background: var(--accent);
+    opacity: 0.6;
+  }
+  .hk__kante--a,
+  .hk__kante--c { align-self: center; height: 1px; }
+  .hk__kante--a { grid-area: 1 / 2; }
+  .hk__kante--c { grid-area: 3 / 2; }
+  .hk__kante--a::before,
+  .hk__kante--c::before { inset: 0; }
+  .hk__kante--b,
+  .hk__kante--zurueck { grid-area: 2 / 3; }
+  .hk__kante--b::before { left: 30%; top: 0; bottom: 0; width: 1px; }
+  .hk__kante--zurueck::before { left: 70%; top: 0; bottom: 0; width: 1px; background: var(--ink-soft); opacity: 0.5; }
+
+  .hk__marke {
+    position: absolute;
+    top: 50%;
+    translate: -50% -50%;
+    padding: 0 0.3rem;
+    background: var(--paper);
+    border: 1px solid var(--hairline);
+    font-size: 0.625rem;
+    line-height: 1.5;
+  }
+  .hk__kante--zurueck .hk__marke { left: 70%; }
+  .hk__kante--c .hk__marke { left: 50%; }
+
+  /* Laufender Punkt: die Hülle ist so gross wie die Kante und fährt um 100 % ihrer eigenen Länge – der Punkt an
+   * ihrem Anfang wandert damit genau von Knoten zu Knoten. Ruhezustand: unsichtbar. */
+  .hk__lauf {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+  .hk__lauf::before {
+    content: '';
+    position: absolute;
+    width: 0.375rem;
+    height: 0.375rem;
+    background: var(--accent);
+  }
+  .hk__kante--a .hk__lauf::before { left: 0; top: -0.1875rem; }
+  .hk__kante--b .hk__lauf { left: 30%; }
+  .hk__kante--b .hk__lauf::before { left: -0.1875rem; top: 0; }
+  .hk__kante--c .hk__lauf::before { right: 0; top: -0.1875rem; }
+
+  .hk__log {
+    display: grid;
+    gap: 0.4rem;
+    padding: 0.7rem 1rem 0.85rem;
+    border-top: 1px solid var(--hairline);
+  }
+  .hk__liste {
+    display: grid;
+    gap: 0.3rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .hk__zeile {
+    display: grid;
+    grid-template-columns: 0.375rem 4rem minmax(0, 1fr);
+    gap: 0.6rem;
+    align-items: center;
+    font-size: 0.75rem;
+  }
+  .hk__zeile::before {
+    content: '';
+    width: 0.375rem;
+    height: 0.375rem;
+    background: var(--ink-soft);
+  }
+  .hk__zeile:first-child::before { background: var(--accent); }
+  .hk__projekt {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* — Einmal beim Laden (Lichtband-Wisch endet 1.35 s): Karte 1.0 s, Punkt 1.55–2.7 s, Liste bis 3.4 s — */
+  @media (prefers-reduced-motion: no-preference) {
+    .hk,
+    .hk__lauf,
+    .hk__knoten::after,
+    .hk__zeile {
+      animation-timing-function: var(--ease);
+      animation-iteration-count: 1;
+      animation-fill-mode: backwards;
+    }
+    .hk {
+      animation-name: hk-ein;
+      animation-duration: 0.55s;
+      animation-delay: 1s;
+    }
+    @keyframes hk-ein { from { opacity: 0; translate: 0 1rem; } }
+
+    .hk__lauf {
+      animation-timing-function: linear;
+      animation-duration: 0.4s;
+    }
+    .hk__kante--a .hk__lauf { animation-name: hk-lauf-x; animation-delay: 1.55s; }
+    .hk__kante--b .hk__lauf { animation-name: hk-lauf-y; animation-delay: 1.95s; animation-duration: 0.35s; }
+    .hk__kante--c .hk__lauf { animation-name: hk-lauf-x-zurueck; animation-delay: 2.3s; }
+    @keyframes hk-lauf-x { from { opacity: 1; transform: translateX(0); } 90% { opacity: 1; } to { opacity: 0; transform: translateX(100%); } }
+    @keyframes hk-lauf-y { from { opacity: 1; transform: translateY(0); } 90% { opacity: 1; } to { opacity: 0; transform: translateY(100%); } }
+    @keyframes hk-lauf-x-zurueck { from { opacity: 1; transform: translateX(0); } 90% { opacity: 1; } to { opacity: 0; transform: translateX(-100%); } }
+
+    .hk__knoten::after { animation-duration: 0.6s; animation-name: hk-blink; }
+    .hk__knoten--1::after { animation-delay: 1.4s; }
+    .hk__knoten--2::after { animation-delay: 1.95s; }
+    .hk__knoten--3::after { animation-delay: 2.3s; }
+    .hk__knoten--4::after { animation-name: hk-an; animation-duration: 0.4s; animation-delay: 2.7s; }
+    @keyframes hk-blink { from { opacity: 0; } 30% { opacity: 1; } to { opacity: 0; } }
+    @keyframes hk-an { from { opacity: 0; } }
+
+    .hk__zeile { animation-name: hk-zeile; animation-duration: 0.35s; animation-delay: 2.75s; }
+    .hk__zeile:nth-child(2) { animation-delay: 2.9s; }
+    .hk__zeile:nth-child(3) { animation-delay: 3.05s; }
+    @keyframes hk-zeile { from { opacity: 0; translate: 0 0.5rem; } }
+  }
+
+  @media (forced-colors: active) {
+    .hk { display: none; }
+  }
+</style>

@@ -12,11 +12,20 @@
  * Lime-Umbau (Joker 2026-12-13, Referenz „Relay"): Zellen als Dashboard-Kacheln – links oben die Bezeichnung
  * in Mono mit quadratischem Lime-Zustandspunkt, rechts oben das Icon klein, darunter die Zahl gross und
  * linksbündig. Daten und Zähler unverändert.
+ * Diagramme (Joker 2026-12-13, Daten-Animationen nach „Relay"; nur echte Daten): zweites Panel darunter.
+ *   – Stationen seit 2021: ein Band über die Monate von der ersten Station bis zum Build-Monat, Anstellungen
+ *     Lime, Deutschkurs/Weiterbildung gedämpft (src/data/stationen.ts, aus dem Lebenslauf; keine Firmennamen).
+ *     Positionen als SVG-Attribute (CSP erlaubt kein style="…"), Zeiträume für Screenreader als Liste.
+ *   – Fallstudien nach Startjahr: isometrische Säulen, gezählt aus der Collection (erstes MM/JJJJ in
+ *     `period`), jedes Jahr von der ersten bis zur letzten Fallstudie, auch leere; die höchste in Lime.
+ *   Einmal beim Sichtbarwerden (`sichtbar.ts`): das Band zieht sich von links auf (1.4 s), die Säulen wachsen
+ *   nacheinander (Takt 0.1 s), ihre Zahlen erscheinen danach – alles ≤ 2 s. Ohne JS/Reduce: Endzustand.
  */
 import { getCollection } from 'astro:content';
 import { Icon } from 'astro-icon/components';
 import { t, type Lang } from '../i18n/ui';
 import { stats } from '../data/stats';
+import { stationen } from '../data/stationen';
 
 interface Props {
   lang: Lang;
@@ -24,7 +33,47 @@ interface Props {
 
 const { lang } = Astro.props;
 
-const cases = (await getCollection('projects', (p) => p.id.startsWith(`${lang}/`))).length;
+const projekte = await getCollection('projects', (p) => p.id.startsWith(`${lang}/`));
+const cases = projekte.length;
+
+/* Stationen-Band: Monatsindex ab der ersten Station; „heute" = Build-Monat (statische Seite) */
+const monat = (s: string) => Number(s.slice(0, 4)) * 12 + Number(s.slice(5, 7)) - 1;
+const mmjjjj = (s: string) => `${s.slice(5, 7)}/${s.slice(0, 4)}`;
+const jetzt = new Date();
+const heute = jetzt.getFullYear() * 12 + jetzt.getMonth();
+const start = monat(stationen[0].von);
+const spanne = heute + 1 - start;
+const artText = { anstellung: t(lang, 'stats.anstellung'), weiterbildung: t(lang, 'stats.weiterbildung') };
+const band = stationen.map((s) => ({
+  x: monat(s.von) - start,
+  w: (s.bis ? monat(s.bis) : heute) + 1 - monat(s.von),
+  art: s.art,
+  text: `${mmjjjj(s.von)} – ${s.bis ? mmjjjj(s.bis) : t(lang, 'stats.heute')}: ${artText[s.art]}`,
+}));
+
+/* Fallstudien nach Startjahr (erstes MM/JJJJ in period); jedes Jahr dazwischen, auch leere */
+const jahre = projekte
+  .map((p) => Number(/\d{2}\/(\d{4})/.exec(p.data.period)?.[1]))
+  .filter((j) => Number.isFinite(j));
+const jahrVon = Math.min(...jahre);
+const jahrBis = Math.max(...jahre);
+const saeulen = Array.from({ length: jahrBis - jahrVon + 1 }, (_, i) => {
+  const jahr = jahrVon + i;
+  return { jahr, n: jahre.filter((j) => j === jahr).length };
+});
+const nMax = Math.max(...saeulen.map((s) => s.n));
+/* Isometrische Säule, viewBox 0 0 44 110: Grundlinie y 108, Körper 30 breit, Tiefe (12, −8), Höhe ∝ n
+ * (höchste 90); leeres Jahr = flache Platte 1.5. Zahl 6 Einheiten über dem Deckel. */
+const r = (v: number) => Math.round(v * 100) / 100;
+const koerper = (n: number) => {
+  const h = r(n === 0 ? 1.5 : (n / nMax) * 90);
+  return {
+    front: `M1 ${r(108 - h)}H31V108H1Z`,
+    seite: `M31 ${r(108 - h)}L43 ${r(100 - h)}V100L31 108Z`,
+    deckel: `M1 ${r(108 - h)}L13 ${r(100 - h)}H43L31 ${r(108 - h)}Z`,
+    zahlY: r(100 - h - 6),
+  };
+};
 
 const items = [
   { icon: 'ph:calendar-check-light', value: stats.years, label: t(lang, 'stats.years') },
@@ -47,17 +96,70 @@ const items = [
         </div>
       ))}
     </dl>
+
+    <div class="panel kennzahlen__diagramme" data-sichtbar>
+      <figure class="kennzahlen__diagramm">
+        <figcaption class="kennzahlen__label">{t(lang, 'stats.stationen')}</figcaption>
+        <div class="stationen">
+          <svg class="stationen__band" viewBox={`0 0 ${spanne} 1`} preserveAspectRatio="none" aria-hidden="true">
+            <g class="stationen__lauf">
+              {band.map((b) => (
+                <rect class={`stationen__teil stationen__teil--${b.art}`} x={b.x} y="0" width={b.w} height="1" />
+              ))}
+            </g>
+          </svg>
+          <div class="mono stationen__achse" aria-hidden="true">
+            <span>{mmjjjj(stationen[0].von)}</span>
+            <span>{t(lang, 'stats.heute')}</span>
+          </div>
+          <ul class="stationen__legende" role="list" aria-hidden="true">
+            <li class="stationen__legende-eintrag stationen__legende-eintrag--anstellung">{artText.anstellung}</li>
+            <li class="stationen__legende-eintrag stationen__legende-eintrag--weiterbildung">{artText.weiterbildung}</li>
+          </ul>
+          <ol class="visually-hidden">
+            {band.map((b) => <li>{b.text}</li>)}
+          </ol>
+        </div>
+      </figure>
+      <figure class="kennzahlen__diagramm">
+        <figcaption class="kennzahlen__label">{t(lang, 'stats.proJahr')}</figcaption>
+        <ol class="jahre" role="list">
+          {saeulen.map((s) => {
+            const k = koerper(s.n);
+            return (
+              <li class:list={['jahre__saeule', { 'jahre__saeule--max': s.n === nMax, 'jahre__saeule--null': s.n === 0 }]}>
+                <span class="visually-hidden">{s.jahr}: {s.n}</span>
+                <svg class="jahre__svg" viewBox="0 0 44 110" aria-hidden="true">
+                  <g class="jahre__koerper">
+                    <path class="jahre__front" d={k.front} />
+                    <path class="jahre__seite" d={k.seite} />
+                    <path class="jahre__deckel" d={k.deckel} />
+                  </g>
+                  <text class="jahre__zahl" x="16" y={k.zahlY} text-anchor="middle">{s.n}</text>
+                </svg>
+                <span class="mono jahre__jahr" aria-hidden="true">{s.jahr}</span>
+              </li>
+            );
+          })}
+        </ol>
+      </figure>
+    </div>
   </div>
 </section>
 
 <script>
   import '../scripts/sayac.js';
+  import { initSichtbar } from '../scripts/sichtbar';
+  initSichtbar();
 </script>
 
 <style>
   /* Rückt unter das Hero-Ende (dessen Unterabstand ist eine volle --section-y): das Glas liegt über dem
    * Auslauf des Porträts – dort hat das Glas etwas, das durchscheint. */
+  /* position: relative – das Lichtband des Hero reicht unter die Kachel; positioniert malt die Sektion in
+   * Dokumentreihenfolge über ihm (sonst läge das Band über dem Glas und unter dem Text) */
   .kennzahlen {
+    position: relative;
     margin-top: calc(-0.5 * var(--section-y));
     padding-bottom: var(--section-y);
   }
@@ -116,10 +218,153 @@ const items = [
     font-variant-numeric: tabular-nums;
   }
 
+  /* — Diagramme: zweites Panel, mobil untereinander, ab 768 px Stationen 3 : 2 Säulen — */
+  .kennzahlen__diagramme {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: var(--panel-gap);
+  }
+  .kennzahlen__diagramm {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.25rem, 0.9rem + 1.5vw, 2.25rem);
+    margin: 0;
+    padding: clamp(1.1rem, 0.8rem + 1.2vw, 1.75rem);
+  }
+  .kennzahlen__diagramm + .kennzahlen__diagramm { border-top: 1px solid var(--hairline); }
+
+  .stationen {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: auto;
+  }
+  .stationen__band {
+    display: block;
+    width: 100%;
+    height: 0.75rem;
+  }
+  /* Teiler zwischen den Stationen: 2 px im Grundton, unabhängig von der Dehnung des viewBox */
+  .stationen__teil {
+    stroke: var(--paper);
+    stroke-width: 2px;
+    vector-effect: non-scaling-stroke;
+  }
+  .stationen__teil--anstellung { fill: var(--accent); }
+  .stationen__teil--weiterbildung { fill: var(--ink); fill-opacity: 0.22; }
+  .stationen__achse {
+    display: flex;
+    justify-content: space-between;
+    color: var(--ink-soft);
+    font-size: 0.75rem;
+  }
+  .stationen__legende {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--ink-soft);
+    font-size: var(--step-caption);
+  }
+  .stationen__legende-eintrag {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .stationen__legende-eintrag::before {
+    content: '';
+    width: 0.625rem;
+    height: 0.625rem;
+    background: var(--accent);
+  }
+  .stationen__legende-eintrag--weiterbildung::before { background: var(--ink); opacity: 0.22; }
+
+  .jahre {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+    align-items: end;
+    margin: auto 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .jahre__saeule {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+  }
+  .jahre__svg {
+    display: block;
+    width: min(100%, 2.75rem);
+    height: auto;
+    overflow: visible;
+  }
+  .jahre__front { fill: var(--ink); fill-opacity: 0.16; }
+  .jahre__seite { fill: var(--ink); fill-opacity: 0.08; }
+  .jahre__deckel { fill: var(--ink); fill-opacity: 0.3; }
+  .jahre__saeule--max .jahre__front { fill: var(--accent); fill-opacity: 0.85; }
+  .jahre__saeule--max .jahre__seite { fill: var(--accent); fill-opacity: 0.55; }
+  .jahre__saeule--max .jahre__deckel { fill: var(--accent); fill-opacity: 1; }
+  .jahre__zahl {
+    fill: var(--ink);
+    font-size: 14px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .jahre__saeule--null .jahre__zahl { fill: var(--ink-soft); }
+  .jahre__jahr {
+    color: var(--ink-soft);
+    font-size: 0.75rem;
+  }
+
+  /* Einmaliger Lauf (sichtbar.ts setzt html.sichtbar-js und .is-sichtbar am Panel). Vorher: Band und Säulen
+   * flach, Zahlen aus. Takt der Säulen per nth-child (bis 8 Jahre – bei mehr Regeln ergänzen). */
+  @media (prefers-reduced-motion: no-preference) {
+    .stationen__lauf,
+    .jahre__koerper { transform-box: fill-box; }
+    .stationen__lauf { transform-origin: 0 50%; }
+    .jahre__koerper { transform-origin: 50% 100%; }
+    :global(.sichtbar-js) .stationen__lauf { transform: scaleX(0); }
+    :global(.sichtbar-js) .jahre__koerper { transform: scaleY(0); }
+    :global(.sichtbar-js) .jahre__zahl { opacity: 0; }
+    :global(.sichtbar-js) .is-sichtbar .stationen__lauf {
+      transform: none;
+      animation: kz-band 1.4s var(--ease) backwards;
+    }
+    :global(.sichtbar-js) .is-sichtbar .jahre__koerper {
+      transform: none;
+      animation: kz-saeule 0.6s var(--ease) backwards;
+      animation-delay: calc(0.2s + var(--k) * 0.1s);
+    }
+    :global(.sichtbar-js) .is-sichtbar .jahre__zahl {
+      opacity: 1;
+      animation: kz-zahl 0.3s var(--ease) backwards;
+      animation-delay: calc(0.7s + var(--k) * 0.1s);
+    }
+    .jahre__saeule:nth-child(1) { --k: 0; }
+    .jahre__saeule:nth-child(2) { --k: 1; }
+    .jahre__saeule:nth-child(3) { --k: 2; }
+    .jahre__saeule:nth-child(4) { --k: 3; }
+    .jahre__saeule:nth-child(5) { --k: 4; }
+    .jahre__saeule:nth-child(6) { --k: 5; }
+    .jahre__saeule:nth-child(7) { --k: 6; }
+    .jahre__saeule:nth-child(8) { --k: 7; }
+  }
+  @keyframes kz-band { from { transform: scaleX(0); } }
+  @keyframes kz-saeule { from { transform: scaleY(0); } }
+  @keyframes kz-zahl { from { opacity: 0; } }
+
   /* ab 768 px: vier nebeneinander, nur senkrechte Teiler */
   @media (min-width: 768px) {
     .kennzahlen__panel { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .kennzahlen__zelle:nth-child(n) { border: 0; }
     .kennzahlen__zelle + .kennzahlen__zelle { border-left: 1px solid var(--hairline); }
+    .kennzahlen__diagramme { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+    .kennzahlen__diagramm + .kennzahlen__diagramm {
+      border-top: 0;
+      border-left: 1px solid var(--hairline);
+    }
   }
 </style>

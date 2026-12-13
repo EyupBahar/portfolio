@@ -1,0 +1,263 @@
+---
+/**
+ * Lichtband (Joker 2026-12-13, Referenz „Relay"; DESIGN.md → Signatur 10). Zwei Teile aus denselben Bahnen
+ * (src/data/lichtband.ts):
+ *
+ * teil="hero" – das scharfe Band im Hero: ~40 Kernlinien (1 px, Lime → Tinte, jede vierte Blaugrün), darunter
+ *   zwei statische Glow-Kopien derselben Kurven (breiter Strich + filter: blur), ein radiales Leuchten im
+ *   Scheitel, Partikel (scharf und Bokeh). Füllt seinen Kasten; Lage, Maske und Lade-Wisch setzt Hero.astro.
+ *   Beim Scrollen gleiten Kern-Gruppen und Partikel leicht gegeneinander (nur transform).
+ * teil="seite" – das Nachleuchten: dieselben Bahnen breit und stark unscharf, fixiert hinter der ganzen Seite
+ *   (z-index −2, hinter dem Messfeld). Erscheint erst beim Scrollen (30 → 100svh), driftet über die Seitenlänge.
+ *   Nur mit Scroll-Timeline und ohne Reduce – sonst gar nicht da (ein stehendes Leuchten ohne Bezug wäre nur
+ *   Dekor über dem Text). Panels decken es ab (global.css → „Lichtband unter Panels"), Lime-Karte ist opak.
+ *
+ * Blur ist hier bewusst erlaubt (DESIGN.md → Ausnahmen): nur als statische Ebene, animiert werden ausschliesslich
+ * transform und opacity. Werte als SVG-Attribute – die CSP erlaubt kein style="".
+ */
+import { lichtband } from '../data/lichtband';
+
+interface Props {
+  teil: 'hero' | 'seite';
+}
+
+const { teil } = Astro.props;
+const { bahnen, partikel, bokeh } = lichtband;
+const id = (name: string) => `lb-${teil}-${name}`;
+const strich = (kuehl: boolean) => `url(#${id(kuehl ? 'kuehl' : 'lime')})`;
+
+/* Glow-Kopien brauchen nicht jede Linie: weit = die kräftigen, nah = jede zweite */
+const weit = bahnen.filter((b) => b.stark);
+const nah = bahnen.filter((_, i) => i % 2 === 0);
+/* Seite: jede dritte Bahn reicht für das Nachleuchten */
+const seite = bahnen.filter((_, i) => i % 3 === 0);
+---
+
+{teil === 'hero' ? (
+  <div class="lb lb--hero" aria-hidden="true">
+    <span class="lb__scheitel"></span>
+    <svg class="lb__ebene lb__glow lb__glow--weit" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+      {weit.map((b) => <path d={b.d} stroke={strich(b.kuehl)} opacity={b.alpha} />)}
+    </svg>
+    <svg class="lb__ebene lb__glow lb__glow--nah" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+      {nah.map((b) => <path d={b.d} stroke={strich(b.kuehl)} opacity={b.alpha} />)}
+    </svg>
+    <svg class="lb__ebene lb__kern" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+      <defs>
+        <linearGradient id={id('lime')} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="0">
+          <stop class="lb__stop lb__stop--hell" offset="0" />
+          <stop class="lb__stop lb__stop--lime" offset="0.08" />
+          <stop class="lb__stop lb__stop--lime lb__stop--80" offset="0.55" />
+          <stop class="lb__stop lb__stop--tinte" offset="1" />
+        </linearGradient>
+        <linearGradient id={id('kuehl')} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="0">
+          <stop class="lb__stop lb__stop--hell" offset="0" />
+          <stop class="lb__stop lb__stop--lime" offset="0.1" />
+          <stop class="lb__stop lb__stop--kuehl lb__stop--85" offset="0.45" />
+          <stop class="lb__stop lb__stop--kuehl lb__stop--10" offset="1" />
+        </linearGradient>
+      </defs>
+      {[0, 1].map((g) => (
+        <g class={`lb__gruppe lb__gruppe--${g}`}>
+          {bahnen.filter((_, i) => i % 2 === g).map((b) => (
+            <path d={b.d} stroke={strich(b.kuehl)} opacity={b.alpha} class:list={{ stark: b.stark }} />
+          ))}
+        </g>
+      ))}
+    </svg>
+    <svg class="lb__ebene lb__bokeh" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+      {bokeh.map((p) => <path d={p.d} stroke-width={p.breite} opacity={p.alpha} />)}
+    </svg>
+    <svg class="lb__ebene lb__punkte" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+      {partikel.map((p) => <path d={p.d} stroke-width={p.breite} opacity={p.alpha} />)}
+    </svg>
+  </div>
+) : (
+  <div class="lb lb--seite" aria-hidden="true">
+    <div class="lb__drift">
+      <svg class="lb__ebene lb__glow lb__glow--seite" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+        <defs>
+          <linearGradient id={id('lime')} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="0">
+            <stop class="lb__stop lb__stop--lime" offset="0" />
+            <stop class="lb__stop lb__stop--lime lb__stop--80" offset="0.45" />
+            <stop class="lb__stop lb__stop--tinte" offset="1" />
+          </linearGradient>
+          <linearGradient id={id('kuehl')} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="0">
+            <stop class="lb__stop lb__stop--lime" offset="0" />
+            <stop class="lb__stop lb__stop--kuehl lb__stop--85" offset="0.4" />
+            <stop class="lb__stop lb__stop--kuehl lb__stop--10" offset="1" />
+          </linearGradient>
+        </defs>
+        {seite.map((b) => <path d={b.d} stroke={strich(b.kuehl)} opacity={b.alpha} />)}
+      </svg>
+    </div>
+  </div>
+)}
+
+<style>
+  .lb {
+    --lb-hell: #f1ffc8;  /* Weisslicht im Scheitel – nur hier, nie als Text- oder Flächenfarbe */
+    --lb-kuehl: #7cc9d6; /* Blaugrün der kühlen Bahnen – nur hier */
+    pointer-events: none;
+  }
+
+  .lb__ebene {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    overflow: visible;
+  }
+  .lb__ebene path {
+    fill: none;
+    vector-effect: non-scaling-stroke;
+  }
+
+  /* Verläufe entlang x: hell im Scheitel, Lime, rechts in Tinte bzw. Blaugrün auslaufend */
+  .lb__stop--hell { stop-color: var(--lb-hell); }
+  .lb__stop--lime { stop-color: var(--accent); }
+  .lb__stop--kuehl { stop-color: var(--lb-kuehl); }
+  .lb__stop--tinte { stop-color: var(--ink); stop-opacity: 0.15; }
+  .lb__stop--80 { stop-opacity: 0.8; }
+  .lb__stop--85 { stop-opacity: 0.85; }
+  .lb__stop--10 { stop-opacity: 0.1; }
+
+  /* — Hero — */
+  .lb--hero {
+    position: absolute;
+    inset: 0;
+  }
+  .lb__kern path { stroke-width: 1; }
+  .lb__kern path.stark { stroke-width: 1.5; }
+  .lb__glow--nah {
+    opacity: 0.55;
+    filter: blur(5px);
+  }
+  .lb__glow--nah path { stroke-width: 4; }
+  .lb__glow--weit {
+    opacity: 0.32;
+    filter: blur(22px);
+  }
+  .lb__glow--weit path { stroke-width: 14; }
+  .lb__bokeh { filter: blur(3px); }
+  .lb__bokeh path {
+    stroke: var(--accent);
+    stroke-linecap: round;
+  }
+  .lb__punkte path {
+    stroke: var(--lb-hell);
+    stroke-linecap: round;
+  }
+  /* Leuchten im Scheitel (x ≈ 1.2 % des Feldes, y 50 %) */
+  .lb__scheitel {
+    position: absolute;
+    left: 1.2%;
+    top: 50%;
+    width: 9rem;
+    height: 18rem;
+    translate: -50% -50%;
+    background: radial-gradient(closest-side,
+      rgb(241 255 200 / 0.85), rgb(198 242 78 / 0.4) 30%, rgb(198 242 78 / 0.1) 65%, transparent);
+  }
+  /* Einmal beim Laden: der Scheitel leuchtet auf, wenn die Wisch-Kante ihn erreicht (Hero.astro: Wisch
+   * 0.45 s + 0.9 s, mit --ease ist die Kante bei ~0.95 s am Scheitel) */
+  @media (prefers-reduced-motion: no-preference) {
+    .lb--hero .lb__scheitel {
+      animation-name: lb-scheitel-auf;
+      animation-duration: 0.35s;
+      animation-timing-function: var(--ease);
+      animation-delay: 0.95s;
+      animation-iteration-count: 1;
+      animation-fill-mode: backwards;
+    }
+    @keyframes lb-scheitel-auf { from { opacity: 0; scale: 0.6; } }
+  }
+  /* 1024–1279: rechts vom Lead bleibt weniger Platz (DE-Tasten enden 52 px vor dem Scheitel, gemessen) */
+  @media (max-width: 1279px) {
+    .lb__scheitel { width: 5.5rem; height: 11rem; }
+  }
+  @media (max-width: 1023px) {
+    .lb__scheitel { width: 3rem; height: 6rem; }
+    .lb__glow--weit { filter: blur(12px); }
+    .lb__glow--weit path { stroke-width: 8; }
+  }
+
+  /* Scroll: Kern-Gruppen und Partikel gleiten leicht gegeneinander, solange das Hero den ersten Bildschirm
+   * verlässt – nur nach unten, weg von Lead und Tasten. Werte in SVG-Einheiten (% des Feldes) klein halten:
+   * die Glow-Kopien bleiben stehen, grössere Wege trennten Kern und Glow sichtbar. */
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .lb__gruppe,
+      .lb__punkte,
+      .lb__bokeh {
+        animation-duration: 1ms;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(root);
+        animation-range: 0 100svh;
+      }
+      .lb__gruppe { transform-box: view-box; }
+      .lb__gruppe--0 { animation-name: lb-gruppe-a; }
+      .lb__gruppe--1 { animation-name: lb-gruppe-b; }
+      .lb__punkte { animation-name: lb-punkte; }
+      .lb__bokeh { animation-name: lb-bokeh; }
+      @keyframes lb-gruppe-a { to { transform: translate(-0.6px, 0.9px); } }
+      @keyframes lb-gruppe-b { to { transform: translate(0.6px, 0.5px); } }
+      @keyframes lb-punkte { to { transform: translate(-1.5%, 3%); } }
+      @keyframes lb-bokeh { to { transform: translate(1%, 5%); } }
+    }
+  }
+
+  /* — Seite: Nachleuchten — standardmässig nicht da (Reduce, ohne Scroll-Timeline) */
+  .lb--seite { display: none; }
+  .lb__glow--seite path { stroke-width: 12; }
+
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .lb--seite {
+        display: block;
+        position: fixed;
+        z-index: -2;
+        inset: 0;
+        overflow: hidden;
+        animation-name: lb-seite-ein;
+        animation-duration: 1ms;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(root);
+        animation-range: 30svh 100svh;
+      }
+      /* Feld grösser als das Fenster, damit Drift und Drehung keine Kante zeigen */
+      .lb__drift {
+        position: absolute;
+        inset: -12% -16% -12% -8%;
+        /* zweite Spur: zum Seitenende (Kontakt-Karte, Fusszeile) erlischt das Nachleuchten wieder – die
+         * Lime-Karte ist dort das Licht; die Fussnoten in --ink-soft fielen sonst auf 3.5:1 (gemessen 1024×600) */
+        animation-name: lb-seite-drift, lb-seite-aus;
+        animation-duration: 1ms, 1ms;
+        animation-timing-function: linear, linear;
+        animation-fill-mode: both, both;
+        animation-timeline: scroll(root), scroll(root);
+        animation-range: 0% 100%, calc(100% - 120svh) calc(100% - 20svh);
+      }
+      /* Der Scheitel bleibt im Nachleuchten dunkel: dort liegen alle Bahnen übereinander, das war die hellste
+       * Stelle (Fussnoten-Ziffern in --ink-soft fielen auf 3.5:1, gemessen 768). Nur die Arme leuchten. */
+      .lb__glow--seite {
+        filter: blur(20px);
+        -webkit-mask-image: linear-gradient(to right, transparent 6%, #000 34%);
+        mask-image: linear-gradient(to right, transparent 6%, #000 34%);
+      }
+      @keyframes lb-seite-ein { from { opacity: 0; } to { opacity: 0.3; } }
+      @keyframes lb-seite-aus { to { opacity: 0; } }
+      @keyframes lb-seite-drift {
+        from { transform: translate(0, 0) rotate(0deg); }
+        to { transform: translate(-4%, 10%) rotate(-5deg); }
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    .lb { display: none; }
+  }
+</style>

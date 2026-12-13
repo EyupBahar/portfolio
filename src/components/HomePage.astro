@@ -16,6 +16,7 @@ import ProjectSlider from './ProjectSlider.astro';
 import Process from './Process.astro';
 import Contact from './Contact.astro';
 import Messspur from './Messspur.astro';
+import Lichtband from './Lichtband.astro';
 import { t, routes, type Lang } from '../i18n/ui';
 import { portrait } from '../data/portrait';
 import '../styles/uebergang.css';
@@ -51,6 +52,9 @@ const featured = (await getCollection('projects', (p) => p.id.startsWith(`${lang
   <!-- Messfeld + Messspur (futuristic-design, Joker 2026-11-12; DESIGN.md → Signatur 7): die Seite ist ein
        Messfeld – Spaltenlinien des Hero-Rasters laufen fest hinter allen Sektionen, unten die Skala. -->
   <div class="messfeld" aria-hidden="true"></div>
+  <!-- Nachleuchten des Lichtbands (Joker 2026-12-13, Referenz „Relay"; DESIGN.md → Signatur 10): fixiert hinter
+       der ganzen Seite, erscheint erst beim Scrollen – nur mit Scroll-Timeline und ohne Reduce. -->
+  <Lichtband teil="seite" />
   <Messspur teil="schiene" />
   <Hero lang={lang} />
   <Kennzahlen lang={lang} />
@@ -65,7 +69,9 @@ const featured = (await getCollection('projects', (p) => p.id.startsWith(`${lang
 <script>
   // Seitenübergang Slider-Karte → Fallstudie (specs/001-projekt-slider)
   import { initUebergang } from '../scripts/uebergang';
+  import { initZeiger } from '../scripts/zeiger';
   initUebergang();
+  initZeiger();
 </script>
 
 <style>

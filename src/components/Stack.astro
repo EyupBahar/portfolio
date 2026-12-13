@@ -11,6 +11,12 @@
  *     WCAG 2.2.2) – ohne JS bleibt sie `hidden`, das Band läuft und hält bei Hover/Fokus.
  *   – `prefers-reduced-motion`: keine Bewegung, Kopie weg, das Band scrollt von Hand.
  * Messspur-Segment 2 und Sprungmarke `stack` bleiben (Messprotokoll-Eintrag „Stack").
+ *
+ * Lichtlauf (Joker 2026-12-13, Daten-Animationen nach „Relay"): sobald das Panel zu 35 % im Bild ist
+ * (`sichtbar.ts`), gehen die Marken einmal der Reihe nach an (0.45 → 1, 0.35 s Takt, 12 × = 4.1 s, kein
+ * Loop); ein Lime-Punkt läuft im Slot von Marke zu Marke und kommt an, wenn die nächste angeht. Punkt und
+ * Marken sitzen im Slot, laufen also mit dem Band mit; die Kopie geht im selben Takt an (nth-child 12n + k,
+ * 12 = Länge von stack.ts – bei mehr Werkzeugen Regeln ergänzen). Ohne JS/Reduce: alle Marken voll.
  */
 import { Icon } from 'astro-icon/components';
 import { t, anchors, type Lang } from '../i18n/ui';
@@ -29,7 +35,7 @@ const { lang } = Astro.props;
   <Messspur teil="segment" index={2} />
   <div class="container">
     <h2 class="section-title" id="stack-title"><Akzent lang={lang} k="stack.title" /></h2>
-    <div class="panel stack__panel">
+    <div class="panel stack__panel" data-sichtbar>
       <div class="stack__band" role="group" tabindex="0" aria-label={t(lang, 'stack.bandLabel')}>
         <ul class="stack__track" role="list">
           {[false, true].map((dup) =>
@@ -54,6 +60,9 @@ const { lang } = Astro.props;
 </section>
 
 <script>
+  import { initSichtbar } from '../scripts/sichtbar';
+  initSichtbar();
+
   // K1, ~10 Zeilen: die Pause-Taste wird erst mit JS sichtbar und schaltet `is-paused` am Abschnitt;
   // der Zustand steht in `aria-pressed`, der Name der Taste bleibt gleich (Toggle-Button).
   for (const root of document.querySelectorAll<HTMLElement>('.stack')) {
@@ -74,6 +83,7 @@ const { lang } = Astro.props;
     --stack-kart: clamp(8.5rem, 6.829rem + 6.857vw, 13rem);
     /* Eine Runde (12 Slots) in 50 s: ~50 px/s am Desktop, ~33 px/s am Telefon – ruhig, aber sichtbar. */
     --stack-dauer: 50s;
+    --stack-kachel: clamp(3.5rem, 3rem + 1.5vw, 4.5rem);
   }
 
   /* Panel: Band links bis an den Rand (die Mask löst es dort auf), rechts die Pause-Taste */
@@ -98,6 +108,7 @@ const { lang } = Astro.props;
     inset: 0;
     z-index: -1;
     background: var(--glass);
+    background-color: var(--glass-grund, transparent); /* unter dem Lichtband, global.css */
     -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent);
     mask-image: radial-gradient(closest-side, #000 45%, transparent);
     pointer-events: none;
@@ -151,6 +162,7 @@ const { lang } = Astro.props;
 
   /* Eintrag: Kachel oben, Name darunter, mittig */
   .stack__eintrag {
+    position: relative; /* Bezug für den Lime-Punkt des Lichtlaufs */
     display: grid;
     justify-items: center;
     align-content: start;
@@ -162,8 +174,8 @@ const { lang } = Astro.props;
   .stack__kachel {
     display: grid;
     place-items: center;
-    width: clamp(3.5rem, 3rem + 1.5vw, 4.5rem);
-    height: clamp(3.5rem, 3rem + 1.5vw, 4.5rem);
+    width: var(--stack-kachel);
+    height: var(--stack-kachel);
   }
   .stack__mark {
     width: 50%;
@@ -202,6 +214,48 @@ const { lang } = Astro.props;
   .stack__ico--play { display: none; }
   .stack.is-paused .stack__ico--pause { display: none; }
   .stack.is-paused .stack__ico--play { display: block; }
+
+  /* Lichtlauf (siehe Kopf): Marke k geht bei (k − 1) × 0.35 s an; ihr Punkt startet 0.05 s danach an der
+   * rechten Kante der Marke (Mitte + ¼ Kachel) und kommt 0.28 s später an der linken Kante der nächsten an. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.sichtbar-js) .stack__mark { opacity: 0.45; }
+    :global(.sichtbar-js) .is-sichtbar .stack__mark {
+      opacity: 1;
+      animation: stack-an 0.25s var(--ease) backwards;
+      animation-delay: calc(var(--k) * 0.35s);
+    }
+    :global(.sichtbar-js) .is-sichtbar .stack__eintrag:not(:nth-child(12n))::after {
+      content: '';
+      position: absolute;
+      top: calc(var(--stack-kachel) / 2 - 0.1875rem);
+      left: calc(50% + var(--stack-kachel) / 4);
+      width: 0.375rem;
+      height: 0.375rem;
+      background: var(--accent);
+      opacity: 0;
+      animation: stack-punkt 0.28s linear;
+      animation-delay: calc(var(--k) * 0.35s + 0.05s);
+    }
+    .stack__eintrag:nth-child(12n + 1) { --k: 0; }
+    .stack__eintrag:nth-child(12n + 2) { --k: 1; }
+    .stack__eintrag:nth-child(12n + 3) { --k: 2; }
+    .stack__eintrag:nth-child(12n + 4) { --k: 3; }
+    .stack__eintrag:nth-child(12n + 5) { --k: 4; }
+    .stack__eintrag:nth-child(12n + 6) { --k: 5; }
+    .stack__eintrag:nth-child(12n + 7) { --k: 6; }
+    .stack__eintrag:nth-child(12n + 8) { --k: 7; }
+    .stack__eintrag:nth-child(12n + 9) { --k: 8; }
+    .stack__eintrag:nth-child(12n + 10) { --k: 9; }
+    .stack__eintrag:nth-child(12n + 11) { --k: 10; }
+    .stack__eintrag:nth-child(12n) { --k: 11; }
+  }
+  @keyframes stack-an { from { opacity: 0.45; } }
+  @keyframes stack-punkt {
+    from { opacity: 0; transform: none; }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    to { opacity: 0; transform: translateX(calc(var(--stack-kart) - var(--stack-kachel) / 2 - 0.375rem)); }
+  }
 
   /* Reduce: keine Bewegung – das Band steht, die Kopie ist weg, es scrollt von Hand (Fokus per tabindex) */
   @media (prefers-reduced-motion: reduce) {

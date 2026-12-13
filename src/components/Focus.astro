@@ -122,6 +122,7 @@ const { lang } = Astro.props;
     border-top-color: var(--rand-oben);
     border-radius: 0;
     background: var(--glass);
+    background-color: var(--glass-grund, transparent); /* unter dem Lichtband, global.css */
     -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
     transition: border-color var(--dur) var(--ease);
