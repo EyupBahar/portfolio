@@ -6,7 +6,7 @@
  *
  * ≥ 64 rem mit Scroll-Timeline: die Szene klebt unter der Kopfzeile (Technik animasyon--kamera wie die
  * Vitrine, Strecke 250svh). Karte 01 steht; 02–04 gleiten je eine Spalte von rechts in ihren Platz, danach
- * zieht die Stahlblau-Messlinie von der vorigen Karte zu ihr.
+ * zieht die Akzent-Messlinie von der vorigen Karte zu ihr.
  * < 64 rem: Kartenstapel per `position: sticky` – jede Karte bleibt mit ihrer Kopfzeile stehen, die nächste
  * schiebt sich darüber (braucht keine Scroll-Timeline, läuft also auch in Firefox). Stapelkarten sind
  * deckend, sonst schiene der Text der unteren durch das Glas.
@@ -17,6 +17,7 @@ import { Icon } from 'astro-icon/components';
 import { t, anchors, type Lang, type UiKey } from '../i18n/ui';
 import Messspur from './Messspur.astro';
 import { process } from '../data/process';
+import Akzent from './Akzent.astro';
 
 interface Props {
   lang: Lang;
@@ -29,7 +30,7 @@ const { lang } = Astro.props;
   <Messspur teil="segment" index={4} />
   <div class="process__yol">
     <div class="container process__sahne">
-      <h2 class="section-title process__titel" id="process-title">{t(lang, 'process.title')}</h2>
+      <h2 class="section-title process__titel" id="process-title"><Akzent lang={lang} k="process.title" /></h2>
       <ol class="process__liste" role="list">
         {process.map((step, i) => (
           <li class="panel process__karte">
@@ -98,7 +99,7 @@ const { lang } = Astro.props;
   }
 
   /* — Reihe ab 64 rem: vier Spalten, Icon über dem Titel, Messlinie in der Fuge auf Höhe der Icon-Mitte.
-   *   Statisch eine graue Hairline (wie früher der Zeitstrahl), in der Szene zeichnet sie sich in Stahlblau. — */
+   *   Statisch eine graue Hairline (wie früher der Zeitstrahl), in der Szene zeichnet sie sich in der Akzentfarbe. — */
   @media (min-width: 64rem) {
     .process__liste {
       --ikon: 3.5rem;

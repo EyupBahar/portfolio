@@ -3,7 +3,7 @@
  * Messspur (Joker 2026-11-12, futuristic-design; DESIGN.md → Signatur 7) – die Signatur der Startseite.
  * Wer scrollt, ist der Lesekopf eines Messgeräts: unten im Bild liegt eine feste Skala aus sechs
  * Segmenten (je zwei Rasterspalten, Ticks an den Spaltenanfängen – dieselben Fugen wie im Hero). Jede
- * Sektion füllt beim Durchlaufen IHR Segment mit einer 2-px-Stahlblau-Linie; gelesene Sektionen
+ * Sektion füllt beim Durchlaufen IHR Segment mit einer 2-px-Akzentlinie; gelesene Sektionen
  * hinterlassen ihre Spur. Am Seitenende blendet die feste Skala aus, und dieselbe Skala steht als
  * „Messprotokoll" im Fluss: alle Segmente voll, beschriftet mit den Sektionstiteln, als Navigation.
  *
@@ -148,7 +148,7 @@ const eintraege: { anchor: keyof (typeof anchors)['de']; key: UiKey }[] = [
         background-repeat: repeat-x;
       }
 
-      /* Füllung: 2 px Stahlblau auf der Segment-Hairline; wächst von links, solange die Sektion
+      /* Füllung: 2 px Akzent auf der Segment-Hairline; wächst von links, solange die Sektion
        * vollständig im Bild ist und weiterläuft (contain), blendet am Seitenende mit der Schiene aus */
       .mess-segment {
         display: block;

@@ -24,6 +24,7 @@ import { Icon } from 'astro-icon/components';
 import type { CollectionEntry } from 'astro:content';
 import Messspur from './Messspur.astro';
 import { t, routes, anchors, type Lang } from '../i18n/ui';
+import Akzent from './Akzent.astro';
 
 interface Props {
   lang: Lang;
@@ -49,7 +50,7 @@ const slides = items.map((p, i) => {
 <section class="ausgewaehlt section mess-bereich" id={anchors[lang].projects} aria-labelledby="ausgewaehlt-title">
   <Messspur teil="segment" index={3} />
   <div class="container">
-    <h2 class="section-title" id="ausgewaehlt-title">{t(lang, 'projects.title')}</h2>
+    <h2 class="section-title" id="ausgewaehlt-title"><Akzent lang={lang} k="projects.title" /></h2>
 
     {slides.length > 0 && (
       <div class="ps" data-ps aria-roledescription={t(lang, 'slider.label')} aria-labelledby="ausgewaehlt-title">

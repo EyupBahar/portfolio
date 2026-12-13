@@ -12,17 +12,17 @@ Ich entwickle Websites und Web-Applikationen mit Astro, Next.js, Angular und Rea
 ## Kurzprofil
 
 - Standort: Raum Bern, Schweiz
-- Aktuell: Praktikum Webentwicklung, Antigravity GmbH
+- Aktuell: Softwareentwickler (60 %), Antigravity GmbH
 - Frontend: Astro, Next.js, Angular, React, TypeScript
 - Backend: Node.js, Supabase, Firebase, PostgreSQL, ASP.NET Core (im Aufbau)
-- KI: Eigene Skills, Hooks und MCP-Server für Claude Code, die den Entwicklungsprozess deutlich effizienter machen · Security-Audits und ein eigenes Cybersecurity-Tool · Automatisierung für ausgelieferte Produkte · Werkzeuge für manuelle Tests
+- KI: Eigene Skills für Claude Code mit Fokus auf Sicherheit, dazu Hooks und MCP-Server, die den Entwicklungsprozess deutlich effizienter machen · KI-Entwicklungs-Pipelines · Security-Audits und ein eigenes Cybersecurity-Tool · Automatisierung für ausgelieferte Produkte · Werkzeuge für manuelle Tests
 - Sprachen: Deutsch B2 (Prüfung in Vorbereitung), Englisch B2, Türkisch (Muttersprache)
 
 ## Schwerpunkte
 
 - Websites: Statisch gebaute Seiten mit Astro: schnell, ohne unnötiges JavaScript, mit SEO und Sicherheits-Headern – und mit eigenem CMS, wenn Kunden Inhalte selbst pflegen. (Astro, TypeScript, Postgres, Vercel)
-- Web-Applikationen: Micro-Frontends für eine Super-App mit Millionen Nutzern, Admin-Oberflächen und Formulare mit eigenem Backend. (Next.js, Angular, React, Node.js, Supabase, Firebase)
-- KI-gestützte Entwicklung: Eigene Skills, Hooks und MCP-Server für Claude Code; automatisierte Prüfungen vor jeder Auslieferung; Security-Audits mit eigenem Werkzeug. (Claude Code, Vitest, Playwright)
+- Web-Applikationen: Micro-Frontends für eine Super-App mit Millionen Nutzern, Admin-Oberflächen, Formulare mit eigenem Backend und die Migration einer Datenbank zu einem neuen Anbieter. (Next.js, Angular, React, Node.js, Supabase, Firebase)
+- KI-gestützte Entwicklung: Skills für Claude Code mit Fokus auf Sicherheit, eigene Hooks, MCP-Server und KI-Entwicklungs-Pipelines; automatisierte Prüfungen vor jeder Auslieferung; Security-Audits mit eigenem Werkzeug. (Claude Code, Vitest, Playwright)
 
 ## Stack
 

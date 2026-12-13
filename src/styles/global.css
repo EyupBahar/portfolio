@@ -110,57 +110,31 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
 }
 
 /* Sektionen der Startseite: gleicher Abstand nach unten, gleiche Überschrift.
- * Überschrift seit 2026-11-12 (Joker, Referenz „Digital Designer") klein, Grossbuchstaben, gesperrt, mit
- * Hairline darunter – die Sektion spricht über ihren Inhalt, nicht über die Überschrift. Es ist die
- * Überschrift selbst (h2), kein Etikett darüber (`eyebrow`-Regel bleibt eingehalten). */
+ * Überschrift seit 2026-12-13 (Joker, Referenz „Relay") gross im Satzbild, Grotesk 500 eng gesetzt, ein Wort
+ * als Serif-Akzent (Akzent.astro), Hairline darunter. Es ist die Überschrift selbst (h2), kein Etikett
+ * darüber (`eyebrow`-Regel bleibt eingehalten). Vorher (2026-11-12): klein, Grossbuchstaben, gesperrt. */
 .section { padding-bottom: var(--section-y); }
 .section-title {
-  margin-bottom: clamp(1.25rem, 1rem + 1vw, 2rem);
-  padding-bottom: 0.85rem;
+  margin-bottom: clamp(1.5rem, 1.2rem + 1.2vw, 2.5rem);
+  padding-bottom: clamp(0.85rem, 0.7rem + 0.5vw, 1.25rem);
   border-bottom: 1px solid var(--hairline);
-  font-family: var(--font-body);
-  font-size: clamp(0.875rem, 0.83rem + 0.19vw, 1rem);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
 }
 
-/* — Krom (Signatur 10 „Sabit ışık", Joker 2026-11-12) — Hero-Rolle und Kontakt-Titel. Schmale Archivo,
- * Grossbuchstaben; die Fläche ist der Stahl aus --krom, am Bildschirm festgemacht: beim Scrollen gleitet die
- * Schrift unter dem Licht durch (kein Keyframe, kein JS). Ohne background-clip:text bleibt --ink;
- * Reduced Motion und Touch (hover: none – iOS ignoriert `fixed`) = --krom-ruhe fest an der Schrift;
- * Forced Colors = Systemtext (sonst wäre die Schrift unsichtbar).
- * Kein Vorfahr mit transform darf dazwischen stehen – sonst hängt `fixed` am Vorfahren statt am Bildschirm. */
-.krom {
-  font-family: var(--font-krom);
-  font-stretch: 62%;
-  font-weight: 800;
-  line-height: 0.92;
-  letter-spacing: -0.005em;
-  text-transform: uppercase;
-  color: var(--ink);
-}
-@supports ((background-clip: text) or (-webkit-background-clip: text)) {
-  .krom {
-    background-image: var(--krom);
-    background-attachment: fixed;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
-  }
-  @media (prefers-reduced-motion: reduce), (hover: none) {
-    .krom {
-      background-image: var(--krom-ruhe);
-      background-attachment: scroll;
-    }
-  }
-}
-@media (forced-colors: active) {
-  .krom {
-    background: none;
-    -webkit-text-fill-color: CanvasText;
-    color: CanvasText;
-  }
+/* — Serif-Akzent (Signatur 10, Joker 2026-12-13) — EIN Wort je Überschrift kursiv in EB Garamond. Farbe
+ * bleibt die der Überschrift (Akzentfarbe nie auf Überschriften). Garamond hat die kleinere x-Höhe →
+ * 1.08em, damit das Wort neben der Grotesk nicht schrumpft; Laufweite 0 (die enge Grotesk-Laufweite
+ * würde die Kursive zusammendrücken). Ohne Schrift: Systemserife kursiv, keine synthetische Kursive. */
+.akzent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.08em;
+  line-height: 0;
+  letter-spacing: 0;
+  font-synthesis: none;
 }

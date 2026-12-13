@@ -12,17 +12,17 @@ I build websites and web applications with Astro, Next.js, Angular and React, AI
 ## At a glance
 
 - Location: Bern area, Switzerland
-- Currently: Web development internship, Antigravity GmbH
+- Currently: Software Developer (60%), Antigravity GmbH
 - Front end: Astro, Next.js, Angular, React, TypeScript
 - Back end: Node.js, Supabase, Firebase, PostgreSQL, ASP.NET Core (learning)
-- AI: Own skills, hooks and MCP servers for Claude Code that make the development process far more efficient · Security audits and a dedicated cybersecurity tool · Automation for shipped products · Tools for manual testing
+- AI: Own skills for Claude Code with a focus on security, plus hooks and MCP servers that make the development process far more efficient · AI development pipelines · Security audits and a dedicated cybersecurity tool · Automation for shipped products · Tools for manual testing
 - Languages: German B2 (exam in preparation), English B2, Turkish (native)
 
 ## Focus areas
 
 - Websites: Statically built sites with Astro: fast, without unnecessary JavaScript, with SEO and security headers – and a custom CMS when clients maintain content themselves. (Astro, TypeScript, Postgres, Vercel)
-- Web applications: Micro-frontends for a super-app with millions of users, admin interfaces and forms with their own backend. (Next.js, Angular, React, Node.js, Supabase, Firebase)
-- AI-assisted development: My own skills, hooks and MCP servers for Claude Code; automated checks before every release; security audits with a dedicated tool. (Claude Code, Vitest, Playwright)
+- Web applications: Micro-frontends for a super-app with millions of users, admin interfaces, forms with their own backend and migrating a database to a new provider. (Next.js, Angular, React, Node.js, Supabase, Firebase)
+- AI-assisted development: Claude Code skills with a focus on security, my own hooks, MCP servers and AI development pipelines; automated checks before every release; security audits with a dedicated tool. (Claude Code, Vitest, Playwright)
 
 ## Stack
 

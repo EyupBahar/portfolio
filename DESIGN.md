@@ -7,6 +7,14 @@ Entscheid Joker 2026-11-09: Umbau „Schalttafel" nach einer Glassmorphism-Refer
 Minimal mit SBB-Rot (Plan `dazzling-snuggling-pillow.md`); jetzt Plan `virtual-brewing-parasol.md`.
 Ausserhalb der Rebuild-Pipeline – die sieben Felder unten ersetzen `creative_direction.md`.
 
+**Lime-Umbau (Joker 2026-12-13, Referenz Bildschirmvideo einer SaaS-Landingpage „Relay", Plan
+`~/.claude/plans/portfolio-relay-lime.md`):** übernommen wurde die **Bildsprache**, nicht Struktur oder Inhalt –
+fast schwarzer Grund mit grünem Stich, Lime als der eine Akzent (statt Stahlblau), je Überschrift ein Wort als
+Serif-Kursive (Signatur 10), Mono-Kleinschrift mit Lime-Zustandspunkt (Kennzahlen), Lime gefüllte Taste, Lime
+gefüllte Schlusskarte (Kontakt), feine Lichtbahnen im Hero. Nach Hausregeln angepasst (Joker): Ecken 0, keine
+Eyebrows, kein Glow/Blur, keine Pillen. Krom-Titel, Bogen und Stern sind entfallen. Sektionen, Texte, JS
+unverändert. **Wo ältere Einträge unten „Stahlblau" sagen, ist heute `--accent` = Lime gemeint.**
+
 ## Was diese Seite NICHT ist
 
 - Blur (`backdrop-filter`), Neon-Glow, schwebende 3D-Würfel, Gradient-Blobs, Cyan-HUD. Glas ja, aber nur als
@@ -14,8 +22,9 @@ Ausserhalb der Rebuild-Pipeline – die sieben Felder unten ersetzen `creative_d
 - Rundungen; Skill-Balken oder Prozentangaben; Logo-Kachelwand mit Flächen und Rahmen (die Markenfarben selbst sind
   Joker-Entscheid 2026-11-09 – frei auf dem Grund, ohne Kachel)
 - Lorem-Testimonials, Kontaktformular ohne Backend, Eyebrow-Etiketten über Überschriften
-- Startup-Hype, „Hi, ich bin … 👋", Verlaufs-Hero; dunkles Hacker-Terminal mit grüner Mono. Verlaufsschrift
-  nur als bewusste Ausnahme an zwei Stellen: Krom-Titel (Signatur 10, Joker 2026-11-12) – sonst keine
+- Startup-Hype, „Hi, ich bin … 👋", Verlaufs-Hero; dunkles Hacker-Terminal mit grüner Mono (Mono bleibt
+  `--ink-soft`, Lime nur als Punkt/Linie/Fläche). Verlaufsschrift: keine (die Krom-Ausnahme entfiel 2026-12-13).
+  Einzige Linien mit Verlauf: die Lichtbahnen im Hero (1 px, ohne Filter/Glow, Signatur 10)
 - fotorealistische Geräte-Mockups (Spiegelung, Schatten), schräg gestellte Screenshots
 
 ## Sieben Felder
@@ -24,10 +33,10 @@ Ausserhalb der Rebuild-Pipeline – die sieben Felder unten ersetzen `creative_d
 |---|---|
 | emotional_temperature | präzise · konzentriert · **instrumental** |
 | material_reference | kühles, mattes Anthrazit-Gehäuse (eloxiert); Panels als Klarglas davor (halbtransparentes Weiss, Lichtkante oben, seit 2026-11-12) – kein Blur, keine Schatten |
-| typographic_culture | Schweizer Moderne: Schibsted Grotesk Variable für alles, Fragment Mono nur für Daten; seit 2026-11-12 Archivo Variable (wdth 62/80, 800, Grossbuchstaben) nur für die zwei Krom-Titel (Signatur 10); Sektionstitel klein, Grossbuchstaben, gesperrt, mit Hairline (`.section-title`) |
-| motion_personality | stabil-präzise: kurze Wege, kein Schweben, Linien „springen" ein; ein Lade-Moment (Hero); scrollgebunden seit 2026-11-12 („Messfeld", Signatur 7/8): Messspur unten, Kurzprofil-Reveal, Vitrine (angeheftet), Zemin-Wechsel, Ablauf-Karten (angeheftet ab 64 rem, darunter Stapel; Signatur 5 – seit die Vitrine auf /projekte/ steht, `specs/001`, der einzige angeheftete Moment der Startseite), Projektzeilen-Reveal; einmal beim Sichtbarwerden: die Kennzahlen zählen 0 → Wert (design-blocks `animasyon--sayac` unverändert, `src/scripts/sayac.js`, Joker 2026-11-12; Endwert im Markup, Reduce/ohne JS statisch); auf Klick: Projekt-Slider (seitwärts gestaffelt, 640 ms) und Seitenübergänge Slider/Liste ↔ Fallstudie (Signatur 9, Joker 2026-11-12); Licht ohne Bewegung: die Krom-Titel gleiten beim Scrollen unter einem am Bildschirm festgemachten Stahl durch (Signatur 10, kein Keyframe); Dauerbewegung: die Fugen-Signale im Hero (Joker 2026-11-12, ab 1280 px, ein Signal alle 10.5 s) und das Stack-Laufband (wieder seit 2026-11-12 spät, Joker; hält bei Hover/Fokus, Pause-Taste) sowie der Dreh-Hinweis der Schwerpunkte (Joker 2026-11-13, nur Mobil-Ansicht = Touch oder < 1024 px, 6 s je Runde) unter `prefers-reduced-motion` |
+| typographic_culture | Schweizer Moderne: Schibsted Grotesk Variable für alles, Fragment Mono nur für Daten; seit 2026-12-13 EB Garamond Variable **nur kursiv** als Serif-Akzent, ein Wort je Überschrift (Signatur 10; Archivo/Krom entfallen); Sektionstitel gross im Satzbild, Grotesk 500 eng, mit Hairline (`.section-title`, vorher klein/Grossbuchstaben/gesperrt) |
+| motion_personality | stabil-präzise: kurze Wege, kein Schweben, Linien „springen" ein; ein Lade-Moment (Hero: Vorhang, seit 2026-12-13 abends dazu der Lichtbahnen-Wisch – ein Fenster öffnet sich einmal links → rechts, die Linien stehen still darin, Signatur 10); scrollgebunden seit 2026-12-13 abends auch die Kontakt-Karte (Kachel → Streifen → ganze Karte, dann der Satz Wort für Wort, ohne Anheftung, Signatur 10); scrollgebunden seit 2026-11-12 („Messfeld", Signatur 7/8): Messspur unten, Kurzprofil-Reveal, Vitrine (angeheftet), Zemin-Wechsel, Ablauf-Karten (angeheftet ab 64 rem, darunter Stapel; Signatur 5 – seit die Vitrine auf /projekte/ steht, `specs/001`, der einzige angeheftete Moment der Startseite), Projektzeilen-Reveal; einmal beim Sichtbarwerden: die Kennzahlen zählen 0 → Wert (design-blocks `animasyon--sayac` unverändert, `src/scripts/sayac.js`, Joker 2026-11-12; Endwert im Markup, Reduce/ohne JS statisch); auf Klick: Projekt-Slider (seitwärts gestaffelt, 640 ms) und Seitenübergänge Slider/Liste ↔ Fallstudie (Signatur 9, Joker 2026-11-12); scrollgebunden seit 2026-12-13: die Lichtbahnen im Hero verschieben sich in zwei Gruppen leicht, solange das Hero den Bildschirm verlässt (Signatur 10, nur Verschiebung, kein Keyframe-Loop); Dauerbewegung: die Fugen-Signale im Hero (Joker 2026-11-12, ab 1280 px, ein Signal alle 10.5 s) und das Stack-Laufband (wieder seit 2026-11-12 spät, Joker; hält bei Hover/Fokus, Pause-Taste) sowie der Dreh-Hinweis der Schwerpunkte (Joker 2026-11-13, nur Mobil-Ansicht = Touch oder < 1024 px, 6 s je Runde) unter `prefers-reduced-motion` |
 | photographic_language | Porträt: vorhandenes Licht, kühl, unbearbeitet – das einzige „Licht" der Seite. Screenshots flach in gezeichneten Geräten |
-| opening_ritual | Name klein, darunter die Rolle als Krom-Titel (zwei Zeilen), Lead links, das Porträt als Grund des Hero (ab 1024 px hinter dem Text, rechts randlos, ein feiner Bogen mit Stern über dem Kopf; darunter Band 5:4 bzw. 3:2 zwischen Titel und Lead), Lebenslauf/GitHub/LinkedIn sofort; direkt darunter die Kennzahlen als Glas-Panel (über dem Auslauf des Porträts), dann die Kurzprofil-Tafel |
+| opening_ritual | Name klein, darunter die Rolle als grosser Titel mit Serif-Akzent (DE „Software-/*entwickler*", zwei Zeilen), Lead links, das Porträt als Grund des Hero (ab 1024 px hinter dem Text, rechts randlos; darunter Band 5:4 bzw. 3:2 zwischen Titel und Lead), Lichtbahnen unter den Tasten in den Auslauf des Porträts, Lebenslauf (Lime) / GitHub / LinkedIn sofort; direkt darunter die Kennzahlen als Glas-Panel (über dem Auslauf des Porträts), dann die Kurzprofil-Tafel |
 | reference_triad | siehe unten |
 
 ## Referenz-Triade
@@ -36,7 +45,7 @@ Ausserhalb der Rebuild-Pipeline – die sieben Felder unten ersetzen `creative_d
 |---|---|
 | Jacob Jensen, Bang & Olufsen **Beomaster 1900** (1976) | Panel- und Kachel-Sprache: flache eloxierte Flächen, Hairline-Teilungen, Beschriftung klein in Mono; genau eine „Taste" gefüllt (Lebenslauf) |
 | Peter Zumthor, **Kunsthaus Bregenz** (1997) | Oberfläche: Glasschindeln mit regelmässigen Fugen → Glas-Panels (`--glass`, seit 2026-11-12), 1-px-Fugen, kühle Neutralfamilie, null Blur |
-| Michael Mann / Dion Beebe, **Collateral** (2004) | Akzent: entsättigtes Stahlblau der Nacht, eine Lichtquelle im Bild → `--accent`, Foto bleibt die einzige Lichtquelle, Akzent rationiert |
+| Michael Mann / Dion Beebe, **Collateral** (2004) | eine Lichtquelle im Bild: das Foto bleibt die einzige Lichtquelle, Akzent rationiert. Die Akzentfarbe selbst (bis 2026-12-13 entsättigtes Stahlblau der Nacht) ist seit dem Lime-Umbau Lime `#c6f24e` – Referenz „Relay" (siehe oben) |
 
 ## Signatur
 
@@ -145,21 +154,46 @@ Ausserhalb der Rebuild-Pipeline – die sieben Felder unten ersetzen `creative_d
    `vt-ziel.js` das erste Rendern bis zum Ziel an – nur beim Rückweg aus der Fallstudie desselben Projekts.
    „Nächstes Projekt" ohne Morph. Reduce: kein Kartenwechsel mit Bewegung, keine Übergänge. Namen hängen nie
    an `main`/`section` (feste Ebenen der Messspur und des Zemin).
-10. **Krom + „Sabit ışık"** (Joker 2026-11-12, futuristic-design, Referenz „Digital Designer"; Plan
-    `~/.claude/plans/effervescent-tumbling-cook.md`) – die Rolle im Hero („SOFTWARE-/ENTWICKLER", weiches
-    Trennzeichen nur dort) und der Kontakt-Satz („Sprechen wir.", Entwurf) sind Krom-Titel: Archivo Variable,
-    Grossbuchstaben, wdth 62 (ab 1024 px 80), 800, Fläche gebürsteter Stahl (`.krom`, `--krom`). Der Stahl ist
-    **am Bildschirm festgemacht** (`background-attachment: fixed` + `background-clip: text`): beim Scrollen
-    gleiten die Buchstaben unter dem Licht durch, der Kontakt-Satz kommt von unten ins Helle. Lichtquelle ist der
-    Stern am Ende des feinen Bogens über dem Kopf (Hero ab 1024 px, Pfad 10–1 Uhr, Mitte = Gesicht); der hellste
-    Punkt von `--krom` sitzt bei 1440 × 900 genau dort. Kein Keyframe, kein JS. Reduced Motion und Touch
-    (`hover: none` – iOS ignoriert `fixed`) bekommen `--krom-ruhe`, denselben Stahl fest an der Schrift;
-    Forced Colors = Systemtext. **Fallen:** jede transform-Animation am Titel oder einem Vorfahren (auch eine
-    gefüllte auf Null) hängt den Stahl an die Schrift – deshalb `hero-settle` mit `fill-mode: backwards`
-    (`overrides.css` §2); `background-clip: text` malt nur im Kasten – Rolle `width: min-content`.
-    Kontrast gemessen (Text ausgeblendet, Pixel darunter, 320–1920 px, normal + reduce): Hero-Rolle ≥ 3.9:1,
-    Kontakt-Satz ≥ 4.46:1 (Grossschrift, Pflicht 3:1). Das „Available for" der Referenz fehlt bewusst: rechts
-    unten liegt bei 1024–1920 px überall Foto (1.3–4.1:1 gemessen).
+10. **Serif-Akzent + Lichtbahnen + Lime-Schlusskarte** (Joker 2026-12-13, Referenz „Relay"; ersetzt „Krom +
+    Sabit ışık" vom 2026-11-12 – Archivo, `.krom`, `--krom*`, Bogen und Stern sind entfernt).
+    **Serif-Akzent:** je Überschrift EIN Wort kursiv in EB Garamond Variable (nur die Kursiv-Datei, Import in
+    `BaseLayout`; die Serife der Referenz steht auf `ai-fonts.json`). Welches Wort: `src/i18n/akzent.ts`, gesetzt
+    von `Akzent.astro` als `<em class="akzent">` (global.css: 1.08em, Laufweite 0, keine synthetische Kursive);
+    `ui.ts` bleibt reiner Text → Titel/Meta/JSON-LD/GEO unberührt. Einwortige Titel ohne Akzent. Hero-Rolle
+    DE „Software­|*entwickler*" (Akzent in der Wortfuge, weiches Trennzeichen davor), EN „Software *Developer*";
+    Kontakt „Sprechen *wir.*" / „Let's *talk.*". Farbe = Überschriftfarbe (Akzentfarbe nie auf Überschriften).
+    **Lichtbahnen (Hero):** 15 kubische Kurven (`Hero.astro`, feste Werte), SVG `preserveAspectRatio="none"`,
+    1 px (`non-scaling-stroke`, jede dritte 1.5 px), Verlauf entlang x Lime → Tinte, kein Filter. Ab 1024 px ein
+    Band am Hero-Boden, 2.5 × untere Polsterung hoch, nie über 56 % der Hero-Höhe: links flach, die Lime-Taille
+    (x 58) läuft zwischen Tasten und Kennzahlen-Kachel, erst rechts der Textspalte steigen die Bahnen in
+    Schulter/Shirt (Gesicht frei), links unten verschwinden sie hinter der Kachel. Die Rechnung: bestimmt der Text
+    die Hero-Höhe, enden die Tasten bei 60 % des Bandes, die Kachel (−½ Polsterung) beginnt bei 80 %; ein festes
+    `top: 56 %` liess bei kurzen Fenstern (1024×600) Bahnen durch Lead und Tasten laufen. Gemessen 2026-12-13
+    (Bahn-Punkte gegen Textkästen, DE+EN, 360–1920 × 600–1080): kein Treffer, Abstand zu den Tasten ≥ 28 px.
+    Nachgemessen 2026-12-13 abends (Relay-Bewegung, Geometrie unverändert, dist, Chromium + WebKit, 24 Fälle nach
+    1.6 s): kein Treffer; Abstand zu den Tasten aber bei 1024×600 nur 18 (DE) / 21 (EN) px, bei 1150×600 23 / 26 px,
+    ab 1279×600 ≥ 28 px – die „≥ 28 px" oben gelten also erst ab 1279 px Breite.
+    Darunter (< 1024 px) im unteren Teil des Porträt-Bandes, endet über dem Lead. Bewegung: beim Laden einmal der
+    Wisch (Referenz „Relay", 2026-12-13) – ein Fenster `.hero__wisch` um das SVG öffnet sich von links nach rechts
+    (Fenster `translateX(−100 % → 0)`, SVG darin gleichzeitig `+100 % → 0`, gleiche Dauer 0.9 s, Verzögerung 0.45 s
+    = Mitte des Vorhangs, `--ease`, fill `backwards`): die Linien stehen am Bildschirm still, nur die Kante wandert
+    (kein `scaleX` – das schöbe den ansteigenden Teil kurz unter den Text). Danach nur scrollgebunden
+    (`scroll(root)`, 0 → 100svh, zwei Gruppen verschieden weit, nur abwärts – weg vom Text), Reduce/ohne
+    Unterstützung still, Forced Colors aus.
+    **Lime-Schlusskarte:** das Kontakt-Panel ist Lime gefüllt (`--accent`), Schrift `--accent-ink`, leise
+    `--accent-soft`, Hairlines `--accent-line`, Taste dunkel gefüllt, Indikator und Fokusring dunkel.
+    Seit 2026-12-13 abends (Referenz „Relay", deren Logo-Kachel → Panel) scrollgebunden aufgezogen, ohne Anheftung:
+    View-Timeline `--kontakt` an der Karte, alles in der `entry`-Strecke (am Seitenende ist die Karte bei jeder
+    gemessenen Grösse ganz eingetreten, `cover` erreicht bei 1920×1080 nur ~55 %). Oben mittig eine 4.5rem-Lime-Kachel
+    mit dem kanonischen E-Mail-Icon (`--accent-ink`, 2.25rem); der Lime-Grund liegt auf `::before` und wächst in zwei
+    Phasen aus ihr: erst ein Streifen in exakter Kachelbreite (`--kachel-sx: tan(atan2(4.5rem, 100cqi))`, Container
+    `.contact__rahmen`, `@property` als Zahl) von 0.12 auf volle Kartenhöhe, dann seitlich auf (entry 25 → 70 %,
+    Ursprung Oberkante Mitte) – Kachel + Grund sind so in jedem Bild EIN Rechteck. Kachel blendet aus (35 → 55 %),
+    erst auf der vollen Karte kommt der Inhalt nur per Deckkraft: Satz 70 → 85 %, das Akzentwort 78 → 95 % (Wort für
+    Wort), Mitte + Kanäle 82 → 100 %. Die Tabellenwerte des Plans (Grund 0 → 100 %, Inhalt ab 65 %) ergaben eine
+    T-Form aus Kachel und Grund und Text ausserhalb des Grundes (`--accent-ink` = `--paper`, „echen wir.") – deshalb
+    geändert. `:focus-within` schaltet alle Animationen der Karte ab (Tab → sofort Endzustand). Reduce oder ohne
+    `animation-timeline` (Firefox, ältere Safari): statische Karte wie vorher, keine Kachel.
 
 ## Gegenprobe (frontend-design §3)
 
@@ -174,7 +208,7 @@ zweites „About"-Foto. Testimonials und Formular der Referenz entfallen (keine 
 | Block | Abweichung | Grund |
 |---|---|---|
 | buton--* | `:active` scale(.97), 140 ms | Druck-Feedback fehlt im Block (emil-design-eng) |
-| buton--dolu | seit 2026-11-12 Silber: `--db-b` = `--ink`, Text `--paper` (alle `a/button.db-btn`); Hover = Fläche weg, Text/Rahmen Stahlblau (6.95:1); Fokusring Stahlblau | Joker 2026-11-12 „Silber als Material, Blau nur als Indikator" (Referenz „Digital Designer"); vorher Block-Vorgabe Stahlblau gefüllt |
+| buton--dolu | seit 2026-12-13 Lime: gefüllte Taste `--db-b` = `--btn-bg` (Lime), Text `--btn-fg` (14.76:1), `a/button.db-btn.db-btn--dolu` (0-2-1); gerahmte Tasten `--ink` (`a/button.db-btn`); Hover wie im Block (Fläche weg, Rahmen/Schrift Lime); Fokusring Lime. Auf der Lime-Schlusskarte dunkel gefüllt (`Contact.astro`) | Joker 2026-12-13, Referenz „Relay" („Start free" Lime, Nebentaste dunkel). Vorher: 2026-11-12 Silber („Silber als Material, Blau nur als Indikator"), davor Block-Vorgabe Stahlblau |
 | animasyon--giris | −12 px / 0.7 s statt −32 px / 1 s; ohne __kicker, __hint; Porträt nur translate, ohne Fade (`hero-settle-bild`, 2026-11-12) | stabil-präzise; Eyebrow-Verbot; keine Endlos-Animation; mit Fade zählte Chrome das Porträt nie als LCP – das Erscheinen übernimmt der Vorhang des Fugen-Rasters |
 | animasyon--reveal | 24 px / 0.6 s statt 40 px / 0.8 s | ruhiger, unter der Schwelle „schwebt" |
 | animasyon--kamera (Vitrine) | Strecke 320svh statt 260svh; Szene sticky `top: 4rem` (unter der Kopfzeile) statt 0; Ebenen = vier Site-Aufnahmen als Streifen (`translateY` in `cqh`) statt zwei zusammenlaufender Bilder; ohne `__kicker` | vier Sites brauchen vier Viertel; zweites sticky top:0 hätte die Szene unter die Kopfzeile geschoben; Eyebrow-Verbot |
@@ -189,10 +223,11 @@ zweites „About"-Foto. Testimonials und Formular der Referenz entfallen (keine 
 
 ## Porträt (Joker 2026-11-09)
 
-`src/assets/portrait.jpg` (1254², Original `docs/portrait-original.jpg`), seit 2026-11-12 (v2) der Grund des Hero
+`src/assets/portrait.webp` (1024², Original `docs/portrait-original.webp`; seit 2026-12-13, Joker – gleiche Szene,
+Kopf etwas kleiner im Bild; das 1254²-JPG davor liegt in der Git-Historie), seit 2026-11-12 (v2) der Grund des Hero
 (Signatur 6): ab 1024 px quadratisch, mindestens hero-hoch und bis an den rechten Rand (bei 1440 px ~1050 CSS-px –
 auf 2×-Displays über der Auflösung der Quelle, also leicht weich; ein grösseres Original würde das beheben).
-`eager` + `fetchpriority="high"`, `widths` 480–1254, `sizes` 100vw bis 1023 px, sonst 75vw; LCP gemessen IMG
+`eager` + `fetchpriority="high"`, `widths` 480–1024, `sizes` 100vw bis 1023 px, sonst 75vw; LCP gemessen IMG
 112 ms (390) / 152 ms (1280). Geladen über `src/data/portrait.ts` (Glob): fehlt die Datei, steht der Name allein.
 Das Foto wird nicht eingefärbt – sein eigenes blaues Licht ist der einzige Glanz der Seite. Es zeigt
 Antigravity-Branding (Shirt, Schild) – Entscheid Joker. JSON-LD `Person.image` zeigt auf dieselbe Datei.
@@ -250,18 +285,20 @@ häufigsten Farbe der Leiste geflutet – Uhrzeit, Netz, Akku und Musik-Pille we
 
 ## Tokens
 
-`src/styles/tokens.css` – einzige Quelle. Einzige Ausnahme: die Markenfarben der Stack-Logos (Fremdmarken, in `Stack.astro`). Kühles Dunkel, gemessen (WCAG):
+`src/styles/tokens.css` – einzige Quelle. Einzige Ausnahme: die Markenfarben der Stack-Logos (Fremdmarken, in `Stack.astro`). Seit 2026-12-13 (Lime-Umbau) fast schwarz mit grünem Stich, gemessen (WCAG):
 
 | Token | Wert | Kontrast |
 |---|---|---|
-| `--paper` / `--band` | `#14171d` / `#1a1e25` | Flächenstufe 1.07:1 – `--band` nur noch Fallstudien-Bildgrund und Gerätebildschirm (Kontakt ist seit 2026-11-12 ein Glas-Panel, die Stack-Pause-Taste entfällt) |
-| `--glass` / `--glass-edge` / `--glass-light` | Weiss 7 %→3 % / 20 % / 45 % | Panels (Signatur 1); knappste Stelle über Messfeld-Linie: ink 9.3:1, ink-soft 4.7:1, accent 5.0:1 |
-| `--krom` / `--krom-ruhe` | Stahlbänder 168°, dunkelste `#8f95a0` + Licht bei 70 % / 11 % · ruhend 176°, Fuss `#b4bac4` | Krom-Titel (Signatur 10); `#8f95a0` 5.9:1 auf paper; über Foto gemessen ≥ 3.9:1 (Pflicht 3:1) |
-| `--font-krom` | Archivo Variable (wdth 62–125), Import nur in `Hero.astro` + `Contact.astro` | nicht in `ai-fonts.json` |
-| `--ink` | `#d8dce3` | 13.05:1 auf paper, 12.15:1 auf band (bewusst unter Maximum) |
-| `--ink-soft` | `#979dab` | 6.60:1 / 6.15:1 |
-| `--accent` | `#7fa6c2` (Sättigung 35 %) | 6.95:1 auf paper – Linie, Icon und kleine Zustände erlaubt, Überschriften nie |
-| `--accent-ink` | `#14171d` | Buttontext auf der gefüllten Taste 6.95:1 |
+| `--paper` / `--band` / `--grund-tief` | `#0e100d` / `#151813` / `#0a0b09` | `--band` nur Fallstudien-Bildgrund und Gerätebildschirm; `--grund-tief` Zemin der Projekte |
+| `--glass` / `--glass-edge` / `--glass-light` | Weiss 7 %→3 % / 20 % / 45 % (unverändert) | Panels (Signatur 1); ink-soft auf Glas oben ≈ 5.8:1 |
+| `--ink` | `#d4d8cb` | 13.18:1 auf paper, 12.36:1 auf band (bewusst unter Maximum) |
+| `--ink-soft` | `#979d8f` | 6.86:1 / 6.43:1 |
+| `--accent` | `#c6f24e` (Lime) | 14.76:1 auf paper – Linie, Icon, Zustandspunkt, gefüllte Taste, Schlusskarte; Überschriften nie |
+| `--accent-ink` / `--accent-soft` / `--accent-line` | `#0e100d` / `#455421` / paper 22 % | Schrift auf Lime 14.76:1 / leise Schrift auf Lime 6.37:1 / Hairline auf Lime |
+| `--btn-bg` / `--btn-fg` | `--accent` / `--accent-ink` | gefüllte Taste |
+| `--font-serif` | EB Garamond Variable, nur Kursiv (`wght-italic.css`) | nicht in `ai-fonts.json`; Serif-Akzent (Signatur 10) |
+
+Vor 2026-12-13: Graphit `#14171d`, Tinte `#d8dce3`, Stahlblau `#7fa6c2`, Krom-Stahl + Archivo (Git-Historie).
 
 Kunden-Screenshots stehen auf Opazität .9 und werden beim Hover voll – helle Bilder blenden auf dunklem Grund sonst.
 Host Grotesk wurde verworfen (Bindestrich fast so lang wie Halbgeviertstrich).

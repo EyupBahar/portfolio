@@ -9,6 +9,9 @@
  * (column-reverse), das Icon gehört zur Zahl und ist aria-hidden.
  * Liegt eigenständig zwischen Hero und Kurzprofil (Facts.astro gehört dem Kurzprofil); kein
  * Messspur-Segment – die Skala hat sechs Sektionen, das Panel gehört zum Hero-Abschluss.
+ * Lime-Umbau (Joker 2026-12-13, Referenz „Relay"): Zellen als Dashboard-Kacheln – links oben die Bezeichnung
+ * in Mono mit quadratischem Lime-Zustandspunkt, rechts oben das Icon klein, darunter die Zahl gross und
+ * linksbündig. Daten und Zähler unverändert.
  */
 import { getCollection } from 'astro:content';
 import { Icon } from 'astro-icon/components';
@@ -65,43 +68,52 @@ const items = [
   }
 
   .kennzahlen__zelle {
+    position: relative;
     display: flex;
-    flex-direction: column-reverse;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 0.6rem;
-    padding: clamp(1.25rem, 0.9rem + 1.5vw, 2.25rem) 0.75rem;
-    text-align: center;
+    flex-direction: column;
+    gap: clamp(1.25rem, 0.9rem + 1.5vw, 2.25rem);
+    padding: clamp(1.1rem, 0.8rem + 1.2vw, 1.75rem);
   }
   /* 2 × 2: Teiler zwischen den Spalten und zwischen den Zeilen */
   .kennzahlen__zelle:nth-child(even) { border-left: 1px solid var(--hairline); }
   .kennzahlen__zelle:nth-child(n + 3) { border-top: 1px solid var(--hairline); }
 
-  .kennzahlen__wert {
-    display: grid;
-    justify-items: center;
-    gap: 0.75rem;
+  /* Bezeichnung: Mono, klein, mit Lime-Zustandspunkt (quadratisch – Ecken 0). Rechts Platz für das Icon. */
+  .kennzahlen__label {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding-right: 2rem;
+    color: var(--ink-soft);
+    font-family: var(--font-mono);
+    font-size: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+    line-height: 1.35;
   }
+  .kennzahlen__label::before {
+    content: '';
+    flex: none;
+    width: 0.375rem;
+    height: 0.375rem;
+    background: var(--accent);
+    transform: translateY(-0.1em);
+  }
+
+  .kennzahlen__wert { margin-top: auto; }
   .kennzahlen__icon {
-    width: 1.75rem;
-    height: 1.75rem;
+    position: absolute;
+    top: clamp(1.1rem, 0.8rem + 1.2vw, 1.75rem);
+    right: clamp(1.1rem, 0.8rem + 1.2vw, 1.75rem);
+    width: 1.25rem;
+    height: 1.25rem;
     color: var(--ink-soft);
   }
   .kennzahlen__zahl {
-    font-size: clamp(2.5rem, 2.1rem + 1.6vw, 3.5rem);
-    font-weight: 300;
+    display: block;
+    font-size: clamp(2.5rem, 2rem + 2vw, 4rem);
+    font-weight: 500;
     line-height: 1;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
     font-variant-numeric: tabular-nums;
-  }
-  .kennzahlen__label {
-    max-width: 18ch;
-    color: var(--ink-soft);
-    font-size: 0.75rem;
-    font-weight: 600;
-    line-height: 1.35;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
   }
 
   /* ab 768 px: vier nebeneinander, nur senkrechte Teiler */

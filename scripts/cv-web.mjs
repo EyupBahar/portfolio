@@ -1,6 +1,7 @@
 // Web-Fassung des Lebenslaufs: public/cv/Eyup_Bahar_CV_{DE,EN}.pdf.
 //
-// Quelle sind Jokers Bewerbungs-CVs (HTML, Druck via Chrome). Die Quelldateien bleiben
+// Quelle sind Jokers Bewerbungs-CVs (HTML, Druck via Chrome; seit 2026-12-13 in ~/Desktop/arbeit/lebenslauf,
+// dort gedruckt mit ./build.sh). Die Quelldateien bleiben
 // unverändert: das Skript schreibt eine temporäre Kopie, ersetzt den Kontaktblock durch die
 // öffentlichen Angaben aus src/data/profile.ts (E-Mail, GitHub, LinkedIn, Region), setzt die
 // Kopfzeile auf die Berufsbezeichnung der Site (ui.ts 'hero.role') und druckt sie. Strasse,
@@ -8,7 +9,7 @@
 // Skript. Foto und frühere Stellentitel bleiben.
 //
 // Aufruf (Projektwurzel):  node scripts/cv-web.mjs [quell-ordner]
-// Standard-Quelle:         ~/Desktop/Coding/ai-job-search/cv
+// Standard-Quelle:         ~/Desktop/arbeit/lebenslauf
 // Prüfung danach (Exit 1 bei Verstoss): keine Zeile des alten Kontaktblocks im PDF-Text,
 // Seitenzahl wie das Quell-PDF.
 import { readFileSync, writeFileSync, mkdtempSync, rmSync, existsSync } from 'node:fs';
@@ -20,7 +21,7 @@ import { profile } from '../src/data/profile.ts';
 import { ui } from '../src/i18n/ui.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const src = process.argv[2] || join(homedir(), 'Desktop/Coding/ai-job-search/cv');
+const src = process.argv[2] || join(homedir(), 'Desktop/arbeit/lebenslauf');
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const jobs = [
   { lang: 'de', from: 'Eyup_Bahar_Lebenslauf' },

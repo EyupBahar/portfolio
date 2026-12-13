@@ -16,6 +16,7 @@ import { Icon } from 'astro-icon/components';
 import { t, anchors, type Lang } from '../i18n/ui';
 import Messspur from './Messspur.astro';
 import { stack } from '../data/stack';
+import Akzent from './Akzent.astro';
 
 interface Props {
   lang: Lang;
@@ -27,7 +28,7 @@ const { lang } = Astro.props;
 <section class="stack section mess-bereich" id={anchors[lang].stack} aria-labelledby="stack-title">
   <Messspur teil="segment" index={2} />
   <div class="container">
-    <h2 class="section-title" id="stack-title">{t(lang, 'stack.title')}</h2>
+    <h2 class="section-title" id="stack-title"><Akzent lang={lang} k="stack.title" /></h2>
     <div class="panel stack__panel">
       <div class="stack__band" role="group" tabindex="0" aria-label={t(lang, 'stack.bandLabel')}>
         <ul class="stack__track" role="list">

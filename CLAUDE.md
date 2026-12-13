@@ -5,6 +5,68 @@ Wege zu GitHub, LinkedIn und Lebenslauf. Live unter eyupbahar.com.
 
 ## Stand
 
+2026-12-13 (nachts) — Commit + Push GitHub + Vercel-Prod (Joker „al canlıya"): alle Einträge darunter seit 2026-11-19
+(Porträt-Tausch, Lime-Umbau, Zwischenzeugnis, Berufsbezeichnung, Relay-Bewegungen) gehen live, ihre „Nicht committet,
+nicht deployt"-Vermerke sind damit erledigt. Porträt-Dateien mit committet (`src/assets/portrait.webp`,
+`docs/portrait-original.webp`, die alten JPGs gelöscht), weil der CLI-Deploy das Arbeitsverzeichnis baut – Repo = Live.
+Gates vorher: `verify-build` grün (20 Routen 200, kein Überlauf 390/768/1440, Reduce, Render), GEO ok (Spiegel
+unverändert), SEO 0 fail / 85 warn, Perf ok, Design 0, `astro check` 0.
+2026-12-13 (abends, spät) — Zwei Bewegungen aus „Relay" (Joker, Übergabe `~/Desktop/portfolio-relay-hareket.md`;
+gewählt: E-Mail-Icon in der Kachel, keine Anheftung, jede Breite; `DESIGN.md` → Signatur 10, `motion_personality`).
+Kontakt-Karte (`Contact.astro`): scrollgebunden aus einer Lime-Kachel aufgezogen – Grund auf `::before`, erst Streifen
+in Kachelbreite (`tan(atan2(4.5rem, 100cqi))`, `@property --kachel-sx`, Container `.contact__rahmen`), dann seitlich
+(entry 25 → 70 %), danach Satz/Akzentwort/Mitte+Kanäle nur per Deckkraft (70 → 100 %); Ranges gegenüber dem Plan
+geändert (T-Form, Text ausserhalb des Grundes), `:focus-within` → Endzustand. Hero (`Hero.astro`): Lichtbahnen-Wisch
+beim Laden (`.hero__wisch` −100 % → 0, SVG +100 % → 0, 0.45 s + 0.9 s). Gemessen (dist, Chromium + WebKit, DE+EN,
+8 Grössen 360×640–1920×1080): Seitenende = Endzustand (Opacity 1, Kachel 0, `::before` Identität); entry 0–10 % Grund
+in der Kachel; `--kachel-sx` = 72/W exakt, auch nach Resize ohne Reload; Fokus ohne Scroll bei entry 30 % → Opacity 1,
+echte Tab-Folge ebenso; `#kontakt`/`#contact` Endzustand; Reduce statisch ohne Kachel. Pixel Endzustand gegen
+statische Karte am selben Ort: WebKit 0 px, Chromium Text ≤ 19/255 und 1-px-Kante bei Bruchteil-Lage (Ebene der
+Animation); der Vergleich mit einer Reduce-Seite taugt nicht (andere Seitenlänge → andere Subpixel-Lage). Hero nach
+1.6 s transform `none`, Linien schneiden keinen Text (24 Fälle, beide Engines), LCP Porträt-IMG 48–176 ms, Mitte des
+Wischs SVG = Feld (±0 px); Abstand Linie–Tasten bei 1024×600 18/21 px, 1150×600 23/26 px (Geometrie unverändert,
+siehe `DESIGN.md`). Unabhängige QA (Playwright MCP) bestätigt; Konsole 0/0, kein Überlauf (24 Messungen).
+`astro check` 0, `verify-build` grün, `verify-design` 0, `verify-perf` ok. Firefox nicht angesehen (nicht
+installiert; statischer Pfad = Reduce-Pfad gemessen). Code-Review abgebrochen (Joker). Nicht committet, nicht deployt.
+2026-12-13 (abends, spät) — Einheitliche Berufsbezeichnung (Joker „Software Entwickler olarak düzelt"): Kurzprofil
+„Aktuell" = „Softwareentwickler (60 %)" / „Software Developer (60%)" wie `hero.role` (Zeugnis sagt „Software
+Engineer"); CV-Kopf, „Derzeit …" und Antigravity-Eintrag ebenso; CV-Profil „vier Unternehmen" (Joker). `Facts.astro`:
+`hyphens: auto` + `hyphenate-limit-chars: 12 8 8` für die Kartenwerte, weil „Softwareentwickler" bei 360 px 3 px über
+den Wert ragte – trennt nur „Software-entwickler" (6 6 ergab „Softwareent-wickler"). Gemessen (dist, Chromium,
+320–1920, DE+EN): nur dieser Wert bei 360 ändert sich, kein Wert ragt über, kein Überlauf; astro check 0, Build ok,
+GEO neu + verify-geo ok; 4 PDFs je 2 Seiten, „Software Engineer" 0×. Nicht committet, nicht deployt.
+2026-12-13 (abends, spät) — Unabhängige Prüfung der Zeugnis-Änderung (zwei frische Agenten, lesend). Site:
+7/7 grün, keine Fehler (astro check 0, Build ok, JSON-LD gültig, GEO konsistent und `npm run geo` idempotent,
+dist 1440/390 DE+EN kein Überlauf, Wendekarten-Rückseiten ohne Abschnitt, 0 Konsolenfehler, keine privaten Daten).
+CV: vier Wortlaute korrigiert (selbst entwickeltes Cybersecurity-Tool, „Entwicklung von Claude-Skills",
+„Agentur-Datenbank", `Next.js&nbsp;16`), Bewerbungs-PDFs + `public/cv/*.pdf` neu gedruckt: je 2 Seiten, Web-Text
+ab Profil = Bewerbungstext, keine privaten Zeilen. Nicht committet, nicht deployt.
+2026-12-13 (abends) — Zwischenzeugnis Antigravity GmbH (03.12.2026) eingearbeitet (Joker; gewählt: „Software
+Engineer + 60 % überall", keine Zitate, nur Fakten). Site: Kurzprofil „Aktuell" = Software Engineer (60 %), KI-Zeile
++ Schwerpunkte mit Sicherheits-Skills, KI-Pipelines, Datenbank-Migration (`ui.ts` DE+EN), JSON-LD `Person.worksFor`
+aus `profile.employer`, GEO neu. CV-Quelle neu aufgesetzt in `~/Desktop/arbeit/lebenslauf/` (aus den PDFs vermessen,
+Text identisch, ≤ 2 px), `cv-web.mjs` liest dort; Web-CVs neu gedruckt (2 Seiten, keine privaten Zeilen). Gemessen:
+`npm run build` ok (astro check 0), GEO ok, Perf ok, dev 1440/390 kein Überlauf, Wendekarten-Rückseiten passen, keine
+Konsolenfehler, `/cv/*.pdf` 200. Nicht committet, nicht deployt.
+2026-12-13 (abends) — Lime-Umbau nach Referenz „Relay" (Joker, Video einer SaaS-Landingpage; Plan
+`~/.claude/plans/portfolio-relay-lime.md`; gewählt: nur Bildsprache, Struktur bleibt; Hausregeln vor Referenz;
+SVG-Linien mit leichter Bewegung; Krom weg, Porträt bleibt). Dunkel-Oliv + Lime (`tokens.css`: `--paper #0e100d`,
+`--accent #c6f24e`, Lebenslauf-Taste Lime), Sektionstitel gross mit EINEM Serif-Wort kursiv (EB Garamond, `akzent.ts`
++ `Akzent.astro`; Hero DE „Software|*entwickler*"), Hero-Lichtbahnen (SVG, scrollgebunden) statt Krom/Bogen/Stern,
+Kennzahlen als Dashboard-Kacheln, Kontakt als Lime-Schlusskarte; Archivo entfernt; OG-Bilder + Touch-Icon neu.
+`DESIGN.md` → Lime-Umbau, Signatur 10, Tokens. Gemessen (dist, Chromium): Bahnen schneiden keinen Text (DE+EN,
+360–1920 × 600–1080, ≥ 28 px unter den Tasten), Text über Foto knappste 4.92:1 (Lead 390), Reduce still, keine
+Konsolenfehler; `astro check` 0, `verify-build` grün (20 Routen 200, kein Überlauf 390/768/1440, Render), Design 0,
+Perf ok, SEO 0 fail / 85 warn, GEO unverändert. WebKit/Firefox nicht angesehen. „Bogen + Stern" im Eintrag darunter
+ist damit überholt. Nicht committet, nicht deployt.
+2026-12-13 — Hero-Porträt ersetzt (Joker, Vorlage als Bild): `src/assets/portrait.webp` 1024² (gleiche Szene, Kopf
+etwas kleiner; Original `docs/portrait-original.webp`), das 1254²-JPG liegt in der Git-Historie; `widths` 480–1024.
+Abends nochmals getauscht (Joker): Quelle jetzt `~/Desktop/Hero_Banner.jpeg` (Inhalt WebP, 1024², 141 KB), gemessen
+im Dev-Server 1440/390: Bild 200, kein Überlauf, keine Konsolenfehler.
+Gemessen (dist, Chromium 1440/1024/390): Bogen + Stern über dem Kopf, Lead nicht über dem Gesicht, kein Überlauf, keine
+Konsolenfehler, JSON-LD `Person.image` zeigt auf das neue Bild; `astro check` 0, Build ok, `verify-perf` grün.
+Quelle kleiner als vorher (1024 statt 1254 px) → ab 1024 px etwas weicher; grösseres Original von Joker würde helfen.
+Nicht committet, nicht deployt.
 2026-11-19 — Web-CV: Önlisans Computer Programming Ende 06/2022 → 06/2023 (Joker; Diplom datiert 07.06.2023) in
 `public/cv/Eyup_Bahar_CV_{DE,EN}.pdf`. Von Hand im PDF gepatcht (eine Glyphe 0x15 → 0x16), weil die HTML-Quelle
 `~/Desktop/Coding/ai-job-search/cv/` nicht mehr existiert → `cv-web.mjs` läuft mit Standardquelle nicht (Offene
@@ -171,30 +233,31 @@ KI-Erfahrung im Lead und Kurzprofil (Angaben Joker), gleiche Punkte im CV.
 
 ## Zuerst lesen
 
-1. `/Users/eyupbahar/.claude/plans/virtual-brewing-parasol.md` — freigegebener Plan des Umbaus + Entscheide
-   (Vorgänger: `dazzling-snuggling-pillow.md`, Grundaufbau)
+1. `/Users/eyupbahar/.claude/plans/portfolio-relay-lime.md` — freigegebener Plan des Lime-Umbaus (2026-12-13);
+   davor `virtual-brewing-parasol.md` (Schalttafel) und `dazzling-snuggling-pillow.md` (Grundaufbau)
 2. `DESIGN.md` — Gestaltungsrichtung, Triade, Tokens, Abweichungen von den design-blocks
 
 ## Feste Fakten
 
 - Stack: Astro 7.4 (statisch, SSG), TypeScript strict, scoped CSS + Custom Properties (kein Tailwind).
-  Schriften `@fontsource`: Schibsted Grotesk Variable + Fragment Mono; Archivo Variable (`wdth.css`) nur für die
-  Krom-Titel, Import in `Hero.astro` + `Contact.astro`. JS nur der Reveal (`Reveal.astro`), das Zurückdrehen der Schwerpunkt-Wendekarten in der Mobil-Ansicht (Touch; < 1024 px auch Maus),
+  Schriften `@fontsource`: Schibsted Grotesk Variable + Fragment Mono; EB Garamond Variable nur kursiv
+  (`wght-italic.css`, Import in `BaseLayout`) für den Serif-Akzent. JS nur der Reveal (`Reveal.astro`), das Zurückdrehen der Schwerpunkt-Wendekarten in der Mobil-Ansicht (Touch; < 1024 px auch Maus),
   der Projekt-Slider (`ProjectSlider.astro`), die Pause-Taste des Stack-Laufbands, der Kennzahlen-Zähler (`src/scripts/sayac.js`, design-blocks `animasyon--sayac`) und die Seitenübergänge
   (`src/scripts/uebergang.ts`, klassisch `public/vt-ziel.js`) (alle K1; ohne JS bleibt alles sichtbar, die Slider-Karten stehen untereinander).
   Icons: `astro-icon` + `@iconify-json/ph` (Phosphor) + `@iconify-json/simple-icons` (Stack-Marken) + eigene in
   `src/icons/` (Originale `docs/icons-original/`). Regeln in `DESIGN.md` → Icons. Thema dunkel, Farben nur aus `tokens.css` (Ausnahme: Markenfarben der KI-Marken in `Facts.astro`; Stack-Logos seit 2026-11-12 Silber).
-- Ausnahme Krom-Verlaufstext (Joker, 2026-11-12, futuristic-design): Hero-Rolle + Kontakt-Satz als `.krom`
-  (`background-clip: text`, Stahl `background-attachment: fixed`), sonst keine Verlaufsschrift. Nicht entfernen ohne
-  Joker. Kein transform (auch keine gefüllte Animation) an `.krom` oder Vorfahren – sonst hängt der Stahl an der Schrift
-  (`DESIGN.md` → Signatur 10).
+- Serif-Akzent (Joker 2026-12-13): je Überschrift höchstens EIN Wort kursiv, festgelegt in `src/i18n/akzent.ts`,
+  gesetzt von `Akzent.astro`; `ui.ts` bleibt reiner Text (Titel, JSON-LD, GEO unberührt). Keine Verlaufsschrift –
+  Krom (`.krom`, Archivo, Bogen/Stern) ist seit 2026-12-13 entfernt (Joker).
+- Hero-Lichtbahnen: die Lage hängt an der unteren Hero-Polsterung (`--section-y`) und der Kennzahlen-Überlappung
+  (−½ `--section-y`). Wer eins davon, die Textspalte oder die Bahn-Werte ändert, misst die Bahnen neu gegen die
+  Textkästen, auch bei kurzen Fenstern (1024×600) – `DESIGN.md` → Signatur 10.
 - OG-Bilder: `npm run build && node scripts/og.mjs`, dann `/__og/og-{de,en}.html` bei 1200×630 fotografieren.
 - Berufsbezeichnung: einzige Quelle `ui.ts` → `hero.role` (Hero, Titel, JSON-LD, OG-Alt, og.mjs, geo.mjs, cv-web.mjs).
 - Web-CV: `node scripts/cv-web.mjs` druckt `public/cv/Eyup_Bahar_CV_{DE,EN}.pdf` aus Jokers Bewerbungs-CVs
-  (`~/Desktop/Coding/ai-job-search/cv/Eyup_Bahar_{Lebenslauf,CV}.html`, unverändert): Kontaktblock aus `profile.ts`,
-  Kopfzeile = `hero.role`, Foto bleibt. Prüft: keine entfernte Kontaktzeile im PDF, Seitenzahl wie Quelle.
-  Nach jeder CV-Änderung neu laufen lassen. **Quelle fehlt seit 2026-11-19** (Ordner gelöscht) – vor dem nächsten
-  Lauf HTML-Quellen von Joker holen; die PDFs von 2026-11-19 sind von Hand gepatcht (Stand).
+  (`~/Desktop/arbeit/lebenslauf/Eyup_Bahar_{Lebenslauf,CV}.html` + `cv.css`, dort gedruckt mit `./build.sh`;
+  seit 2026-12-13, README dort): Kontaktblock aus `profile.ts`, Kopfzeile = `hero.role`, Foto bleibt. Prüft: keine
+  entfernte Kontaktzeile im PDF, Seitenzahl wie Quelle. Nach jeder CV-Änderung erst `build.sh`, dann dieses Skript.
 - Befehle (Projektwurzel): `npm run dev` · `npm run build` (= `astro check && astro build`) · `npm run preview`
   · `npm run geo` (GEO-Spiegel aus Content + ui.ts + data/ neu erzeugen – vor jedem Ship, dann verify-geo)
 - Gates ausserhalb `antigravity/projekte`: `verify-build/-geo/-seo/-perf.sh .` (Pfad statt Name); `verify-design.sh`
@@ -217,7 +280,8 @@ KI-Erfahrung im Lead und Kurzprofil (Angaben Joker), gleiche Punkte im CV.
   entfernt hat (Issue #13944); Kantonskarte bleibt ohne sichtbare Quellenangabe, Herleitung (BFS/swisstopo über
   swiss-maps) steht im Kopf von `KantonBern.astro`. Nicht erneut als offen führen.
 - CSP in `vercel.json` erlaubt nur `'self'` → `inlineStylesheets: 'never'`, `assetsInlineLimit: 0`.
-- Scroll-Timelines (Messspur, Vitrine, Zemin, Ablauf): immer in `@supports (animation-timeline: view())` + `no-preference`,
+- Scroll-Timelines (Messspur, Vitrine, Zemin, Ablauf, Kontakt-Karte `--kontakt` – nur `entry`-Strecke, weil `cover` am
+  Seitenende bei 1920×1080 nur ~55 % erreicht): immer in `@supports (animation-timeline: view())` + `no-preference`,
   Longhands statt `animation`-Kurzform; nach Änderung in `dist/` prüfen (Lightning CSS 1.33 hält sie heil, Stand 2026-11-12).
   Feste Ebenen mit z-index < 0 → `body` ohne eigenen Grund lassen (Grund kommt von `html`).
 
@@ -226,17 +290,17 @@ KI-Erfahrung im Lead und Kurzprofil (Angaben Joker), gleiche Punkte im CV.
 | Pfad | Inhalt |
 |---|---|
 | `src/pages/` | `index`, `projekte/index` (alle Projekte), `projekte/[slug]`, `datenschutz`, `404` (DE) · `en/index`, `en/projects/index`, `en/projects/[slug]`, `en/privacy` |
-| `src/components/` | Header, Footer, Hero (Porträt + Fugen-Raster + Krom-Titel, Bogen/Stern), Kennzahlen (Zahlen-Panel), Facts (+ KantonBern = Standort-Karte), Focus, Stack (Laufband), ProjectSlider (Startseite), ProjectsPage → ProjectList/ProjectRow (+ DeviceFrames, Showreel = Vitrine; /projekte/), Reveal (Reveal-Skript), Process, Contact (CTA + Kanäle, ein Panel), Messspur (Skala/Segment/Protokoll), CasePage, LegalPage; Reihenfolge + Messfeld in `HomePage` |
+| `src/components/` | Header, Footer, Hero (Porträt + Fugen-Raster + Titel mit Serif-Akzent + Lichtbahnen), Akzent (kursives Wort in Überschriften), Kennzahlen (Dashboard-Kacheln), Facts (+ KantonBern = Standort-Karte), Focus, Stack (Laufband), ProjectSlider (Startseite), ProjectsPage → ProjectList/ProjectRow (+ DeviceFrames, Showreel = Vitrine; /projekte/), Reveal (Reveal-Skript), Process, Contact (CTA + Kanäle, ein Panel), Messspur (Skala/Segment/Protokoll), CasePage, LegalPage; Reihenfolge + Messfeld in `HomePage` |
 | `src/data/` | `profile.ts` (Name, E-Mail, Links, CV-Pfade), `portrait.ts` (Glob auf `assets/portrait.*`), `stack.ts`, `focus.ts`, `process.ts`, `stats.ts` (Kennzahlen, Quellen im Kopf) – einzige Quellen, auch für GEO |
 | `src/icons/` | eigene Icons (location, now, frontend, backend, sprache, pdf, webseite, mobile-applikation, monitor, implementierung, testen, ki) + kanonisches email + Gemini-Logo (`gemini`, devicon MIT, Original-Farben); Originale `docs/icons-original/` |
 | `scripts/geo.mjs` | erzeugt `public/llms*.txt` + `.md`-Spiegel (Startseite = `startseite.md`, nie `index.md`; Projekte-Seite = `projekte.md` / `en/projects.md`); leert Projekt-Spiegel vorher |
 | `public/og/` | OG-Bilder 1200×630 (DE/EN), aus Seiten-Fonts und Tokens gerendert |
-| `public/cv/` | `Eyup_Bahar_CV_DE.pdf`, `Eyup_Bahar_CV_EN.pdf` – erzeugt von `scripts/cv-web.mjs` (Ausnahme 2026-11-19: Datum von Hand gepatcht, Quelle fehlt) |
+| `public/cv/` | `Eyup_Bahar_CV_DE.pdf`, `Eyup_Bahar_CV_EN.pdf` – erzeugt von `scripts/cv-web.mjs` |
 | `src/content/projects/{de,en}/` | ein Markdown pro Projekt, Schema in `src/content.config.ts`; ohne Desktop-Ansicht `screens` (1–3 iPhone-Screens) statt `cover` |
 | `src/assets/projects/` | Screenshots (Kundenprojekte live, eigene lokal), WebP: Desktop 1440×900, `-mobile` 880×1912 (Ablauf: `DESIGN.md` → Geräte); Kent Ormanı `kent-ormani-{1,2,3}.webp` 738×1600 aus Jokers App-Screenshots, Statusleiste geflutet |
-| `src/assets/logo.png` · `portrait.jpg` | Logo der Kopfzeile (Original `docs/logo-original.jpg`) · Porträt 1254² (Original `docs/portrait-original.jpg`) |
+| `src/assets/logo.png` · `portrait.webp` | Logo der Kopfzeile (Original `docs/logo-original.jpg`) · Porträt 1024² (Original `docs/portrait-original.webp`) |
 | `public/favicon.ico` · `apple-touch-icon.png` | Favicon = Logo-Figur (16/32/48/64, transparent) · iOS-Icon 180² auf `--paper`; eingebunden in `BaseLayout` |
-| `src/i18n/ui.ts` | UI-Texte DE/EN (auch Schwerpunkte, Ablauf, CTA), Routen-Paare, Sprungmarken |
+| `src/i18n/ui.ts` · `akzent.ts` | UI-Texte DE/EN (auch Schwerpunkte, Ablauf, CTA), Routen-Paare, Sprungmarken · welches Wort je Überschrift kursiv steht |
 | `src/styles/` | `tokens.css`, `global.css` (+ `.panel`, `.section`, `.section-title`), `blocks/` (buton, animasyon, card – design-blocks unverändert), `overrides.css` (Abweichungen) |
 | Seitenübergänge | `src/styles/uebergang.css` (Namen `projekt-bild`/`projekt-flaeche`/`site-kopf`, Richtung), `src/scripts/uebergang.ts` (Namen beim `pageswap` an der angeklickten Quelle `[data-vt-quelle]`), `public/vt-ziel.js` (Rückweg: hält das erste Rendern bis `#projekt-<slug>`); eingebunden von HomePage, ProjectsPage, CasePage; Slot `head` in BaseLayout |
 | `vercel.json` | Sicherheits-Header + Cache |
@@ -247,16 +311,15 @@ KI-Erfahrung im Lead und Kurzprofil (Angaben Joker), gleiche Punkte im CV.
 
 ## Offene Punkte
 
-- [offen] Web-CV-Quelle: `~/Desktop/Coding/ai-job-search/cv/Eyup_Bahar_{Lebenslauf,CV}.html` existiert nicht mehr
-  (2026-11-19) → `cv-web.mjs` hat keine Quelle; HTML-Dateien wiederfinden oder neu aufsetzen — Joker
 - [offen] Texte Schwerpunkte, Ablauf, CTA-Band (DE+EN, Entwürfe in `ui.ts`) — Freigabe Joker
 - [offen] Krom-Umbau-Texte (DE+EN, `ui.ts`): Kontakt-Satz „Sprechen wir." / „Let's talk.", Kennzahl-Labels
   („Jahre Praxis seit 2021" = CV „rund drei Jahre") — Freigabe Joker (Ausbildungszeilen entfallen, Panel entfernt 2026-11-12)
-- [offen] Hero-/Kontakttext, öffentliche E-Mail, Status „Praktikum"/Stellensuche (CTA-Band) — Freigabe Joker
+- [offen] Hero-/Kontakttext, öffentliche E-Mail, Stellensuche (CTA-Band) — Freigabe Joker (Status seit 2026-12-13
+  Softwareentwickler 60 % bei Antigravity laut Zwischenzeugnis)
 - [offen] Porträt zeigt Antigravity-Branding (Shirt, Schild) — Joker, ggf. mit Antigravity abstimmen
 - [offen] Kundenfreigaben zweirad-gisin, smash-muensingen, norskmedrita — Joker (Go-live-Blocker)
 - [offen] Site ↔ CV abgleichen — Joker: Backend-Zeile der Site nennt Firebase, CV nicht (CV: Node.js, ASP.NET Core,
-  MongoDB); Hero „vier Unternehmen", CV-Profil „drei Unternehmen" (+ Praktikum); CV-Profil beginnt mit „Frontend Developer mit …";
+  MongoDB); CV-Profil beginnt mit „Frontend Developer mit …" (Kopf seit 2026-12-13 Softwareentwickler);
   Kennzahl „4 Jahre Praxis seit 2021" (Joker 2026-11-12), CV-Profil „rund drei Jahre" (Stationen ≈ 33 Monate)
 - [offen] Kent Ormanı: Zeitraum = Anstellung KOBIL / Westerops (10/2021 – 10/2022), genaue Projektmonate unbekannt;
   Nennung von İBB und KOBIL / Westerops sowie Nutzung der App-Screenshots — Joker

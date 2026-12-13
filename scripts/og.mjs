@@ -14,7 +14,7 @@ const sgx = pick(/^schibsted-grotesk-latin-ext-wght-normal.*\.woff2$/);
 const fm = pick(/^fragment-mono-latin-400-normal.*\.woff2$/);
 if (!sg || !sgx || !fm) throw new Error('Fonts in dist/_astro nicht gefunden – zuerst npm run build');
 
-const C = { paper: '#14171d', ink: '#d8dce3', soft: '#979dab', accent: '#7fa6c2' }; // = tokens.css
+const C = { paper: '#0e100d', ink: '#d4d8cb', soft: '#979d8f', accent: '#c6f24e' }; // = tokens.css (Lime seit 2026-12-13)
 const roles = { de: `${ui.de['hero.role']}, Raum Bern`, en: `${ui.en['hero.role']}, Bern area` };
 
 mkdirSync(join(root, 'dist/__og'), { recursive: true });

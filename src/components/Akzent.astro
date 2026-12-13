@@ -1,0 +1,20 @@
+---
+/**
+ * Text mit Serif-Akzent (src/i18n/akzent.ts): das eingetragene Wort steht als <em class="akzent">,
+ * der Rest schlicht. Ohne Eintrag kommt der Text unverändert. Kein eigenes Element – wird in die
+ * Überschrift gesetzt, die das Element (h2, p …) selbst trägt.
+ */
+import { t, type Lang, type UiKey } from '../i18n/ui';
+import { akzent, teile } from '../i18n/akzent';
+
+interface Props {
+  lang: Lang;
+  k: UiKey;
+}
+
+const { lang, k } = Astro.props;
+const text = t(lang, k);
+const teil = teile(text, akzent[lang][k]);
+---
+
+{teil ? <>{teil.vor}<em class="akzent">{teil.wort}</em>{teil.nach}</> : text}

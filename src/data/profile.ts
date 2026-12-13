@@ -1,6 +1,7 @@
 /**
  * Persönliche Angaben – einzige Quelle für Layout, Kontakt und JSON-LD.
- * Herkunft: ~/Desktop/arbeit/lebenslauf/lebenslauf-de.html (Stand 2026-10-07).
+ * Herkunft: ~/Desktop/arbeit/lebenslauf/lebenslauf-de.html (Stand 2026-10-07); Arbeitgeber aus dem
+ * Zwischenzeugnis vom 2026-12-03. CV-Quelle seit 2026-12-13: ~/Desktop/arbeit/lebenslauf/Eyup_Bahar_Lebenslauf.html.
  * Bewusst NICHT öffentlich: Strasse, Telefon, Jahrgang, Aufenthaltsstatus.
  */
 export const profile = {
@@ -15,4 +16,6 @@ export const profile = {
   },
   region: { de: 'Raum Bern, Schweiz', en: 'Bern area, Switzerland' },
   addressRegion: 'BE',
+  /** Aktueller Arbeitgeber (JSON-LD Person.worksFor) – Zwischenzeugnis vom 2026-12-03. */
+  employer: 'Antigravity GmbH',
 } as const;

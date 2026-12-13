@@ -5,6 +5,8 @@
  */
 import '@fontsource-variable/schibsted-grotesk';
 import '@fontsource/fragment-mono/400.css';
+// Serif-Akzent: nur die Kursiv-Datei (Joker 2026-12-13, Signatur 10 – eine kursive Silbe je Überschrift)
+import '@fontsource-variable/eb-garamond/wght-italic.css';
 import '../styles/tokens.css';
 import '../styles/global.css';
 import '../styles/blocks/buton.css';
@@ -42,6 +44,7 @@ const person = {
   '@id': personId,
   name: profile.name,
   jobTitle: t(lang, 'hero.role'),
+  worksFor: { '@type': 'Organization', name: profile.employer },
   url: new URL('/', site).href,
   email: `mailto:${profile.email}`,
   sameAs: [profile.github.url, profile.linkedin.url],
@@ -77,7 +80,7 @@ const jsonLd = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c');
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#14171d" />
+    <meta name="theme-color" content="#0e100d" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={profile.name} />

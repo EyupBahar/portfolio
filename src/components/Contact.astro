@@ -1,18 +1,28 @@
 ---
 /**
- * Seitenende (Joker 2026-11-12, Krom-Umbau, Referenz „Digital Designer"): CTA-Band und Kontakt-Tafel sind
- * EIN Glas-Panel – links der Krom-Satz (Signatur 10: derselbe am Bildschirm festgemachte Stahl wie der
- * Hero-Titel; er kommt von unten ins Licht), Mitte Lead + Lebenslauf als die eine gefüllte Taste, rechts alle
- * Kanäle. Darunter wie bisher das Messprotokoll (Signatur 7).
+ * Seitenende (Joker 2026-11-12, Referenz „Digital Designer"): CTA-Band und Kontakt-Tafel sind EIN Panel –
+ * links der grosse Satz, Mitte Lead + Lebenslauf als die eine gefüllte Taste, rechts alle Kanäle. Darunter
+ * wie bisher das Messprotokoll (Signatur 7).
+ * Lime-Umbau (Joker 2026-12-13, Referenz „Relay", deren Schlusskarte): das Panel ist Lime gefüllt, Schrift
+ * dunkel (--accent-ink 14.76:1, leise --accent-soft 6.37:1); der Satz in der Grotesk mit Serif-Akzent
+ * statt Krom; die Taste dunkel gefüllt; Hairlines, Indikator und Fokusring dunkel.
  * Kanäle: E-Mail (kanonisches Icon, Joker 2026-11-09 gleiche Grösse wie die übrigen), LinkedIn, GitHub, beide
  * Lebensläufe, Region (kein Link). Telefon/Adresse nie (CLAUDE.md). Kein Formular → keine Angriffsfläche.
- * Der Krom-Satz ist Entwurf (ui.ts contact.headline) – Freigabe Joker.
+ * Der Satz ist Entwurf (ui.ts contact.headline) – Freigabe Joker.
+ * Kachel → Karte (Joker 2026-12-13, Referenz „Relay", Übergabe portfolio-relay-hareket.md): beim Hereinscrollen
+ * kommt oben mittig eine Lime-Kachel mit dem E-Mail-Icon ins Bild; der Lime-Grund (::before) fällt aus ihr als
+ * Streifen in Kachelbreite auf Kartenhöhe und öffnet sich seitlich zur ganzen Karte (scrollgebunden, nur
+ * transform; Kachel und Grund sind dabei immer EIN Rechteck); erst auf der vollen Karte erscheinen Satz (Wort
+ * für Wort), Mitte und Kanäle (nur opacity). Alles im entry-Bereich der eigenen Timeline --kontakt, keine Anheftung (die Ablauf-Szene bleibt
+ * der einzige angeheftete Moment); bei entry 100 % ist die Karte pixelgleich mit der statischen. Fokus im Panel
+ * schaltet alle Animationen ab – Tab landet nie auf einem halb durchsichtigen Link. Reduce oder ohne
+ * Scroll-Timeline (Firefox, ältere Safari): statische Karte wie bisher, keine Kachel.
  */
-import '@fontsource-variable/archivo/wdth.css';
 import { Icon } from 'astro-icon/components';
 import { t, anchors, type Lang } from '../i18n/ui';
 import Messspur from './Messspur.astro';
 import { profile } from '../data/profile';
+import Akzent from './Akzent.astro';
 
 interface Props {
   lang: Lang;
@@ -31,11 +41,12 @@ const channels = [
 
 <section class="contact section mess-bereich" id={anchors[lang].contact} aria-labelledby="contact-title">
   <Messspur teil="segment" index={5} letztes />
-  <div class="container">
-    <h2 class="section-title" id="contact-title">{t(lang, 'contact.title')}</h2>
+  <div class="container contact__rahmen">
+    <h2 class="section-title" id="contact-title"><Akzent lang={lang} k="contact.title" /></h2>
 
     <div class="panel contact__panel">
-      <p class="contact__headline krom">{t(lang, 'contact.headline')}</p>
+      <span class="contact__kachel" aria-hidden="true"><Icon name="email" /></span>
+      <p class="contact__headline"><Akzent lang={lang} k="contact.headline" /></p>
 
       <div class="contact__mitte">
         <p class="contact__lead">{t(lang, 'contact.lead')}</p>
@@ -74,21 +85,33 @@ const channels = [
 <style>
   .contact { padding-bottom: var(--section-y); }
 
+  /* Lime-Karte: überschreibt das Glas des .panel (0-1-0) mit Astro-Attribut (0-2-0) */
   .contact__panel {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
     padding: var(--panel-pad);
+    background: var(--accent);
+    border: 0;
+    color: var(--accent-ink);
   }
+  .contact__panel :focus-visible { outline-color: var(--accent-ink); }
 
-  /* Krom-Satz: Grösse wie der Hero-Titel, eine Stufe kleiner; Breite 80 wie dort ab 1024 */
+  /* Kachel gibt es nur in der bewegten Karte (unten); statisch (Reduce, ohne Scroll-Timeline) nie */
+  .contact__kachel { display: none; }
+
+  /* Satz: eine Stufe unter dem Hero-Titel, Grotesk 500 eng, ein Wort als Serif-Akzent */
   .contact__headline {
     max-width: 100%;
-    font-size: clamp(2.75rem, 1.9rem + 3.5vw, 4.75rem);
+    font-size: clamp(2.5rem, 1.8rem + 3vw, 4.5rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.035em;
   }
-  @media (min-width: 1024px) {
-    .contact__headline { font-stretch: 80%; }
-  }
+  .contact__headline :global(.akzent) { font-size: 1.12em; }
+
+  /* Die gefüllte Taste auf Lime: dunkel gefüllt, Schrift Lime; Hover kehrt wie im Block um */
+  .contact__panel a.db-btn { --db-b: var(--accent-ink); --db-fg: var(--accent); }
 
   .contact__mitte {
     display: flex;
@@ -96,9 +119,9 @@ const channels = [
     align-items: flex-start;
     gap: 1.25rem;
   }
-  .contact__lead { color: var(--ink-soft); max-width: 30ch; }
+  .contact__lead { color: var(--accent-soft); max-width: 30ch; }
 
-  .contact__channels { border-top: 1px solid var(--hairline-strong); }
+  .contact__channels { border-top: 1px solid var(--accent-line); }
   .contact__channels a,
   .contact__ort {
     position: relative;
@@ -108,13 +131,13 @@ const channels = [
     align-items: center;
     min-height: 2.75rem;
     padding-block: 0.6rem;
-    border-bottom: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--accent-line);
     text-decoration: none;
   }
-  .contact__label { color: var(--ink-soft); }
+  .contact__label { color: var(--accent-soft); }
   .contact__value { min-width: 0; overflow-wrap: anywhere; font-size: var(--step-caption); }
 
-  /* Indikator (Signatur 2): Stahlblau-Linie auf der Zeile bei Hover/Fokus */
+  /* Indikator (Signatur 2): dunkle Linie auf der Zeile bei Hover/Fokus (auf Lime statt einer Lime-Linie) */
   .contact__channels a::after {
     content: '';
     position: absolute;
@@ -122,7 +145,7 @@ const channels = [
     bottom: -1px;
     width: 100%;
     height: 2px;
-    background: var(--accent);
+    background: var(--accent-ink);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform var(--dur-fast) var(--ease);
@@ -146,7 +169,7 @@ const channels = [
       justify-content: center;
       padding-left: clamp(2rem, 1rem + 2vw, 3.5rem);
       border-top: 0;
-      border-left: 1px solid var(--hairline);
+      border-left: 1px solid var(--accent-line);
     }
     .contact__channels > li:last-child > * { border-bottom: 0; }
   }
@@ -155,5 +178,175 @@ const channels = [
 
   @media (prefers-reduced-motion: reduce) {
     .contact__channels a::after { transition: none; }
+  }
+
+  /* — Kachel → Karte (Joker 2026-12-13, Referenz „Relay") — scrollgebunden im Eintritt der Karte, keine
+   * Anheftung. Nur transform (Grund) und opacity (Kachel, Inhalt). Grundwerte = Endzustand, die Keyframes
+   * laufen vom Start- zum Endwert: animation-name none (Fokus) heisst also „fertig". Longhands statt
+   * Kurzform (Lightning CSS), Dauer 1ms (Projektmuster, Feste Fakten → Scroll-Timelines).
+   *
+   * Ablauf in der eigenen Timeline --kontakt (entry 0 % = Oberkante der Karte am unteren Bildrand,
+   * entry 100 % = Karte ganz im Bild; mehr erreicht die letzte Sektion nicht sicher – cover höchstens 55 %
+   * bei 1920×1080 –, darum endet alles spätestens bei entry 100 %):
+   *   0–25 %   die Kachel kommt herein, der Grund wartet hinter ihr. Ganz sichtbar über der Messspur-Leiste
+   *            (23 px) bei (72 + 23) / H = 25.7 % (H = 369) bzw. 16.4 % (H = 581).
+   *   25–43 %  Phase 1 (Keyframe 0–40 %): ein Streifen in Kachelbreite fällt von der Kachel auf Kartenhöhe.
+   *            Ab sy ≥ 72/H (26.5 % bei H = 369, 25.1 % bei H = 581) liegt die Kachel ganz im Streifen.
+   *   43–70 %  Phase 2 (Keyframe 40–100 %): der Streifen öffnet sich seitlich zur ganzen Karte.
+   *            Kachel ∪ Grund ist in beiden Phasen EIN Rechteck (Oberkante bündig, Mitte gleich) – mit
+   *            gleichmässiger Skala entstand eine T-/Hut-Form (Messung 2026-12-13, 1440×900 und 328×573).
+   *   35–55 %  die Kachel blendet aus; sie liegt da schon ganz im Grund (bei 35 %: sy = 0.61, Streifen
+   *            ≥ 224 px hoch), sichtbar verschwindet nur das Icon.
+   *   70–85 %  Satz; 78–95 % das Akzentwort darin (opacity multipliziert sich → Wort für Wort).
+   *   82–100 % Mitte (Lead + Taste) und Kanäle.
+   * Inhalt erst ab 70 % = Grund voll (transform none): kein Text liegt je ausserhalb des Grundes, wo
+   * --accent-ink gleich --paper und damit unsichtbar wäre (Messung: bei 80 % las man „echen wir.").
+   * Übergabe-Tabelle war Grund 0–100 %, Kachel 10–40 %: so ragt der Grund auf breiten Karten schon nach 1 %
+   * aus der Kachel, Kriterium 4 („entry 0–10 % in der Kachel") hielte nicht, und die Kachel wäre dort nie
+   * ganz zu sehen. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .contact__panel {
+        position: relative;
+        isolation: isolate;
+        background: transparent;
+        view-timeline-name: --kontakt;
+        view-timeline-axis: block;
+      }
+
+      /* Massstab für die Kartenbreite: der Rahmen um Titel + Karte wird Grössen-Container, damit 100cqi
+       * genau die Breite der ::before-Fläche ist. Kette: .container hat weder Padding noch Rahmen → seine
+       * Inhaltsbreite (= 100cqi) ist seine Breite min(100% − 2·Gutter, 87.5rem); die Karte ist ein
+       * Block-Kind ohne Margin und Breitenangabe → gleich breit; Karte ohne Rahmen (border 0) → Padding-Box =
+       * Rahmen-Box; ::before absolut mit inset 0 in der relativen Karte → genau diese Padding-Box. Also
+       * Breite(::before) = 100cqi.
+       * Bewusst nicht die Karte selbst als Container (100cqi + 2·--panel-pad): dann wäre für ::before das
+       * Ursprungselement der Container – erlaubt, aber weniger erprobt –, und die Rechnung hinge an --panel-pad.
+       * Layout bleibt gleich: die Breite des Rahmens steht fest (hängt nicht vom Inhalt ab, also ändert
+       * inline-size-Containment nichts); h2 und Karte haben Margin 0 an seinen Kanten (kein Margin-Collapsing
+       * betroffen); keine fixen Nachfahren (die Messspur-Segmente sind Kinder der Sektion, nicht des Rahmens);
+       * keine anderen Container-Queries darin. Nur im bewegten Pfad – statisch bleibt alles wie bisher. */
+      .contact__rahmen {
+        container-type: inline-size;
+      }
+
+      /* Lime-Grund auf ::before, deckt wie der statische Hintergrund die ganze Karte (Rahmen 0).
+       * Ursprung 50 % 0 = Mitte der Oberkante; die Kachel sitzt bündig darauf (top 0, mittig).
+       * Startskala scale(sx_k, 0.12), Kriterium 4 (beim Start liegt der Grund bei jeder Grösse in der Kachel):
+       *   sx_k = 72 px / W, exakt über tan(atan2(4.5rem, 100cqi)) (CSS kann Länge durch Länge nicht teilen;
+       *        tan(atan2(a, b)) = a / b als Zahl) → Breite sx_k·W = 4.5rem, links W/2·(1 − sx_k) = W/2 − 36 px
+       *        = linke Kachelkante, rechts = rechte Kachelkante. Gilt für jede Breite.
+       *   sy   = 0.12: oben 0 = Kachel-Oberkante, unten 0.12·H ≤ 72 px ⇔ H ≤ 600 px. Gemessen H 369–581 px
+       *        → höchstens 0.12·581 = 69.7 px (2.3 px Luft); Karten über 600 px Höhe sind nicht gemessen.
+       * --kachel-sx ist als <number> registriert (@property unten): der Wert wird am ::before zu einer Zahl
+       * gerechnet und folgt so einer Breitenänderung des Containers, die Keyframes sehen nur die Zahl. */
+      .contact__panel::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: var(--accent);
+        --kachel-sx: tan(atan2(4.5rem, 100cqi));
+        transform-origin: 50% 0;
+        animation-name: kontakt-grund;
+        animation-duration: 1ms;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --kontakt;
+        animation-range-start: entry 25%;
+        animation-range-end: entry 70%;
+      }
+
+      /* Kachel 4.5rem, oben bündig und mittig (top 0): sie ist das Erste der Karte, das ins Bild kommt (der
+       * Eintritt beginnt an der Oberkante). Mit top = --panel-pad (40 px breit) wäre sie erst bei
+       * (40 + 72 + 23) / 369 = 37 % ganz zu sehen – nach dem Start des Grundes. Absolut → belegt keine
+       * Gridzelle, das Grid bleibt wie statisch. Icon 2.25rem (halbe Kachel; ≥ 1.75rem, darunter wird das @
+       * zum Fleck). Ecken 0, kein Schatten. pointer-events none: bei opacity 0 läge sie sonst unsichtbar
+       * über dem Satz. */
+      .contact__kachel {
+        position: absolute;
+        top: 0;
+        left: calc(50% - 2.25rem);
+        display: grid;
+        place-items: center;
+        width: 4.5rem;
+        height: 4.5rem;
+        background: var(--accent);
+        color: var(--accent-ink);
+        opacity: 0;
+        pointer-events: none;
+        animation-name: kontakt-kachel;
+        animation-duration: 1ms;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --kontakt;
+        animation-range-start: entry 35%;
+        animation-range-end: entry 55%;
+      }
+      .contact__kachel :global(svg) {
+        width: 2.25rem;
+        height: 2.25rem;
+      }
+
+      .contact__headline,
+      .contact__headline :global(.akzent),
+      .contact__mitte,
+      .contact__channels {
+        animation-name: kontakt-ein;
+        animation-duration: 1ms;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --kontakt;
+      }
+      .contact__headline {
+        animation-range-start: entry 70%;
+        animation-range-end: entry 85%;
+      }
+      .contact__headline :global(.akzent) {
+        animation-range-start: entry 78%;
+        animation-range-end: entry 95%;
+      }
+      .contact__mitte,
+      .contact__channels {
+        animation-range-start: entry 82%;
+        animation-range-end: entry 100%;
+      }
+
+      /* Fokus-Absicherung: liegt der Fokus im Panel, stehen alle Teile im Endzustand (Grundwerte).
+       * Astro hängt an jedes Glied [data-astro-cid] an; jede Regel hier ist um Panel-Klasse + :focus-within
+       * stärker als ihr Gegenstück oben: ::before 0-3-1 gegen 0-2-1, Kachel/Satz/Mitte/Kanäle 0-5-0 gegen
+       * 0-2-0, Akzentwort 0-6-0 gegen 0-3-0 – gilt unabhängig von der Reihenfolge. */
+      .contact__panel:focus-within::before,
+      .contact__panel:focus-within .contact__kachel,
+      .contact__panel:focus-within .contact__headline,
+      .contact__panel:focus-within .contact__headline :global(.akzent),
+      .contact__panel:focus-within .contact__mitte,
+      .contact__panel:focus-within .contact__channels {
+        animation-name: none;
+      }
+    }
+  }
+
+  /* Kachelbreite / Kartenbreite als Zahl (gesetzt am ::before, nur im bewegten Pfad). Registriert, damit
+   * der cqi-Ausdruck am ::before zu einer Zahl gerechnet wird; Startwert ≈ 72/1400 für den Notfall. */
+  @property --kachel-sx {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 0.05;
+  }
+
+  /* Phase 1 (0–40 %): Streifen in Kachelbreite fällt auf Kartenhöhe. Phase 2 (40–100 %): öffnet sich seitlich. */
+  @keyframes kontakt-grund {
+    from { transform: scale(var(--kachel-sx), 0.12); }
+    40% { transform: scale(var(--kachel-sx), 1); }
+    to { transform: none; }
+  }
+  @keyframes kontakt-kachel {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+  @keyframes kontakt-ein {
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
 </style>

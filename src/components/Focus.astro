@@ -17,6 +17,7 @@ import { Icon } from 'astro-icon/components';
 import { t, anchors, type Lang, type UiKey } from '../i18n/ui';
 import Messspur from './Messspur.astro';
 import { focus } from '../data/focus';
+import Akzent from './Akzent.astro';
 
 interface Props {
   lang: Lang;
@@ -28,7 +29,7 @@ const { lang } = Astro.props;
 <section class="focus section mess-bereich" id={anchors[lang].focus} aria-labelledby="focus-title">
   <Messspur teil="segment" index={1} />
   <div class="container">
-    <h2 class="section-title" id="focus-title">{t(lang, 'focus.title')}</h2>
+    <h2 class="section-title" id="focus-title"><Akzent lang={lang} k="focus.title" /></h2>
     <div class="focus__grid">
       {focus.map((f) => (
         <article class="focus-karte" tabindex="0" aria-labelledby={`focus-${f.key}`}>
@@ -135,7 +136,7 @@ const { lang } = Astro.props;
   .focus-karte__seite--hinten { transform: rotateY(180deg); }
 
   /* Icon: Jokers Zeichnungen, 6–8rem (vorher 4rem; Joker 2026-11-12 „logoları büyüt"), Silber (Joker 2026-11-12
-   * „kartlar gümüş olsun"; wie die Tasten: Silber als Material, Stahlblau nur als Indikator beim Drehen) */
+   * „kartlar gümüş olsun"; wie die Tasten: Silber als Material, Akzentfarbe nur als Indikator beim Drehen) */
   .focus-karte__logo {
     display: block;
     width: clamp(6rem, 4.5rem + 4vw, 8rem);

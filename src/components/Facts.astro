@@ -16,6 +16,7 @@ import KantonBern from './KantonBern.astro';
 import Messspur from './Messspur.astro';
 import Reveal from './Reveal.astro';
 import { profile } from '../data/profile';
+import Akzent from './Akzent.astro';
 
 interface Props {
   lang: Lang;
@@ -57,7 +58,7 @@ const facts = [
 <section class="facts section mess-bereich" id={anchors[lang].profile} aria-labelledby="facts-title">
   <Messspur teil="segment" index={0} />
   <div class="container">
-    <h2 class="section-title" id="facts-title">{t(lang, 'facts.label')}</h2>
+    <h2 class="section-title" id="facts-title"><Akzent lang={lang} k="facts.label" /></h2>
     <dl class="facts__list">
       {facts.map((f) => (
         <div class:list={['facts__item panel db-anim-reveal', f.zeile ? 'facts__item--zeile' : 'facts__item--karte', f.karte && 'facts__item--ort']}>
@@ -118,6 +119,11 @@ const facts = [
     flex: 1;
     flex-direction: column;
     gap: 0.75rem;
+    /* „Softwareentwickler" (Aktuell) ist bei 360 px 3 px breiter als die halbe Karte → trennen statt
+     * überstehen. 12 8 8: je Seite mind. 8 Zeichen, sonst trennt Chromium „Softwareent-wickler"; so bleibt nur
+     * „Software-entwickler". Gemessen 2026-12-13 (320–1440, DE+EN): ändert sonst keinen Wert. */
+    hyphens: auto;
+    hyphenate-limit-chars: 12 8 8;
   }
   .facts__symbol {
     display: block;

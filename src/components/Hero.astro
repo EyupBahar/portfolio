@@ -13,20 +13,22 @@
  * Breite sitzt – flächig gestreckt läge es unter dem Lead); darunter steht es als randloses Band
  * zwischen Titel und Lead und die Stufen laufen von oben (vom Titel her) ins Bild.
  * Beim Laden öffnen sich die Stufen in Leserichtung (Vorhang je Rasterspalte bzw. -zeile); ab 1280 px
- * laufen danach Fugen-Signale (Stahlblau) vom Text her ins Bild. Nur transform/opacity, kein JS;
+ * laufen danach Fugen-Signale (Akzent, seit 2026-12-13 Lime) vom Text her ins Bild. Nur transform/opacity, kein JS;
  * unter prefers-reduced-motion steht alles still im Ruhezustand.
  *
- * Krom (Joker 2026-11-12, Referenz „Digital Designer"; DESIGN.md → Signatur 10 „Sabit ışık"): die Rolle ist
- * der grosse Titel – schmale Archivo in Grossbuchstaben, Fläche Stahl (.krom, global.css), der Name steht
- * klein darüber. Ab 1024 px ein feiner Bogen um das Porträt mit einem Stern: das ist die Lichtquelle, an der
- * der Krom-Stahl (am Bildschirm festgemacht) beim ersten Bild seinen hellsten Punkt hat. Das „Available
- * for" der Referenz (rechts unten) fehlt bewusst: dort liegt bei 1024–1920 px überall Foto, Text kam auf
- * 1.3–4.1:1 (gemessen 2026-11-12); „Aktuell" steht gleich darunter im Kurzprofil.
+ * Lime-Umbau (Joker 2026-12-13, Referenz „Relay"; DESIGN.md → Signatur 10): die Rolle ist der grosse Titel
+ * in der Grotesk, ein Teil davon als Serif-Akzent (DE „Software|entwickler" in der Wortfuge, EN „Developer");
+ * der Name steht klein darüber. Krom-Stahl, Bogen und Stern (2026-11-12) sind entfallen.
+ * Lichtbahnen: ein Bündel feiner Linien unter dem Text quer durch den unteren Teil des Hero, rechts ansteigend
+ * in den Auslauf des Porträts – SVG, 1 px, Lime → Tinte, kein Filter/Glow. Sie verschieben sich beim Scrollen
+ * leicht (Scroll-Timeline, nur transform); ohne Unterstützung oder unter Reduce stehen sie still.
+ * Beim Laden öffnet sich einmal ein Fenster über den Lichtbahnen von links nach rechts (2026-12-13,
+ * `.hero__wisch`); die Linien stehen darin still, unter Reduce ohne Bewegung.
  */
-import '@fontsource-variable/archivo/wdth.css';
 import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import { t, type Lang } from '../i18n/ui';
+import { akzent, teile } from '../i18n/akzent';
 import { profile } from '../data/profile';
 import { portrait } from '../data/portrait';
 
@@ -40,16 +42,35 @@ const { lang } = Astro.props;
  * Bahn füllt den Rest, damit auch breitere Fenster beim Laden nicht aufblitzen. */
 const bahnen = Array.from({ length: 28 }, (_, i) => i);
 
-/* Rolle als Krom-Titel: „Softwareentwickler" darf nur an der Wortfuge trennen (weiches Trennzeichen, nur
- * hier – ui.ts hero.role bleibt unverändert für Titel, JSON-LD, OG). EN trennt am Leerzeichen. */
-const rolle = t(lang, 'hero.role').replace(/^Software(?=\S)/, 'Software­');
+/* Rolle mit Serif-Akzent (akzent.ts). „Softwareentwickler" darf nur an der Wortfuge trennen: steht vor dem
+ * Akzent kein Leerzeichen, bekommt der schlichte Teil ein weiches Trennzeichen (nur hier – ui.ts hero.role
+ * bleibt unverändert für Titel, JSON-LD, OG). EN trennt am Leerzeichen. */
+const rolleText = t(lang, 'hero.role');
+const rolle = teile(rolleText, akzent[lang]['hero.role']);
+const rolleVor = rolle && rolle.vor && !/\s$/.test(rolle.vor) ? `${rolle.vor}­` : rolle?.vor;
+
+/* Lichtbahnen: 15 kubische Kurven in einem 100×100-Feld (gestreckt, der Strich bleibt 1 px). Links flach
+ * unter dem Text, Taille bei x 58, erst rechts davon fächern sie nach oben auf. Ab 1024 px gilt im Feld:
+ * die Tasten enden spätestens bei y 60, die Kennzahlen-Kachel deckt ab y 80 (siehe .hero__licht) – bis
+ * x 58 bleiben die Bahnen bei y ≥ 66, die Taille (66.5–73.5) liegt mitten im freien Streifen. Alle Werte
+ * fest – kein Zufall, jeder Build gleich. Jede dritte Bahn etwas kräftiger; zwei Gruppen verschieben sich
+ * beim Scrollen verschieden. */
+const lichtBahnen = Array.from({ length: 15 }, (_, i) => {
+  const m = i - 7;
+  const y0 = 76 + i * 1.6; // links: 76–98.4, grossteils hinter der Kachel
+  const yT = 70 + m * 0.5; // Taille: eng beieinander
+  const y1 = 8 + i * 3.6; // rechts: 8–58
+  const f = (n: number) => n.toFixed(1);
+  const d = `M -2 ${f(y0)} C 18 ${f(y0 + 1)}, 36 ${f(yT + 3)}, 58 ${f(yT)} S 84 ${f(y1 + 12)}, 102 ${f(y1)}`;
+  return { d, stark: i % 3 === 1, gruppe: i % 2 };
+});
 ---
 
 <section class="hero" aria-labelledby="hero-title">
   <div class:list={['container', 'hero__grid', 'db-anim-giris', { 'hero__grid--portrait': !!portrait }]}>
     <h1 class="hero__title" id="hero-title">
       <span class="hero__name">{profile.name}</span>
-      <span class="hero__role krom">{rolle}</span>
+      <span class="hero__role">{rolle ? <>{rolleVor}<em class="akzent">{rolle.wort}</em>{rolle.nach}</> : rolleText}</span>
     </h1>
 
     {portrait && (
@@ -60,7 +81,7 @@ const rolle = t(lang, 'hero.role').replace(/^Software(?=\S)/, 'Software­');
             <Image
               src={portrait}
               alt={t(lang, 'hero.portraitAlt')}
-              widths={[480, 720, 960, 1254]}
+              widths={[480, 720, 960, 1024]}
               sizes="(max-width: 1023px) 100vw, 75vw"
               loading="eager"
               fetchpriority="high"
@@ -76,14 +97,28 @@ const rolle = t(lang, 'hero.role').replace(/^Software(?=\S)/, 'Software­');
           <span class="signal"></span>
           <span class="signal"></span>
         </div>
-        {/* Bogen + Stern zuletzt: über dem Foto, unter dem Text (das ganze Visual liegt auf z-index −1) */}
-        <div class="hero__orbit" aria-hidden="true">
-          <svg class="hero__bogen" viewBox="0 0 200 200" focusable="false">
-            <path d="M 14.3 50.5 A 99 99 0 0 1 149.5 14.3" />
-          </svg>
-          <svg class="hero__stern" viewBox="0 0 24 24" focusable="false">
-            <path d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0Z" />
-          </svg>
+        {/* Lichtbahnen zuletzt: über dem Foto, unter dem Text (das ganze Visual liegt auf z-index −1) */}
+        <div class="hero__licht" aria-hidden="true">
+          <div class="hero__wisch">
+            <svg class="hero__bahnen" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+              <defs>
+                <linearGradient id="hero-licht-verlauf" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="0">
+                  <stop offset="0" stop-color="var(--accent)" stop-opacity="0" />
+                  <stop offset="0.22" stop-color="var(--accent)" stop-opacity="0.55" />
+                  <stop offset="0.4" stop-color="var(--accent)" stop-opacity="0.95" />
+                  <stop offset="0.7" stop-color="var(--ink)" stop-opacity="0.45" />
+                  <stop offset="1" stop-color="var(--ink)" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              {[0, 1].map((g) => (
+                <g class={`hero__bahngruppe hero__bahngruppe--${g}`}>
+                  {lichtBahnen.filter((b) => b.gruppe === g).map((b) => (
+                    <path d={b.d} class:list={{ stark: b.stark }} />
+                  ))}
+                </g>
+              ))}
+            </svg>
+          </div>
         </div>
       </div>
     )}
@@ -127,10 +162,9 @@ const rolle = t(lang, 'hero.role').replace(/^Software(?=\S)/, 'Software­');
     gap: var(--row-gap);
   }
 
-  /* Name klein über der Rolle; die Rolle ist der Krom-Titel (Schrift, Stahl, Grossbuchstaben: .krom).
-   * Grösse eigene Skala: schmale Schrift trägt mehr als --step-display, Decke bleibt 88 px (Display-Tavan,
-   * frontend-design §2). Zwei Zeilen gewollt (Referenz). Name 600: als Namensschild, nicht als Lead-Anfang
-   * (Review 2026-11-12). */
+  /* Name klein über der Rolle; die Rolle ist der grosse Titel (Grotesk 500, eng, ein Teil als Serif-Akzent).
+   * Decke 88 px (Display-Tavan, frontend-design §2). DE zwei Zeilen an der Wortfuge, EN je nach Breite.
+   * Name 600: als Namensschild, nicht als Lead-Anfang (Review 2026-11-12). */
   .hero__name {
     display: block;
     margin-bottom: 0.6rem;
@@ -140,24 +174,59 @@ const rolle = t(lang, 'hero.role').replace(/^Software(?=\S)/, 'Software­');
     letter-spacing: -0.01em;
   }
   /* min-content: Kasten = längste Zeile – zwingt die Trennung an der Wortfuge (DE weiches Trennzeichen,
-   * EN Leerzeichen) und hält jeden Buchstaben im Kasten (background-clip: text malt nur im Kasten;
-   * mit max-width in ch fiel das letzte R von ENTWICKLER heraus, gemessen 1440). */
+   * EN Leerzeichen). Die kursive Silbe ragt rechts über ihre Laufweite → kleiner Rand am Ende. */
   .hero__role {
     display: block;
     width: min-content;
     max-width: 100%;
-    padding-inline-end: 0.04em;
-    font-size: clamp(3.25rem, 2.2rem + 4.3vw, 5.5rem);
+    padding-inline-end: 0.08em;
+    font-size: clamp(3rem, 2rem + 4.1vw, 5.5rem);
+    font-weight: 500;
+    line-height: 0.98;
+    letter-spacing: -0.035em;
   }
-  /* ab 1024 px breiter (wdth 80 statt 62): bei 62 war der Titel schmaler als der Lead daneben und ging
-   * unter (Review 2026-11-12); 80 bringt ENTWICKLER ungefähr auf Lead-Breite. */
-  @media (min-width: 1024px) {
-    .hero__role { font-stretch: 80%; }
-  }
+  /* Serif-Akzent im Titel: Garamond-Kursive etwas grösser (x-Höhe), Zeilenhöhe wie die Grotesk */
+  .hero__role :global(.akzent) { font-size: 1.12em; }
 
-  /* Bogen + Stern (ab 1024 px): feiner Kreis um den Kopf, links ins Foto ausgeblendet; der Stern sitzt
-   * auf 2 Uhr und ist die Lichtquelle des Krom-Stahls (tokens.css --krom, Licht bei 82 % / 22 %). */
-  .hero__orbit { display: none; }
+  /* — Lichtbahnen (Signatur 10, Joker 2026-12-13) — mobil im unteren Teil des Bandes, rechts ansteigend;
+   * das Feld endet über dem Lead (bottom), die Maske lässt die Bahnen dorthin nur weich auslaufen – bei
+   * 70 % verschwand die Lime-Taille (y 66–74) schon halb. Gradient entlang x: links Lime, rechts Tinte. */
+  .hero__licht {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 40%;
+    bottom: calc(var(--zelle) + var(--row-gap));
+    overflow: hidden;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 85%, transparent);
+    mask-image: linear-gradient(to bottom, #000 85%, transparent);
+  }
+  /* Wisch-Fenster (Lade-Moment, unten): deckt sich genau mit .hero__licht – die Bahnen bekommen darin
+   * dieselbe Box wie vorher direkt im Feld */
+  .hero__wisch {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .hero__bahnen {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    overflow: visible;
+  }
+  .hero__bahnen path {
+    fill: none;
+    stroke: url(#hero-licht-verlauf);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+    opacity: 0.55;
+  }
+  .hero__bahnen path.stark { stroke-width: 1.5; opacity: 0.9; }
+  /* Forced Colors: Linien sind Dekor – weg, statt in Systemfarbe über das Foto zu laufen */
+  @media (forced-colors: active) {
+    .hero__licht { display: none; }
+  }
 
   /* — Fugen-Raster v2 (DESIGN.md → Signatur 6) —
    * --zelle: mobil ein Zwölftel der Inhaltsbreite samt Gap, ab 768 px eine halbe Rasterspalte samt
@@ -172,7 +241,7 @@ const rolle = t(lang, 'hero.role').replace(/^Software(?=\S)/, 'Software­');
      * Fugen → 3.83:1 bei 390 px, gemessen); unten reicht eine Zelle unter den Lead */
     margin-inline: calc(-1 * var(--gutter));
     margin-block: calc(-1 * var(--row-gap)) calc(-1 * (var(--zelle) + var(--row-gap)));
-    /* 5:4 statt 1:1 (seit dem Krom-Titel, zwei Zeilen): bei 1:1 lag der Lebenslauf bei 390×844 am Falz
+    /* 5:4 statt 1:1 (seit dem zweizeiligen Titel): bei 1:1 lag der Lebenslauf bei 390×844 am Falz
      * unter der Messspur (Review 2026-11-12). Das quadratische Foto wird unten beschnitten (Arme). */
     aspect-ratio: 5 / 4;
   }
@@ -356,45 +425,60 @@ const rolle = t(lang, 'hero.role').replace(/^Software(?=\S)/, 'Software­');
       height: auto;
     }
 
-    /* Mittelpunkt = Gesicht (gemessen: p + 6.5 Zellen waagrecht, ~32 % der Hero-Höhe senkrecht), Radius
-     * 32 % der Hero-Höhe: der Bogen läuft mit Abstand über den Kopf. translate = statische Zentrierung,
-     * keine Animation. (Vorher Mittelpunkt auf der Brust → Bogen schnitt bei 1024 den Haaransatz.) */
-    .hero__orbit {
-      display: block;
-      position: absolute;
-      top: 32%;
-      left: calc(var(--p) + 6.5 * var(--zelle));
-      height: 64%;
-      aspect-ratio: 1;
-      translate: -50% -50%;
-      pointer-events: none;
-      -webkit-mask-image: linear-gradient(to right, transparent 20%, #000 62%);
-      mask-image: linear-gradient(to right, transparent 20%, #000 62%);
+    /* Lichtbahnen: unteres Hero-Band über die ganze Breite – links unter den Tasten flach, rechts
+     * steigen sie in den Auslauf des Porträts (Schulter/Shirt, das Gesicht bleibt frei: es sitzt bei
+     * ~32 % der Höhe, das Band beginnt nie über 56 %). Höhe = 2.5 × untere Polsterung: bestimmt der Text
+     * die Hero-Höhe (kurze Fenster), enden die Tasten genau eine Polsterung über dem Boden, also bei
+     * 60 % des Bandes; die Kennzahlen-Kachel (margin-top −½ Polsterung) beginnt bei 80 %. Die Bahnen
+     * laufen links dazwischen und hinter die Kachel. */
+    .hero__licht {
+      top: max(56%, 100% - 2.5 * var(--section-y));
+      bottom: 0;
+      -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent);
+      mask-image: linear-gradient(to bottom, #000 80%, transparent);
     }
-    .hero__bogen {
-      width: 100%;
-      height: 100%;
-      overflow: visible;
+  }
+
+  /* Lichtbahnen bewegen sich nur mit dem Scrollen: zwei Gruppen verschieben sich verschieden weit, solange
+   * das Hero den ersten Bildschirm verlässt (Werte in SVG-Einheiten = % des Feldes). Nur nach unten – weg
+   * von Lead und Tasten (gerahmte Tasten sind durchsichtig). Nur transform. */
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .hero__bahngruppe {
+        transform-box: view-box;
+        animation-duration: 1ms;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(root);
+        animation-range: 0 100svh;
+      }
+      .hero__bahngruppe--0 { animation-name: licht-a; }
+      .hero__bahngruppe--1 { animation-name: licht-b; }
+      @keyframes licht-a { to { transform: translate(-4px, 6px); } }
+      @keyframes licht-b { to { transform: translate(4px, 3px); } }
     }
-    /* Ein Bogen von 10 bis 1 Uhr, der im Stern endet (expliziter Pfad: Kreis + dasharray mit
-     * non-scaling-stroke zerfiel in Bruchstücke, Review 2026-11-12). Links blendet die Maske ihn ins Foto. */
-    .hero__bogen path {
-      fill: none;
-      stroke: rgb(216 220 227 / 0.5);
-      stroke-width: 1;
-      vector-effect: non-scaling-stroke;
+  }
+
+  /* Lade-Moment der Lichtbahnen (Joker 2026-12-13, Referenz „Relay"): einmal öffnet sich ein Fenster von
+   * links nach rechts. Das Fenster (.hero__wisch) fährt von −100 % auf 0, das SVG darin gleichzeitig von
+   * +100 % auf 0 – beide Prozent meinen dieselbe Breite, die Summe ist in jedem Bild 0: die Linien stehen am
+   * Bildschirm still, nur die Kante wandert (kein scaleX – das schöbe den ansteigenden Teil kurz unter den
+   * Text). Dauer, Verzögerung und Kurve deshalb identisch, sonst zittern die Linien. Verzögerung 0.45 s =
+   * Mitte des Vorhangs (bahn-auf 0.2–0.92 s), Ende 1.35 s. backwards: vor dem Start zu, danach keine
+   * stehengebliebene transform-Ebene. Die Scroll-Verschiebung hängt an den g-Gruppen und läuft unberührt. */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__wisch,
+    .hero__bahnen {
+      animation-duration: 0.9s;
+      animation-timing-function: var(--ease);
+      animation-delay: 0.45s;
+      animation-iteration-count: 1;
+      animation-fill-mode: backwards;
     }
-    /* 1 Uhr = Pfadende (149.5 / 14.3 von 200) – dort ist das Foto dunkel (bei 2 Uhr lag der Stern auf dem
-     * hellen Schild und verschwand, gemessen 1440). Der Stern sitzt mittig auf dem Ende der Linie. */
-    .hero__stern {
-      position: absolute;
-      left: 74.75%;
-      top: 7.15%;
-      width: 1.5rem;
-      height: 1.5rem;
-      margin: -0.75rem 0 0 -0.75rem;
-      fill: var(--ink);
-    }
+    .hero__wisch { animation-name: wisch-fenster; }
+    .hero__bahnen { animation-name: wisch-bahnen; }
+    @keyframes wisch-fenster { from { transform: translateX(-100%); } }
+    @keyframes wisch-bahnen { from { transform: translateX(100%); } }
   }
 
   /* ab 1280 px: Lead schmaler (6 Spalten) → Foto zwei Zellen früher; Signale in der Bahn über dem
@@ -474,8 +558,8 @@ const rolle = t(lang, 'hero.role').replace(/^Software(?=\S)/, 'Software­');
     flex-wrap: wrap;
     gap: 0.75rem;
   }
-  /* Sekundär-Buttons gerahmt in Silber, der Lebenslauf ist die eine gefüllte Taste (Silber seit 2026-11-12,
-   * overrides.css §5; Stahlblau nur noch beim Hover/Fokus) */
+  /* Sekundär-Buttons gerahmt in Tinte, der Lebenslauf ist die eine gefüllte Taste (Lime seit 2026-12-13,
+   * overrides.css §5) */
   .hero .db-btn--cerceveli { --db-b: var(--ink); --db-fg: var(--paper); }
   @media (max-width: 767px), (any-pointer: coarse) {
     .hero .db-btn { min-height: 2.75rem; }

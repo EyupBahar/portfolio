@@ -29,30 +29,34 @@ export const ui = {
     'facts.label': 'Kurzprofil',
     'facts.location': 'Standort',
     'facts.now': 'Aktuell',
-    'facts.nowValue': 'Praktikum Webentwicklung, Antigravity GmbH',
+    // Rolle laut Zwischenzeugnis Antigravity GmbH vom 2026-12-03 (dort „Software Engineer“; Joker 2026-12-13:
+    // einheitlich wie hero.role, Pensum öffentlich)
+    'facts.nowValue': 'Softwareentwickler (60 %), Antigravity GmbH',
     'facts.frontend': 'Frontend',
     'facts.backend': 'Backend',
     'facts.languages': 'Sprachen',
     'facts.frontendValue': 'Astro, Next.js, Angular, React, TypeScript',
     'facts.backendValue': 'Node.js, Supabase, Firebase, PostgreSQL, ASP.NET Core (im Aufbau)',
-    // KI-Zeile (Joker 2026-11-09, Angaben von Joker). " · " trennt die Punkte – Tafel zeigt sie als Liste.
+    // KI-Zeile (Joker 2026-11-09, Angaben von Joker; Sicherheits-Skills + KI-Pipelines aus dem Zwischenzeugnis
+    // Antigravity 2026-12-03). " · " trennt die Punkte – Tafel zeigt sie als Liste.
     // Interne Werkzeuge bewusst ohne Namen.
     'facts.ai': 'KI',
     'facts.aiValue':
-      'Eigene Skills, Hooks und MCP-Server für Claude Code, die den Entwicklungsprozess deutlich effizienter machen · Security-Audits und ein eigenes Cybersecurity-Tool · Automatisierung für ausgelieferte Produkte · Werkzeuge für manuelle Tests',
+      'Eigene Skills für Claude Code mit Fokus auf Sicherheit, dazu Hooks und MCP-Server, die den Entwicklungsprozess deutlich effizienter machen · KI-Entwicklungs-Pipelines · Security-Audits und ein eigenes Cybersecurity-Tool · Automatisierung für ausgelieferte Produkte · Werkzeuge für manuelle Tests',
     'facts.languagesValue': 'Deutsch B2 (Prüfung in Vorbereitung), Englisch B2, Türkisch (Muttersprache)',
 
-    // Schwerpunkte (Entwurf aus hero.lead, facts.* und den Projekt-Fallstudien)
+    // Schwerpunkte (Entwurf aus hero.lead, facts.* und den Projekt-Fallstudien; Datenbank-Migration, Sicherheits-Skills
+    // und KI-Pipelines aus dem Zwischenzeugnis Antigravity 2026-12-03)
     'focus.title': 'Schwerpunkte',
     'focus.web.title': 'Websites',
     'focus.web.text':
       'Statisch gebaute Seiten mit Astro: schnell, ohne unnötiges JavaScript, mit SEO und Sicherheits-Headern – und mit eigenem CMS, wenn Kunden Inhalte selbst pflegen.',
     'focus.apps.title': 'Web-Applikationen',
     'focus.apps.text':
-      'Micro-Frontends für eine Super-App mit Millionen Nutzern, Admin-Oberflächen und Formulare mit eigenem Backend.',
+      'Micro-Frontends für eine Super-App mit Millionen Nutzern, Admin-Oberflächen, Formulare mit eigenem Backend und die Migration einer Datenbank zu einem neuen Anbieter.',
     'focus.ai.title': 'KI-gestützte Entwicklung',
     'focus.ai.text':
-      'Eigene Skills, Hooks und MCP-Server für Claude Code; automatisierte Prüfungen vor jeder Auslieferung; Security-Audits mit eigenem Werkzeug.',
+      'Skills für Claude Code mit Fokus auf Sicherheit, eigene Hooks, MCP-Server und KI-Entwicklungs-Pipelines; automatisierte Prüfungen vor jeder Auslieferung; Security-Audits mit eigenem Werkzeug.',
 
     'stack.title': 'Stack',
     'stack.learning': 'im Aufbau',
@@ -148,7 +152,7 @@ export const ui = {
     'facts.label': 'At a glance',
     'facts.location': 'Location',
     'facts.now': 'Currently',
-    'facts.nowValue': 'Web development internship, Antigravity GmbH',
+    'facts.nowValue': 'Software Developer (60%), Antigravity GmbH',
     'facts.frontend': 'Front end',
     'facts.backend': 'Back end',
     'facts.languages': 'Languages',
@@ -156,7 +160,7 @@ export const ui = {
     'facts.backendValue': 'Node.js, Supabase, Firebase, PostgreSQL, ASP.NET Core (learning)',
     'facts.ai': 'AI',
     'facts.aiValue':
-      'Own skills, hooks and MCP servers for Claude Code that make the development process far more efficient · Security audits and a dedicated cybersecurity tool · Automation for shipped products · Tools for manual testing',
+      'Own skills for Claude Code with a focus on security, plus hooks and MCP servers that make the development process far more efficient · AI development pipelines · Security audits and a dedicated cybersecurity tool · Automation for shipped products · Tools for manual testing',
     'facts.languagesValue': 'German B2 (exam in preparation), English B2, Turkish (native)',
 
     'focus.title': 'Focus areas',
@@ -165,10 +169,10 @@ export const ui = {
       'Statically built sites with Astro: fast, without unnecessary JavaScript, with SEO and security headers – and a custom CMS when clients maintain content themselves.',
     'focus.apps.title': 'Web applications',
     'focus.apps.text':
-      'Micro-frontends for a super-app with millions of users, admin interfaces and forms with their own backend.',
+      'Micro-frontends for a super-app with millions of users, admin interfaces, forms with their own backend and migrating a database to a new provider.',
     'focus.ai.title': 'AI-assisted development',
     'focus.ai.text':
-      'My own skills, hooks and MCP servers for Claude Code; automated checks before every release; security audits with a dedicated tool.',
+      'Claude Code skills with a focus on security, my own hooks, MCP servers and AI development pipelines; automated checks before every release; security audits with a dedicated tool.',
 
     'stack.title': 'Stack',
     'stack.learning': 'learning',
