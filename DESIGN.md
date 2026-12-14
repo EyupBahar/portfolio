@@ -22,6 +22,19 @@ unten), Hero-Karte unter dem Porträt + Zeiger-Ring (Signatur 10), Lime-Karte mi
 sabitlenme var" – ersetzt „ohne Anheftung"), Daten-Animationen aus echten Daten (Signatur 11). Ohne %-Ring, Wellen
 oder Regionen-Prozente der Referenz (nichts davon ist belegt).
 
+**Lichtfeld (Joker 2026-12-14, Prompt „Ambient Light Ribbons / Interactive 3D Glassmorphism Modal";
+Plan `~/.claude/plans/iridescent-wishing-thimble.md`):** WebGL-Lichtstrom fest hinter der ganzen Seite (Signatur 10
+→ Lichtfeld); SaaS-Teile des Prompts (Freigabe-Karte, Preis-Schieber, Telemetrie-Ring, ms-Zähler, Logs) entfallen
+(keine belegten Daten). Stack und Sprache bleiben (Astro, kein React/Framer/Three.js); Farben aus den Tokens.
+Am selben Tag nachgezogen (Joker, Screenshot der Live-Karte: „kartı geri getir ve ışık demeti birbirinden kopuk
+olmasın, aşağı kadar kesintisiz devam etsin"): das Glas-Modal der Hero-Karte (Blur, Schleife, Häkchen, Feder,
+Scroll-Kippen) ist zurückgenommen – die Karte ist wieder die vom 13.12. –, und der Strom ist EIN Band vom Hero bis
+zur Kontakt-Karte (er setzt den unteren Arm des Hero-Bandes fort, das Band erlischt nicht mehr).
+Am Nachmittag (Joker, Vorgabe „Scroll-driven fiber-optic canvas background", gewählt „Lichtfeld'in yerine"): der
+Strom ist jetzt ein verdrilltes Glasfaser-Bündel (Lime + Smaragd), dessen Form der Scroll-Fortschritt in Phasen
+führt – Hero → Polarlicht hinter Kennzahlen/Kurzprofil → Nebel hinter Schwerpunkten/Stack/Slider → enges Band
+hinter Ablauf und Kontakt-Karte; Anfang weiter auf dem Arm des Hero-Bandes (Signatur 10 → Lichtfeld).
+
 ## Was diese Seite NICHT ist
 
 - Blur (`backdrop-filter`), Neon-Glow, schwebende 3D-Würfel, Gradient-Blobs, Cyan-HUD. Glas ja, aber nur als
@@ -29,7 +42,10 @@ oder Regionen-Prozente der Referenz (nichts davon ist belegt).
   2026-12-13 nachts (Joker):** `filter: blur()` als STATISCHE Ebene nur im Lichtband (Glow-Kopien der Bahnen,
   Bokeh, die weichen Schichten des Lichtflusses hinter Kennzahlen … Ablauf) und in der unscharfen Kopie des Kontakt-Satzes – überblendet wird nur
   per Deckkraft, nie der Blur-Wert animiert; kein Blob, kein Glow auf Text oder Flächen. Die isometrischen
-  Säulen der Kennzahlen sind die einzige 3D-Form (flache Flächen, kein Schweben).
+  Säulen der Kennzahlen sind die einzige 3D-Form (flache Flächen, kein Schweben). **Ausnahmen seit 2026-12-14
+  (Joker):** das Lichtfeld (WebGL) leuchtet und bewegt sich dauernd – es ist das Licht der Seite, kein Blob, und
+  wird über freier Schrift nur so weit gedämpft, wie der Kontrast verlangt; dazu ein weicher Lime-Schein um die
+  Kontakt-Karte, unter der das Band zuletzt durchläuft; ein Lime-Lichthof hinter einer Stack-Marke beim Zeigen (nur Deckkraft).
 - Rundungen; Skill-Balken oder Prozentangaben (die Diagramme der Signatur 11 zeigen nur belegte Zeiträume und
   Zählungen, keine Selbsteinschätzung); Logo-Kachelwand mit Flächen und Rahmen (die Markenfarben selbst sind
   Joker-Entscheid 2026-11-09 – frei auf dem Grund, ohne Kachel)
@@ -45,9 +61,9 @@ oder Regionen-Prozente der Referenz (nichts davon ist belegt).
 | Feld | Wert |
 |---|---|
 | emotional_temperature | präzise · konzentriert · **instrumental** |
-| material_reference | kühles, mattes Anthrazit-Gehäuse (eloxiert); Panels als Klarglas davor (halbtransparentes Weiss, Lichtkante oben, seit 2026-11-12) – kein Blur, keine Schatten; einziges Leuchten: das Lichtband (Signatur 10) |
+| material_reference | kühles, mattes Anthrazit-Gehäuse (eloxiert); Panels als Klarglas davor (halbtransparentes Weiss, Lichtkante oben, seit 2026-11-12) – kein Blur, keine Schatten; einziges Leuchten: das Lichtband bzw. seit 2026-12-14 das Lichtfeld (Signatur 10) |
 | typographic_culture | Schweizer Moderne: Schibsted Grotesk Variable für alles, Fragment Mono nur für Daten; seit 2026-12-13 EB Garamond Variable **nur kursiv** als Serif-Akzent, ein Wort je Überschrift (Signatur 10; Archivo/Krom entfallen); Sektionstitel gross im Satzbild, Grotesk 500 eng, mit Hairline (`.section-title`, vorher klein/Grossbuchstaben/gesperrt) |
-| motion_personality | stabil-präzise: kurze Wege, kein Schweben, Linien „springen" ein; ein Lade-Moment (Hero: Vorhang, seit 2026-12-13 abends dazu der Lichtbahnen-Wisch – ein Fenster öffnet sich einmal links → rechts, die Linien stehen still darin, Signatur 10); scrollgebunden seit 2026-12-13 abends auch die Kontakt-Karte (Kachel → Streifen → ganze Karte, dann der Satz Wort für Wort, ohne Anheftung, Signatur 10); scrollgebunden seit 2026-11-12 („Messfeld", Signatur 7/8): Messspur unten, Kurzprofil-Reveal, Vitrine (angeheftet), Zemin-Wechsel, Ablauf-Karten (angeheftet ab 64 rem, darunter Stapel; Signatur 5 – seit die Vitrine auf /projekte/ steht, `specs/001`, der einzige angeheftete Moment der Startseite), Projektzeilen-Reveal; einmal beim Sichtbarwerden: die Kennzahlen zählen 0 → Wert (design-blocks `animasyon--sayac` unverändert, `src/scripts/sayac.js`, Joker 2026-11-12; Endwert im Markup, Reduce/ohne JS statisch); auf Klick: Projekt-Slider (seitwärts gestaffelt, 640 ms) und Seitenübergänge Slider/Liste ↔ Fallstudie (Signatur 9, Joker 2026-11-12); scrollgebunden seit 2026-12-13: die Lichtbahnen im Hero verschieben sich in zwei Gruppen leicht, solange das Hero den Bildschirm verlässt (Signatur 10, nur Verschiebung, kein Keyframe-Loop); Dauerbewegung: die Fugen-Signale im Hero (Joker 2026-11-12, ab 1280 px, ein Signal alle 10.5 s) und das Stack-Laufband (wieder seit 2026-11-12 spät, Joker; hält bei Hover/Fokus, Pause-Taste) sowie der Dreh-Hinweis der Schwerpunkte (Joker 2026-11-13, nur Mobil-Ansicht = Touch oder < 1024 px, 6 s je Runde) unter `prefers-reduced-motion`. **Seit 2026-12-13 nachts (Relay-Bewegungen):** Lade-Moment ab 1280 px zusätzlich die Hero-Karte (≤ 3.4 s, dann still); Zeiger-Ring + Kartenneigung nur mit Maus; der Lichtfluss hinter Kennzahlen … Ablauf gleitet scrollgebunden langsamer als der Inhalt nach unten (drei Schichten, Parallaxe; ersetzt das Nachleuchten und den Fugen-Strom vom selben Abend); die Kontakt-Karte heftet sich ab 64 × 40 rem an (zweiter angehefteter Moment der Startseite neben dem Ablauf); Daten-Animationen (Signatur 11) scrollgebunden (Ablauf-Punkt) bzw. einmal beim Sichtbarwerden (Stack-Lichtlauf 4.1 s, Diagramme ≤ 2 s) – kein Loop, Reduce/ohne JS = Endzustand |
+| motion_personality | stabil-präzise: kurze Wege, kein Schweben, Linien „springen" ein; ein Lade-Moment (Hero: Vorhang, seit 2026-12-13 abends dazu der Lichtbahnen-Wisch – ein Fenster öffnet sich einmal links → rechts, die Linien stehen still darin, Signatur 10); scrollgebunden seit 2026-12-13 abends auch die Kontakt-Karte (Kachel → Streifen → ganze Karte, dann der Satz Wort für Wort, ohne Anheftung, Signatur 10); scrollgebunden seit 2026-11-12 („Messfeld", Signatur 7/8): Messspur unten, Kurzprofil-Reveal, Vitrine (angeheftet), Zemin-Wechsel, Ablauf-Karten (angeheftet ab 64 rem, darunter Stapel; Signatur 5 – seit die Vitrine auf /projekte/ steht, `specs/001`, der einzige angeheftete Moment der Startseite), Projektzeilen-Reveal; einmal beim Sichtbarwerden: die Kennzahlen zählen 0 → Wert (design-blocks `animasyon--sayac` unverändert, `src/scripts/sayac.js`, Joker 2026-11-12; Endwert im Markup, Reduce/ohne JS statisch); auf Klick: Projekt-Slider (seitwärts gestaffelt, 640 ms) und Seitenübergänge Slider/Liste ↔ Fallstudie (Signatur 9, Joker 2026-11-12); scrollgebunden seit 2026-12-13: die Lichtbahnen im Hero verschieben sich in zwei Gruppen leicht, solange das Hero den Bildschirm verlässt (Signatur 10, nur Verschiebung, kein Keyframe-Loop); Dauerbewegung: die Fugen-Signale im Hero (Joker 2026-11-12, ab 1280 px, ein Signal alle 10.5 s) und das Stack-Laufband (wieder seit 2026-11-12 spät, Joker; hält bei Hover/Fokus, Pause-Taste) sowie der Dreh-Hinweis der Schwerpunkte (Joker 2026-11-13, nur Mobil-Ansicht = Touch oder < 1024 px, 6 s je Runde) unter `prefers-reduced-motion`. **Seit 2026-12-13 nachts (Relay-Bewegungen):** Lade-Moment ab 1280 px zusätzlich die Hero-Karte (≤ 3.4 s, dann still); Zeiger-Ring + Kartenneigung nur mit Maus; der Lichtfluss hinter Kennzahlen … Ablauf gleitet scrollgebunden langsamer als der Inhalt nach unten (drei Schichten, Parallaxe; ersetzt das Nachleuchten und den Fugen-Strom vom selben Abend); die Kontakt-Karte heftet sich ab 64 × 40 rem an (zweiter angehefteter Moment der Startseite neben dem Ablauf); Daten-Animationen (Signatur 11) scrollgebunden (Ablauf-Punkt) bzw. einmal beim Sichtbarwerden (Stack-Lichtlauf 4.1 s, Diagramme ≤ 2 s) – kein Loop, Reduce/ohne JS = Endzustand. **Seit 2026-12-14 (Lichtfeld):** Dauerbewegung auch das Lichtfeld (Glasfaser-Bündel: Wellen und schnelle Lichtpulse laufen die Fasern entlang, der Drehwinkel des verdrillten Bündels wandert, Maus verschiebt leicht; die Form folgt dem Scroll-Fortschritt über eine Feder in vier Phasen, der Anfang hängt am Arm des Hero-Bandes – ruht, wenn nichts vom Licht im Bild ist und die Feder steht, oder bei verborgenem Tab); das Hero-Band erlischt dann beim Scrollen nicht mehr; Reduce = SVG-Fluss still, Band erlischt wie bisher |
 | photographic_language | Porträt: vorhandenes Licht, kühl, unbearbeitet – das einzige „Licht" der Seite. Screenshots flach in gezeichneten Geräten |
 | opening_ritual | Name klein, darunter die Rolle als grosser Titel mit Serif-Akzent (DE „Software-/*entwickler*", zwei Zeilen), Lead links, das Porträt als Grund des Hero (ab 1024 px hinter dem Text, rechts randlos; darunter Band 5:4 bzw. 3:2 zwischen Titel und Lead), Lichtbahnen unter den Tasten in den Auslauf des Porträts, Lebenslauf (Lime) / GitHub / LinkedIn sofort; direkt darunter die Kennzahlen als Glas-Panel (über dem Auslauf des Porträts), dann die Kurzprofil-Tafel |
 | reference_triad | siehe unten |
@@ -216,6 +232,70 @@ oder Regionen-Prozente der Referenz (nichts davon ist belegt).
     ≥ 3.41:1, normaler Text ≥ 4.80:1 (DE; EN Titel ≥ 3.52:1, Text ≥ 4.80:1). Im Mobil-Ablauf-Stapel 1.42:1 auch ohne Strom (Folgekarte liegt
     über dem Text, vorbestehend). Scroll-Probe Chrome 390/1440: keine Bildausfälle, Long Animation Frames wie ohne
     Strom. Wer Weg, Breite, Deckkraft, Fäden-Mask oder die Sektionsfolge ändert, misst den Pixel-Kontrast neu.
+    Seit 2026-12-14 nur noch Rückfall (ohne JS, Reduce, ohne WebGL/GPU, Kontextverlust) – sonst trägt das Lichtfeld.
+    **Lichtfeld (seit 2026-12-14, Joker; `AmbientLightRibbons.astro` + `src/scripts/lichtfeld.ts`):** feste
+    WebGL-Leinwand über den ganzen Bildschirm, z −1 direkt nach dem Messfeld (darüber, unter allem Inhalt).
+    **Glasfaser-Choreografie** (seit 2026-12-14 nachmittags, Joker: Vorgabe „Scroll-driven fiber-optic canvas
+    background", gewählt „Lichtfeld'in yerine" – ersetzt den Bogen-Strom vom Vormittag, das Hero-Band bleibt;
+    vorher als eigene Demo gebaut): ein Bündel aus 24 Glasfasern (< 768 px: 14), Farbe je Faser von
+    `--lb-smaragd` (#15803d, aussen) über `--accent` bis `--lb-hell` (innen), additiv. Das Bündel ist wie ein Seil
+    verdrillt (Tiefe = Helligkeit, der Drehwinkel wandert langsam), je Faser zwei phasenversetzte Sinuswellen und
+    zwei schnelle Lichtpulse (Schweif + runder Kopf), die P0 → P3 laufen. Form und Stimmung hängen am
+    Scroll-Fortschritt der Seite, über eine kritisch gedämpfte Feder (k 70) geglättet: kubische Spline (an beiden
+    Enden gerade aus dem Bild verlängert, Enden laufen aus), Bündelbreite, Wellenhöhe, Verdrillung, Helligkeit,
+    Streuung und Nebel aus acht Stützposen (`POSEN`), dazwischen weich. Die Phasengrenzen sind an Sektionen
+    gemessen (q .15 = Kennzahlen-Oberkante bei 35 % der Bildhöhe, q .45 = `.focus` und q .75 = `.process` bei 60 %):
+    Hero (q 0–.15) – das Bündel setzt den Arm fort und läuft unten rechts hinaus, dann biegt es nach rechts oben;
+    Polarlicht hinter Kennzahlen/Kurzprofil (q .15–.45) – schmale, weiche Schleier von rechts oben, treiben nach
+    rechts; Nebel hinter Schwerpunkten/Stack/Slider (q .45–.75) – breit und dunkel, dazu drei Nebelbahnen; enges
+    waagrechtes S-Band hinter dem Ablauf und unter der Kontakt-Karte durch (q .75–1, hell; ab q .8 hängt das S an
+    der Unterkante des sichtbaren Lime-Grundes – `KARTEN_BAND`: läuft hinter der Karte, taucht mittig rechts knapp
+    darunter auf; mit festen Bildschirm-Anteilen lag es bei 390 px quer über dem Messprotokoll), dort der weiche
+    Lime-Schein um den sichtbaren Lime-Grund der Karte (75 px; Kachel → Karte, `::before`-Transform gemessen; als
+    Kachel keiner).
+    **Ohne Bruch zum Hero-Band** (Joker „ışık demeti birbirinden kopuk olmasın"): das Bündel beginnt auf dem
+    unteren Arm des Bandes – dieselbe Kurve (`lichtbandArm` in `src/data/lichtband.ts`, Mittel aller Bahnen, Breite
+    aus erster/letzter Bahn), am Feld `.hero__licht`/`.hero__feld`, hängt am Dokument – und blendet genau dort ein,
+    wo die Maske des SVG-Arms ausläuft (ab 1024 px Kennzahlen-Oberkante → + 8rem, also hinter dem Panel; darunter
+    das untere Viertel des Band-Streifens). Auf dem Arm liegen die Fasern flach im Fächer wie die Bahnen; im ersten
+    Viertel der Pose verdrillen sie sich, Wellen und Pulse setzen ein. P0/P1 der Spline hängen am Arm-Ende
+    (Tangente fortgesetzt), bis es 5–45 % der Bildhöhe über den oberen Rand gescrollt ist – dann übernimmt die
+    Pose. Das Hero-Band erlischt bei `html.licht-gl` nicht mehr (Hero.astro).
+    **Zeichnen** in zwei Durchgängen: (A) jede Faser als Dreiecksband – Kern (σ ≥ 1.6 interne Pixel, Richtung
+    `--lb-hell`), Lichthof nur in scharfen Posen, Schein σ 3–7 px –, dazu Dunst um das Bündel und die Nebelbahnen,
+    additiv in eine Zwischentextur (Halbfloat, ohne Halbfloat RGBA8 × 0.35); (B) ganzes Bild: `1 − e^−0.9x`,
+    Schein um die Karte, Schrift-Schutz, Zittern 2 × 2 gegen Stufen im Dunst; durchsichtige Leinwand. Maus (nur
+    fein) ±1.8 % der Breite je Fasertiefe.
+    **Schrift-Schutz:** über Textblöcken wird das Licht nur so weit gestaucht, dass die Schrift ihren
+    WCAG-Kontrast hält – Grenze je Block aus Schriftfarbe und -grösse, gerechnet für das gemischte Bild über dem
+    hellsten Grund (`GRUND` 0.13 sRGB: Seitengrund + Messfeld-Linie bzw. Laufband-Glas; `--ink` gross ≈ L 0.12,
+    `--ink` ≈ 0.056, `--ink-soft` ≈ 0.007; die alte Reserve × 0.8 − 0.01 auf die Leinwand allein liess über einer
+    Linie den Kontakt-Titel auf 2.98:1 fallen), `L → g·(1 − e^(−L/g))`, über 80 px eingeblendet; so bleibt der Strom hinter Titeln
+    sichtbar (vorher: auf 7 % gedämpft = sichtbarer Abriss an jedem Titel; ungedämpft lagen Titel bei 1:1). Auf
+    halb deckendem Grund (Glas-Panels, α ≈ 0.9) gilt `g / (1 − α)`, fast deckender Grund (≥ 0.97, Lime-Karte) schützt
+    allein; ein `::before` zählt als Grund nur, wenn es mindestens die halbe Fläche des Elements deckt (der
+    1 × 7-px-Tick im Messprotokoll lockerte sonst die Grenze, seit 2026-12-14 nachmittags) – gemessen an seiner Lage
+    samt `translate` (Lage, Transform, Longhand; Skalierung nicht, weil der Lime-Grund der Kontakt-Karte aus der
+    Kachel skaliert): die Tasten im Hero schieben ihre Füllung per `translateY(101%)` aus dem Kasten und galten sonst
+    als gefüllt; ganz unsichtbare Blöcke (≤ 1 px) und Rückseiten der Wendekarten zählen nicht; Titel immer mit voller
+    Grenze (ihre Glyphen ragen über den eigenen Grund). In der auslaufenden Foto-Unterkante des Hero (< 1024 px; das
+    Foto liegt über der Leinwand und bringt eigenes Licht) gilt für den Teil des Leads darin eine strengere Grenze
+    aus der Foto-Deckkraft dort, Bildpunkt = weiss angenommen (das Shirt; mit 0.7 blieb der Lead bei 390 px EN auf
+    3.84:1). Wörter im Stack-Laufband werden je Bild
+    gemessen (ein Kasten über den ganzen Streifen schnitt eine Lücke), angeheftete (sticky) Blöcke ebenso. Je Bild
+    gehen höchstens 32 Kästen an den Shader: nur sichtbare im Bild und in Reichweite des Lichts (Bündel samt Dunst,
+    Nebelbahnen, Schein der Karte), die nächsten zuerst
+    (in Dokument-Reihenfolge belegten die Laufband-Wörter alle Plätze, der Slider-Titel blieb ungeschützt). Leistung: intern 0.5–0.9 × CSS-Pixel, höchstens 1 MP, mobil ≤ 30 Bilder/s, je 30 Bilder
+    herunterskaliert solange > 42 ms (25 ms traf die 30-Hz-Sperre der Stromsparmodi und fiel grundlos bis 0.25);
+    ruht, wenn nichts vom Licht im Bild ist und die Feder steht, oder bei verborgenem Tab; Start nach dem Lade-Wisch
+    (1.5 s); Software-Rendering (SwiftShader/llvmpipe, `failIfMajorPerformanceCaveat`) oder < 56 Uniform-Vektoren →
+    SVG-Fluss. Übergabe: `licht-gl` an `<html>` nach dem ersten Bild, Leinwand und SVG-Fluss blenden 0.6 s über.
+    Review 2026-12-14 (Workflow, 11 bestätigte Fehler, alle behoben): Leinwand-Grösse aus `clientWidth`/`-Height`
+    (mit klassischer Bildlaufleiste lag das Bild sonst 15 px daneben); in engen Bögen wird die Innenseite jedes
+    Bandes auf 0.9 × Krümmungsradius gekürzt (`kruemmung`, sonst klappte das Band über sich – helle Keile im
+    Hochformat); Reduce und Forced Colors wirken auch live (abgefragt in `bild`/`wecken`: Chrome verbraucht den
+    `change`, wenn `matches` vorher im selben Bild gelesen wird); Kontextverlust vor oder nach dem Start → SVG-Fluss,
+    alle Hörer ab; Arm-Breite in CSS-Pixeln, Steigung an den Tabellenenden nicht halbiert (Zahn an der Übergabe).
     **Hero-Karte + Zeiger (2026-12-13 nachts, nur ≥ 1280 px):** `HeroKarte.astro`, aria-hidden (der Inhalt steht in
     Ablauf und Projekten). Glas-Karte rechts unter dem Porträt (links an 52 % der Bildbreite, Container-Einheiten
     `--imgW` an `.hero__visual`), Gesicht frei; 3D gekippt (`rotateY(−11°) rotateX(5°)`, Analyse-Knoten

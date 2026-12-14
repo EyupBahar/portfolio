@@ -17,6 +17,7 @@ import Process from './Process.astro';
 import Contact from './Contact.astro';
 import Messspur from './Messspur.astro';
 import Lichtband from './Lichtband.astro';
+import AmbientLightRibbons from './AmbientLightRibbons.astro';
 import { t, routes, type Lang } from '../i18n/ui';
 import { portrait } from '../data/portrait';
 import '../styles/uebergang.css';
@@ -52,6 +53,9 @@ const featured = (await getCollection('projects', (p) => p.id.startsWith(`${lang
   <!-- Messfeld + Messspur (futuristic-design, Joker 2026-11-12; DESIGN.md → Signatur 7): die Seite ist ein
        Messfeld – Spaltenlinien des Hero-Rasters laufen fest hinter allen Sektionen, unten die Skala. -->
   <div class="messfeld" aria-hidden="true"></div>
+  <!-- Lichtfeld (Joker 2026-12-14; DESIGN.md → Signatur 10): WebGL-Lichtstrom fest hinter der ganzen Seite, ab
+       der Hero-Unterkante; übernimmt vom SVG-Lichtfluss unten, sobald WebGL läuft (sonst bleibt der). -->
+  <AmbientLightRibbons />
   <Messspur teil="schiene" />
   <Hero lang={lang} />
   <!-- Lichtfluss (Joker 2026-12-13 nachts, Referenz „Relay"; DESIGN.md → Signatur 10): ein Band tritt unter dem

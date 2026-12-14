@@ -137,17 +137,32 @@ function erzeugeFluss(anzahl: number, seed: number, streu: number): Strang[] {
 }
 
 const roh = erzeuge(40, 7);
-const streu = streue(roh, 46, 12, 11);
+const streu = /*#__PURE__*/ streue(roh, 46, 12, 11);
 
 export const lichtband = {
-  bahnen: roh.map(({ d, kuehl, stark, alpha }): Bahn => ({ d, kuehl, stark, alpha })),
+  bahnen: /*#__PURE__*/ roh.map(({ d, kuehl, stark, alpha }): Bahn => ({ d, kuehl, stark, alpha })),
   partikel: streu.klein,
   bokeh: streu.gross,
 };
 
+/**
+ * Unterer Arm des Bandes für das Lichtfeld (src/scripts/lichtfeld.ts; Joker 2026-12-14 „ışık demeti birbirinden
+ * kopuk olmasın"): dort setzt der WebGL-Strom diesen Arm fort. Mitte = Mittel aller Bahnen, Ränder = erste und
+ * letzte Bahn (die Bahnen fächern nach u geordnet auf). Kontrollpunkte im Feld 0..100 wie die SVG-Pfade.
+ */
+const mittel = (k: number): Punkt => [
+  roh.reduce((summe, b) => summe + b.unten[k][0], 0) / roh.length,
+  roh.reduce((summe, b) => summe + b.unten[k][1], 0) / roh.length,
+];
+export const lichtbandArm = {
+  mitte: [0, 1, 2, 3].map(mittel),
+  links: roh[0].unten,
+  rechts: roh[roh.length - 1].unten,
+};
+
 /** Drei Schichten desselben Flusses: weit und sehr unscharf, Schleier, feine Fäden (scharf nur oben) */
 export const lichtfluss = {
-  weich: erzeugeFluss(7, 31, 1),
-  schleier: erzeugeFluss(12, 37, 0.8),
-  faeden: erzeugeFluss(22, 41, 0.7),
+  weich: /*#__PURE__*/ erzeugeFluss(7, 31, 1),
+  schleier: /*#__PURE__*/ erzeugeFluss(12, 37, 0.8),
+  faeden: /*#__PURE__*/ erzeugeFluss(22, 41, 0.7),
 };

@@ -5,6 +5,50 @@ Wege zu GitHub, LinkedIn und Lebenslauf. Live unter eyupbahar.com.
 
 ## Stand
 
+2026-12-14 (abends) — Commit + Push GitHub + Vercel-Prod (Joker „github ve vercel a gönder", gewählt „Şimdi gönder":
+ohne die 390-px-Übergabe-Korrektur, die die Session „3D buzlu cam hero" danach macht – zweiter Deploy folgt): die
+zwei Einträge darunter (Glasfaser-Choreografie, Lichtfeld + Hero-Karte zurück) gehen live, ihre „Nicht committet,
+nicht deployt" sind damit erledigt. Gates vorher: `verify-build` grün (20 Routen 200, kein Überlauf 390/768/1440,
+Reduce, Render), GEO ok (`npm run geo` ohne Änderung + `verify-geo`), SEO 0 fail / 85 warn, Perf ok, Design 0,
+Security ok, `astro check` 0.
+2026-12-14 (abends) — Glasfaser-Choreografie statt Bogen-Strom im Lichtfeld (Joker; Vorgabe „Scroll-driven
+fiber-optic canvas background", erst als eigene Demo, dann „bunu portfolyoya da uygula", gewählt „Lichtfeld'in
+yerine", begonnen nach der Session „3D buzlu cam hero"): `lichtfeld.ts` neu – Bündel aus 24 Fasern (< 768 px 14)
+Lime/`--lb-smaragd` (neu in `Lichtband.astro`)/`--lb-hell`, verdrillt, Wellen + Lichtpulse, Form per Feder aus
+`POSEN` am Scroll-Fortschritt (Hero → Polarlicht hinter Kennzahlen/Kurzprofil → Nebel hinter Schwerpunkten/Stack/
+Slider → S-Band hinter Ablauf und Kontakt-Karte, `KARTEN_BAND`); Anfang weiter auf dem Arm des Hero-Bandes.
+Schrift-Schutz rechnet über dem hellsten Grund (`GRUND` 0.13: Messfeld-Linie, Laufband-Glas; vorher Kontakt-Titel
+1440 bei 2.98:1), `::before` samt Transform, Foto-Rampe Bildpunkt weiss. Unabhängiges Review (Workflow, 11
+bestätigte Fehler, alle behoben: Bildlaufleiste, umklappende Bänder im Hochformat, Kontextverlust vor dem Start,
+Zahn an der Übergabe, 30-Hz-Sperre, leeres Bild beim Herunterskalieren, Hero-Tasten als Grund, Foto-Rampe ohne
+`GRUND`, Reduce/Forced Colors live). `DESIGN.md` → Lichtfeld. Gemessen (dist, Preview, echte GPU): `astro check`
+0/0/0; Chromium + WebKit 360–2560 DE+EN je 18/18: 0 Konsolenfehler, GL an, kein Überlauf, Leinwand bewegt;
+Reduce live an/aus, Kontextverlust vor/nach dem Start → SVG-Fluss, 0 Fehler. Pixel-Kontrast aller Texte ab y 0
+(390/768/1024×600/1440/1920, DE+EN) gegen die SVG-Basis: neu unter der Schwelle 0 – bis auf Stack-Wörter bei
+1024×600 (4.27/4.30) und 768 (PostgreSQL 4.44), beides Messartefakte (Glyphenkasten ragt über das Band hinaus auf
+Rand/Pause-Taste; auf das sichtbare Band beschnitten knappstes Wort über 16 s: 1024×600 9.9:1 EN / 10.4:1 DE,
+768 10.7:1). Übergabe Hero-Band → Bündel
+(Schwerpunkt je Zeile): 1512 deckt das Bündel die Bahnen-Mitte (± 2 px; der SVG-Schwerpunkt liegt wegen des
+Scheins am Knick 9–13 px links), 1024 4–7 px, 390 liegt das Bündel 14–17 px rechts vom SVG-Arm → offen.
+Nicht gelaufen: `verify-build`, Firefox, Sichtprüfung der Knick-Korrektur bei 390/768 (Joker: fertig machen).
+Nicht committet, nicht deployt.
+2026-12-14 — Lichtfeld + Hero-Karte zurück (Joker; Prompt „Ambient Light Ribbons / Glassmorphism Modal", Plan
+`~/.claude/plans/iridescent-wishing-thimble.md`; danach mit Screenshot der Live-Karte „kartı geri getir ve ışık demeti
+birbirinden kopuk olmasın, aşağı kadar kesintisiz devam etsin", gewählt: alte Karte, Ende in der Kontakt-Karte).
+WebGL-Lichtfeld (`lichtfeld.ts`, Leinwand `AmbientLightRibbons.astro`) ersetzt den SVG-Lichtfluss, sobald WebGL läuft;
+EIN Strom: setzt den unteren Hero-Band-Arm fort (`lichtbandArm` in `lichtband.ts`; unter 1024 px Eckbogen), das
+Hero-Band erlischt unter `licht-gl` nicht mehr (`Hero.astro`), Ende mit Schein in der Kontakt-Karte; Schrift-Schutz
+je Block per WCAG-Grenze; Stack-Lichthof beim Zeigen (`Stack.astro`). Das Glas-Modal der Hero-Karte (Blur, Schleife,
+Häkchen) ist zurückgenommen – `HeroKarte.astro` und `zeiger.ts` = HEAD. `DESIGN.md` → Signatur 10, Lichtfeld.
+Gemessen (dist, Preview): `astro check` 0; Chromium + WebKit 360–2560 DE+EN 0 Konsolenfehler, kein Überlauf, GL an,
+Leinwand bewegt; Reduce und ohne WebGL SVG-Fluss, 0 laufende Animationen; Hero-Karte = Live-Werte (Gesicht 21 px,
+Kennzahlen 8–11 px, ab 1280 px, kein Blur). Pixel-Kontrast aller Texte inkl. Hero (390/768/1024×768/1512/1920,
+DE+EN, ab y 0) gegen die SVG-Basis: neu unter der Schwelle nur 390 EN – Lead oben 3.84:1 (Foto-Rampe liegt über der
+Leinwand) und Kennzahlen-Legende „German course · training" 3.77:1 (Basis 4.02, schon vorher unter 4.5); die übrigen
+Fehlwerte stehen gleich in der Basis (Messartefakte über Lime-Karte und Slider-Bildern). Gates: `verify-perf` ok,
+`verify-design` 0, `verify-security` ok; `verify-build` und unabhängige QA ausgelassen (Joker). Firefox nicht
+angesehen. Übergeben an die Session „Scroll-driven fiber-optic canvas background" (Glasfaser-Choreografie statt
+Lichtfeld, auf diesem Stand; die zwei 390-EN-Werte dort). Nicht committet, nicht deployt.
 2026-12-13 (nachts, nach dem Lichtfluss) — Commit + Push GitHub + Vercel-Prod (Joker „github ve vercel a gönder"):
 der Eintrag darunter (Lichtfluss) geht live, sein „Nicht committet, nicht deployt" ist damit erledigt. Gates vorher:
 `verify-build` grün (20 Routen 200, kein Überlauf 390/768/1440, Reduce, Render), GEO ok (`npm run geo` ohne
@@ -289,7 +333,8 @@ KI-Erfahrung im Lead und Kurzprofil (Angaben Joker), gleiche Punkte im CV.
   (`wght-italic.css`, Import in `BaseLayout`) für den Serif-Akzent. JS nur der Reveal (`Reveal.astro`), das Zurückdrehen der Schwerpunkt-Wendekarten in der Mobil-Ansicht (Touch; < 1024 px auch Maus),
   der Projekt-Slider (`ProjectSlider.astro`), die Pause-Taste des Stack-Laufbands, der Kennzahlen-Zähler (`src/scripts/sayac.js`, design-blocks `animasyon--sayac`), die Seitenübergänge
   (`src/scripts/uebergang.ts`, klassisch `public/vt-ziel.js`), der Zeiger-Ring + Neigung der Hero-Karte
-  (`src/scripts/zeiger.ts`, nur Maus) und der Einmal-Auslöser der Daten-Animationen (`src/scripts/sichtbar.ts`)
+  (`src/scripts/zeiger.ts`, nur Maus), das WebGL-Lichtfeld (`src/scripts/lichtfeld.ts`, Leinwand
+  `AmbientLightRibbons.astro`) und der Einmal-Auslöser der Daten-Animationen (`src/scripts/sichtbar.ts`)
   (alle K1; ohne JS bleibt alles sichtbar bzw. im Endzustand, die Slider-Karten stehen untereinander).
   Icons: `astro-icon` + `@iconify-json/ph` (Phosphor) + `@iconify-json/simple-icons` (Stack-Marken) + eigene in
   `src/icons/` (Originale `docs/icons-original/`). Regeln in `DESIGN.md` → Icons. Thema dunkel, Farben nur aus `tokens.css` (Ausnahme: Markenfarben der KI-Marken in `Facts.astro`; Stack-Logos seit 2026-11-12 Silber).
@@ -303,7 +348,20 @@ KI-Erfahrung im Lead und Kurzprofil (Angaben Joker), gleiche Punkte im CV.
   `.lichtfluss-bereich` = Kennzahlen … Ablauf): Deckkraft der Schichten und die Fäden-Mask sind Kontrastgrenzen
   (Titel ≥ 3:1 über der hellsten Stelle) – wer Weg, Breite, Deckkraft, Mask oder die Sektionsfolge ändert, misst
   den Pixel-Kontrast aller Texte im Bereich neu. `--glass-grund` (0.9) unter den Glas-Flächen hält `--ink-soft`
-  ≥ 4.5:1, sobald der Strom auf der Seite ist.
+  ≥ 4.5:1, sobald der Strom auf der Seite ist. Lichtfeld (2026-12-14, `lichtfeld.ts`): ersetzt den Lichtfluss, sobald
+  WebGL läuft (`html.licht-gl`); ohne WebGL, mit Software-GL oder Reduce bleibt der SVG-Lichtfluss. Seit
+  2026-12-14 nachmittags ein Glasfaser-Bündel (Lime/`--lb-smaragd`/`--lb-hell`, verdrillt, Wellen + Lichtpulse),
+  dessen Form der Scroll-Fortschritt über eine Feder führt (Stützposen `POSEN`, Phasengrenzen an `.kennzahlen`/
+  `.focus`/`.process` gemessen; Ende an der Unterkante der Kontakt-Karte, `KARTEN_BAND`); zwei WebGL-Durchgänge
+  (Bänder → Zwischentextur → begrenzen + Schrift-Schutz). Ohne Bruch: beginnt auf dem unteren Arm des Hero-Bandes
+  (`lichtbandArm`, Feld `.hero__licht`/`.hero__feld`, Übergabe an der Mask-Kante von `.hero__licht` bzw. der
+  Kennzahlen-Oberkante); das Hero-Band erlischt unter `licht-gl` nicht. Wer Hero-Band, `.hero__licht`-Mask,
+  Kennzahlen-Lage, Sektionsfolge oder Kontakt-Karte ändert, prüft Übergabe (390/1024/1512) und Phasen. Kontrast hält der
+  Schrift-Schutz (je Textblock eine WCAG-Leuchtdichte-Grenze aus Schriftfarbe/-grösse für das Bild über dem
+  hellsten Grund `GRUND` = Seitengrund + Messfeld-Linie bzw. Laufband-Glas, H1–H3 immer, Glas-Panels
+  `g/(1−α)`, `::before` nur ab halber Fläche, Hero-Foto-Rampe strenger, Laufband-Wörter je Bild; je Bild die 32 dem Licht nächsten sichtbaren) – wer `GAIN`,
+  `POSEN`, Faser-Werte oder die Text-Erkennung (`sammleFelder`) ändert, misst den Pixel-Kontrast aller Texte neu, Hero
+  eingeschlossen (`DESIGN.md` → Lichtfeld).
 - CSP verbietet `style="…"` und `define:vars`: Werte je Element nur über SVG-Attribute (auch Prozent), Klassen oder
   `:nth-child` (Stack 12n + k, Säulen bis 8 – bei mehr Startjahren Regeln ergänzen).
 - OG-Bilder: `npm run build && node scripts/og.mjs`, dann `/__og/og-{de,en}.html` bei 1200×630 fotografieren.
@@ -345,7 +403,7 @@ KI-Erfahrung im Lead und Kurzprofil (Angaben Joker), gleiche Punkte im CV.
 | Pfad | Inhalt |
 |---|---|
 | `src/pages/` | `index`, `projekte/index` (alle Projekte), `projekte/[slug]`, `datenschutz`, `404` (DE) · `en/index`, `en/projects/index`, `en/projects/[slug]`, `en/privacy` |
-| `src/components/` | Header, Footer, Hero (Porträt + Fugen-Raster + Titel mit Serif-Akzent + Lichtband + HeroKarte ≥ 1280 px), Lichtband (`teil` hero/fluss), Akzent (kursives Wort in Überschriften), Kennzahlen (Dashboard-Kacheln + Diagramme Stationen/Startjahr), Facts (+ KantonBern = Standort-Karte), Focus, Stack (Laufband + Lichtlauf), ProjectSlider (Startseite, + ProjektZeitleiste), ProjectsPage → ProjectList/ProjectRow (+ DeviceFrames, Showreel = Vitrine; /projekte/), Reveal (Reveal-Skript), Process, Contact (CTA + Kanäle, ein Panel), Messspur (Skala/Segment/Protokoll), CasePage, LegalPage; Reihenfolge + Messfeld + `.lichtfluss-bereich` in `HomePage` |
+| `src/components/` | Header, Footer, Hero (Porträt + Fugen-Raster + Titel mit Serif-Akzent + Lichtband + HeroKarte ≥ 1280 px), Lichtband (`teil` hero/fluss), Akzent (kursives Wort in Überschriften), Kennzahlen (Dashboard-Kacheln + Diagramme Stationen/Startjahr), Facts (+ KantonBern = Standort-Karte), Focus, Stack (Laufband + Lichtlauf), ProjectSlider (Startseite, + ProjektZeitleiste), ProjectsPage → ProjectList/ProjectRow (+ DeviceFrames, Showreel = Vitrine; /projekte/), Reveal (Reveal-Skript), Process, Contact (CTA + Kanäle, ein Panel), Messspur (Skala/Segment/Protokoll), AmbientLightRibbons (Leinwand des WebGL-Lichtfelds, fest hinter der Seite), CasePage, LegalPage; Reihenfolge + Messfeld + Lichtfeld + `.lichtfluss-bereich` in `HomePage` |
 | `src/data/` | `profile.ts` (Name, E-Mail, Links, CV-Pfade), `portrait.ts` (Glob auf `assets/portrait.*`), `stack.ts`, `focus.ts`, `process.ts`, `stats.ts` (Kennzahlen, Quellen im Kopf), `stationen.ts` (Stationen seit 2021 aus dem Lebenslauf), `lichtband.ts` (Generator des Lichtbands) – einzige Quellen, auch für GEO |
 | `src/icons/` | eigene Icons (location, now, frontend, backend, sprache, pdf, webseite, mobile-applikation, monitor, implementierung, testen, ki) + kanonisches email + Gemini-Logo (`gemini`, devicon MIT, Original-Farben); Originale `docs/icons-original/` |
 | `scripts/geo.mjs` | erzeugt `public/llms*.txt` + `.md`-Spiegel (Startseite = `startseite.md`, nie `index.md`; Projekte-Seite = `projekte.md` / `en/projects.md`); leert Projekt-Spiegel vorher |

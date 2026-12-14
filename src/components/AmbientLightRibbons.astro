@@ -1,0 +1,49 @@
+---
+/**
+ * AmbientLightRibbons (Joker 2026-12-14; DESIGN.md → Signatur 10): feste WebGL-Leinwand hinter der ganzen
+ * Startseite – der Lichtstrom aus src/scripts/lichtfeld.ts. Liegt wie das Messfeld auf z −1 (im Markup danach,
+ * also darüber), unter allem Inhalt, nimmt keine Zeiger an.
+ * Übergabe an den SVG-Lichtfluss: erst wenn der Shader das erste Bild gezeichnet hat, setzt das Skript
+ * `licht-gl` an <html>; dann blendet die Leinwand ein und der SVG-Fluss (Lichtband teil="fluss") aus. Ohne JS,
+ * bei Reduce oder ohne WebGL bleibt es beim SVG-Fluss – die Leinwand bleibt unsichtbar.
+ */
+---
+
+<canvas class="alr" data-lichtfeld aria-hidden="true"></canvas>
+
+<script>
+  import { initLichtfeld } from '../scripts/lichtfeld';
+  // Nach dem Laden, wenn der Browser Luft hat: Shader-Kompilierung soll weder LCP noch TBT treffen
+  const start = () => initLichtfeld();
+  if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(start, { timeout: 1500 });
+  else window.setTimeout(start, 200);
+</script>
+
+<style>
+  .alr {
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s var(--ease), visibility 0s 0.6s;
+  }
+  :global(html.licht-gl) .alr {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.6s var(--ease);
+  }
+  /* Der SVG-Fluss bleibt im DOM (Rückfall, und :root:has(.lb--fluss) gibt den Panels ihren dunklen Grund) */
+  :global(html.licht-gl .lb--fluss) {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s var(--ease), visibility 0s 0.6s;
+  }
+
+  @media (forced-colors: active) {
+    .alr { display: none; }
+  }
+</style>

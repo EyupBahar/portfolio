@@ -178,9 +178,28 @@ const { lang } = Astro.props;
     height: var(--stack-kachel);
   }
   .stack__mark {
+    position: relative; /* über dem Lichthof */
     width: 50%;
     height: 50%;
     color: var(--ink);
+  }
+  /* Lichthof beim Zeigen (Joker 2026-12-14; DESIGN.md → Ausnahmen): ein weicher Lime-Schein hinter der Marke,
+   * nur feiner Zeiger (das Band hält dabei ohnehin), nur Deckkraft */
+  .stack__kachel { position: relative; }
+  .stack__kachel::before {
+    content: '';
+    position: absolute;
+    inset: -15%;
+    background: radial-gradient(closest-side, rgb(198 242 78 / 0.3), rgb(198 242 78 / 0.08) 55%, transparent);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur-fast) var(--ease);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .stack__eintrag:hover .stack__kachel::before { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stack__kachel::before { transition: none; }
   }
   .stack__name {
     display: grid;

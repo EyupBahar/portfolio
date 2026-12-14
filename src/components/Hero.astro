@@ -433,6 +433,10 @@ const rolleVor = rolle && rolle.vor && !/\s$/.test(rolle.vor) ? `${rolle.vor}­`
       @keyframes licht-aus { to { opacity: 0; } }
     }
   }
+  /* Läuft das Lichtfeld (html.licht-gl, src/scripts/lichtfeld.ts), erlischt das Band nicht: sein unterer Arm geht
+   * ohne Bruch in den WebGL-Strom über, der bis zur Kontakt-Karte hinunterläuft (Joker 2026-12-14 „ışık demeti
+   * birbirinden kopuk olmasın"). Ohne Lichtfeld bleibt das Erlöschen oben (Rückfall SVG-Lichtfluss). */
+  :global(html.licht-gl) .hero__licht { animation-name: none; }
 
   /* Lade-Moment des Lichtbands (Joker 2026-12-13, Referenz „Relay"): einmal öffnet sich ein Fenster von oben
    * rechts her. Das Fenster (.hero__wisch) fährt von (+100 %, −50 %) auf 0, das Feld darin gleichzeitig von
