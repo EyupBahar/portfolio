@@ -35,15 +35,6 @@ Mini-App für den Stadtwald Kemerburgaz in «İstanbul Senin», der Super-App de
 
 Stack: React, React Leaflet, Material UI, Figma, Nifty
 
-## [Raum für bewusstSEIN](https://eyupbahar.com/projekte/raum-fuer-bewusstsein/)
-
-2026 · Kundenprojekt · Coaching und Klangtherapie, Stansstad NW
-
-Neubau der Website einer Praxis für Transformations-Coaching, Klangtherapie und Yoga/Ayurveda – mit Terminbuchung direkt auf der Seite und Anbindung an den Google-Kalender der Inhaberin.
-
-Stack: Astro, TypeScript, Google Calendar API, Resend, Zod, Vitest, Vercel
-Website: https://manuelaenz.ch
-
 ## [Euphrat Reinigung](https://eyupbahar.com/projekte/euphrat-reinigung/)
 
 2026 · Kundenprojekt · Reinigungsfirma, Kaufdorf BE

@@ -6,7 +6,7 @@ Ich entwickle Websites und Web-Applikationen mit Astro, Next.js, Angular und Rea
 
 - 4 Jahre Praxis seit 2021
 - 4 Unternehmen
-- 8 Fallstudien
+- 7 Fallstudien
 - 3 Sprachen
 
 ### Stationen seit 2021
@@ -25,7 +25,7 @@ Ich entwickle Websites und Web-Applikationen mit Astro, Next.js, Angular und Rea
 - 2023: 0
 - 2024: 0
 - 2025: 1
-- 2026: 6
+- 2026: 5
 
 ## Kurzprofil
 
@@ -58,7 +58,6 @@ Astro, Next.js, Angular, React, TypeScript, Node.js, Supabase, Firebase, Postgre
 - [Zweirad Gisin](https://eyupbahar.com/projekte/zweirad-gisin/): Neubau der Website eines Fachgeschäfts für Velos, E-Bikes und Motorräder – mit eigenem Produkt-CMS, in dem das Geschäft Fahrzeuge, Bilder und Ankündigungen selbst pflegt.
 - [SMASH Münsingen](https://eyupbahar.com/projekte/smash-muensingen/): Website mit Selbstverwaltung für ein Tenniscenter – Turniere veröffentlichen, Online-Anmeldungen für Turniere und Tennisschule, alle Texte und Bilder im Admin bearbeitbar.
 - [Norsk med Rita](https://eyupbahar.com/projekte/norskmedrita/): Neubau einer Sprachschul-Website mit schlankem Datei-CMS – die Schule pflegt Bilder, Kurse, Preise und Kontaktdaten selbst, ohne Datenbank.
-- [Raum für bewusstSEIN](https://eyupbahar.com/projekte/raum-fuer-bewusstsein/): Neubau der Website einer Praxis für Transformations-Coaching, Klangtherapie und Yoga/Ayurveda – mit Terminbuchung direkt auf der Seite und Anbindung an den Google-Kalender der Inhaberin.
 - [Euphrat Reinigung](https://eyupbahar.com/projekte/euphrat-reinigung/): Website einer Reinigungsfirma für die Region Bern – fünf Leistungsseiten, acht Ortsseiten für die lokale Suche, Offertanfrage per Formular und Schnellkontakt über WhatsApp und Telefon auf dem Handy.
 
 [Alle Projekte](https://eyupbahar.com/projekte/)
@@ -72,7 +71,6 @@ Astro, Next.js, Angular, React, TypeScript, Node.js, Supabase, Firebase, Postgre
 - 07/2026 – 10/2026: [Norsk med Rita](https://eyupbahar.com/projekte/norskmedrita/)
 - 09/2026 – 11/2026: [SMASH Münsingen](https://eyupbahar.com/projekte/smash-muensingen/)
 - 09/2026 – 11/2026: [Euphrat Reinigung](https://eyupbahar.com/projekte/euphrat-reinigung/)
-- 10/2026 – 12/2026: [Raum für bewusstSEIN](https://eyupbahar.com/projekte/raum-fuer-bewusstsein/)
 
 ## Kontakt
 
@@ -123,15 +121,6 @@ Website: https://www.norskmedrita.ch
 Mini-App für den Stadtwald Kemerburgaz in «İstanbul Senin», der Super-App der Stadt Istanbul: interaktive Karte mit Orten nach Kategorie, Suche, Veranstaltungen, Zahlungen und Kontakt – als Micro-Frontend in der nativen App.
 
 Stack: React, React Leaflet, Material UI, Figma, Nifty
-
-## [Raum für bewusstSEIN](https://eyupbahar.com/projekte/raum-fuer-bewusstsein/)
-
-2026 · Kundenprojekt · Coaching und Klangtherapie, Stansstad NW
-
-Neubau der Website einer Praxis für Transformations-Coaching, Klangtherapie und Yoga/Ayurveda – mit Terminbuchung direkt auf der Seite und Anbindung an den Google-Kalender der Inhaberin.
-
-Stack: Astro, TypeScript, Google Calendar API, Resend, Zod, Vitest, Vercel
-Website: https://manuelaenz.ch
 
 ## [Euphrat Reinigung](https://eyupbahar.com/projekte/euphrat-reinigung/)
 
@@ -301,41 +290,6 @@ Quelle/Source: https://eyupbahar.com/projekte/kent-ormani/
 
 ---
 
-# Raum für bewusstSEIN
-
-Coaching und Klangtherapie, Stansstad NW. Neubau der Website einer Praxis für Transformations-Coaching, Klangtherapie und Yoga/Ayurveda – mit Terminbuchung direkt auf der Seite und Anbindung an den Google-Kalender der Inhaberin.
-
-- Art: Kundenprojekt
-- Zeitraum: 10/2026 – 12/2026
-- Rolle: Hauptentwickler: Design-Umsetzung, Frontend, Terminbuchung und API – im Rahmen meiner Arbeit bei Antigravity
-- Stack: Astro, TypeScript, Google Calendar API, Resend, Zod, Vitest, Vercel
-- Website: https://manuelaenz.ch
-
-## Ausgangslage
-
-Die bisherige Website lief auf Squarespace. Texte, Angebote und Kundenstimmen wurden wörtlich übernommen; Struktur, Gestaltung und Technik sind neu. Die Farbpalette ist aus der Fotografie der Praxis gemessen, nicht erfunden.
-
-## Umsetzung
-
-- 15 Seiten: Leistungsseiten mit Vollbild-Hero und Leistungskarten, Studio-Galerie, Kundenstimmen, Über mich, Aktuelles
-- „Termin buchen" in jedem Abschnitt der Startseite; die Google-Terminbuchung öffnet sich in einem Dialog, ohne die Seite zu verlassen
-- Meditations-Termine aus dem Google-Kalender der Inhaberin, sobald dieser freigegeben ist; „Platz anfragen" füllt das Anfrageformular vor
-- Eigene Online-Buchung mit Monatskalender, freien Zeiten aus Google Calendar und Bestätigung mit Kalenderdatei – gebaut und getestet, live ist derzeit per Schalter die Google-Terminbuchung aktiv
-- Kundenfeedback in mehreren Runden über Fragebögen eingearbeitet
-
-## Technische Details
-
-- Astro, statisch ausgeliefert; Termine und Buchung laufen als Server-Inseln mit kurzem CDN-Cache
-- Google-Zugriff serverseitig über einen Service-Account, Schutz vor Doppelbuchungen ohne eigene Datenbank
-- Formulare mit Same-Origin-Prüfung, Honeypot, Zod-Validierung und Rate-Limit; Versand über Resend
-- E-Mail-Adresse nie im Klartext im HTML – Schutz vor Werbemails auf Wunsch der Kundin
-- Content-Security-Policy und Sicherheits-Header, Schriften selbst gehostet
-- Vitest-Tests für Buchung, Kalender und Formular-Endpoints
-
-Quelle/Source: https://eyupbahar.com/projekte/raum-fuer-bewusstsein/
-
----
-
 # Euphrat Reinigung
 
 Reinigungsfirma, Kaufdorf BE. Website einer Reinigungsfirma für die Region Bern – fünf Leistungsseiten, acht Ortsseiten für die lokale Suche, Offertanfrage per Formular und Schnellkontakt über WhatsApp und Telefon auf dem Handy.
@@ -447,7 +401,7 @@ I build websites and web applications with Astro, Next.js, Angular and React, AI
 
 - 4 Years of practice since 2021
 - 4 Companies
-- 8 Case studies
+- 7 Case studies
 - 3 Languages
 
 ### Positions since 2021
@@ -466,7 +420,7 @@ I build websites and web applications with Astro, Next.js, Angular and React, AI
 - 2023: 0
 - 2024: 0
 - 2025: 1
-- 2026: 6
+- 2026: 5
 
 ## At a glance
 
@@ -499,7 +453,6 @@ Astro, Next.js, Angular, React, TypeScript, Node.js, Supabase, Firebase, Postgre
 - [Zweirad Gisin](https://eyupbahar.com/en/projects/zweirad-gisin/): Rebuild of the website for a bicycle, e-bike and motorbike shop – with a custom product CMS where the shop manages vehicles, images and announcements on its own.
 - [SMASH Münsingen](https://eyupbahar.com/en/projects/smash-muensingen/): Self-managed website for a tennis centre – publish tournaments, take online registrations for tournaments and the tennis school, edit every text and image in the admin.
 - [Norsk med Rita](https://eyupbahar.com/en/projects/norskmedrita/): Rebuild of a language school website with a lean file-based CMS – the school manages images, courses, prices and contact details on its own, without a database.
-- [Raum für bewusstSEIN](https://eyupbahar.com/en/projects/raum-fuer-bewusstsein/): Rebuild of the website for a practice offering transformation coaching, sound therapy and yoga/Ayurveda – with appointment booking right on the page and a connection to the owner's Google Calendar.
 - [Euphrat Reinigung](https://eyupbahar.com/en/projects/euphrat-reinigung/): Website for a cleaning company in the Bern region – five service pages, eight local pages for local search, quote requests through a form and quick contact via WhatsApp and phone on mobile.
 
 [All projects](https://eyupbahar.com/en/projects/)
@@ -513,7 +466,6 @@ Astro, Next.js, Angular, React, TypeScript, Node.js, Supabase, Firebase, Postgre
 - 07/2026 – 10/2026: [Norsk med Rita](https://eyupbahar.com/en/projects/norskmedrita/)
 - 09/2026 – 11/2026: [SMASH Münsingen](https://eyupbahar.com/en/projects/smash-muensingen/)
 - 09/2026 – 11/2026: [Euphrat Reinigung](https://eyupbahar.com/en/projects/euphrat-reinigung/)
-- 10/2026 – 12/2026: [Raum für bewusstSEIN](https://eyupbahar.com/en/projects/raum-fuer-bewusstsein/)
 
 ## Contact
 
@@ -564,15 +516,6 @@ Website: https://www.norskmedrita.ch
 Mini app for the Kemerburgaz urban forest inside «İstanbul Senin», the super-app of the City of Istanbul: interactive map with places by category, search, events, payments and contact – a micro-frontend in the native app.
 
 Stack: React, React Leaflet, Material UI, Figma, Nifty
-
-## [Raum für bewusstSEIN](https://eyupbahar.com/en/projects/raum-fuer-bewusstsein/)
-
-2026 · Client project · Coaching and sound therapy, Stansstad NW
-
-Rebuild of the website for a practice offering transformation coaching, sound therapy and yoga/Ayurveda – with appointment booking right on the page and a connection to the owner's Google Calendar.
-
-Stack: Astro, TypeScript, Google Calendar API, Resend, Zod, Vitest, Vercel
-Website: https://manuelaenz.ch
 
 ## [Euphrat Reinigung](https://eyupbahar.com/en/projects/euphrat-reinigung/)
 
@@ -739,41 +682,6 @@ Mini app in «İstanbul Senin», the super-app of the City of Istanbul. Mini app
 - Runs as a micro-frontend inside the native super-app
 
 Quelle/Source: https://eyupbahar.com/en/projects/kent-ormani/
-
----
-
-# Raum für bewusstSEIN
-
-Coaching and sound therapy, Stansstad NW. Rebuild of the website for a practice offering transformation coaching, sound therapy and yoga/Ayurveda – with appointment booking right on the page and a connection to the owner's Google Calendar.
-
-- Type: Client project
-- Period: 10/2026 – 12/2026
-- Role: Lead developer: design implementation, front end, appointment booking and API – as part of my work at Antigravity
-- Stack: Astro, TypeScript, Google Calendar API, Resend, Zod, Vitest, Vercel
-- Website: https://manuelaenz.ch
-
-## Starting point
-
-The previous website ran on Squarespace. Texts, offers and client testimonials were carried over word for word; structure, design and technology are new. The colour palette was measured from the practice's own photography, not invented.
-
-## What I built
-
-- 15 pages: service pages with a full-screen hero and service cards, studio gallery, testimonials, about page, news
-- A "Termin buchen" (book) button in every section of the home page; Google's booking page opens in a dialog without leaving the site
-- Meditation dates from the owner's Google Calendar once it is shared; "Platz anfragen" (request a place) pre-fills the enquiry form
-- A custom online booking with a month calendar, free slots from Google Calendar and a confirmation with a calendar file – built and tested; a switch currently runs Google's booking page live instead
-- Client feedback worked in over several rounds via questionnaires
-
-## Technical details
-
-- Astro, served statically; dates and booking run as server islands with a short CDN cache
-- Google access server-side through a service account, double-booking protection without a database of its own
-- Forms with a same-origin check, honeypot, Zod validation and rate limit; sending via Resend
-- The email address never appears in plain text in the HTML – spam protection at the client's request
-- Content Security Policy and security headers, self-hosted fonts
-- Vitest tests for booking, calendar and form endpoints
-
-Quelle/Source: https://eyupbahar.com/en/projects/raum-fuer-bewusstsein/
 
 ---
 
