@@ -5,6 +5,13 @@ Wege zu GitHub, LinkedIn und Lebenslauf. Live unter eyupbahar.com.
 
 ## Stand
 
+2026-12-21 — Neue Fallstudie „Raum für bewusstSEIN" (manuelaenz.ch, Joker „portfolyoma bunu da ekle"; seit heute
+live auf der eigenen Domain): DE + EN, `order` 5 (vor Euphrat; Euphrat/Helvetia/Pinocchio → 6/7/8), Quelle =
+Projekt-CLAUDE.md + Git (10/2026–12/2026). Nur Liste + Fallstudie + Startseiten-Slider: kein `screenFull` → Vitrine
+bleibt bei vier Sites (Joker). Screenshots von der Live-Site nach Rezept unten (Desktop 1440 × 900, Mobil 880 × 1912
+mit 62-pt-Statusleiste). Eigene Online-Buchung und Meditations-Kalender im Text als „gebaut"/„sobald freigegeben",
+weil live derzeit die Google-Terminbuchung läuft und die Kalender-ID fehlt. `npm run geo` + `verify-geo` ok,
+`npm run build` (inkl. `astro check`) ok; dist DE/EN 390 + 1440: 200, kein Überlauf, 0 Konsolenfehler.
 2026-12-14 (abends) — Commit + Push GitHub + Vercel-Prod (Joker „github ve vercel a gönder", gewählt „Şimdi gönder":
 ohne die 390-px-Übergabe-Korrektur, die die Session „3D buzlu cam hero" danach macht – zweiter Deploy folgt): die
 zwei Einträge darunter (Glasfaser-Choreografie, Lichtfeld + Hero-Karte zurück) gehen live, ihre „Nicht committet,

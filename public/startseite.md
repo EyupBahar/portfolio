@@ -6,7 +6,7 @@ Ich entwickle Websites und Web-Applikationen mit Astro, Next.js, Angular und Rea
 
 - 4 Jahre Praxis seit 2021
 - 4 Unternehmen
-- 7 Fallstudien
+- 8 Fallstudien
 - 3 Sprachen
 
 ### Stationen seit 2021
@@ -25,7 +25,7 @@ Ich entwickle Websites und Web-Applikationen mit Astro, Next.js, Angular und Rea
 - 2023: 0
 - 2024: 0
 - 2025: 1
-- 2026: 5
+- 2026: 6
 
 ## Kurzprofil
 
@@ -58,6 +58,7 @@ Astro, Next.js, Angular, React, TypeScript, Node.js, Supabase, Firebase, Postgre
 - [Zweirad Gisin](https://eyupbahar.com/projekte/zweirad-gisin/): Neubau der Website eines Fachgeschäfts für Velos, E-Bikes und Motorräder – mit eigenem Produkt-CMS, in dem das Geschäft Fahrzeuge, Bilder und Ankündigungen selbst pflegt.
 - [SMASH Münsingen](https://eyupbahar.com/projekte/smash-muensingen/): Website mit Selbstverwaltung für ein Tenniscenter – Turniere veröffentlichen, Online-Anmeldungen für Turniere und Tennisschule, alle Texte und Bilder im Admin bearbeitbar.
 - [Norsk med Rita](https://eyupbahar.com/projekte/norskmedrita/): Neubau einer Sprachschul-Website mit schlankem Datei-CMS – die Schule pflegt Bilder, Kurse, Preise und Kontaktdaten selbst, ohne Datenbank.
+- [Raum für bewusstSEIN](https://eyupbahar.com/projekte/raum-fuer-bewusstsein/): Neubau der Website einer Praxis für Transformations-Coaching, Klangtherapie und Yoga/Ayurveda – mit Terminbuchung direkt auf der Seite und Anbindung an den Google-Kalender der Inhaberin.
 - [Euphrat Reinigung](https://eyupbahar.com/projekte/euphrat-reinigung/): Website einer Reinigungsfirma für die Region Bern – fünf Leistungsseiten, acht Ortsseiten für die lokale Suche, Offertanfrage per Formular und Schnellkontakt über WhatsApp und Telefon auf dem Handy.
 
 [Alle Projekte](https://eyupbahar.com/projekte/)
@@ -71,6 +72,7 @@ Astro, Next.js, Angular, React, TypeScript, Node.js, Supabase, Firebase, Postgre
 - 07/2026 – 10/2026: [Norsk med Rita](https://eyupbahar.com/projekte/norskmedrita/)
 - 09/2026 – 11/2026: [SMASH Münsingen](https://eyupbahar.com/projekte/smash-muensingen/)
 - 09/2026 – 11/2026: [Euphrat Reinigung](https://eyupbahar.com/projekte/euphrat-reinigung/)
+- 10/2026 – 12/2026: [Raum für bewusstSEIN](https://eyupbahar.com/projekte/raum-fuer-bewusstsein/)
 
 ## Kontakt
 
