@@ -27,5 +27,8 @@
     "@iconify-json/simple-icons": "^1.2.101",
     "typescript": "^6.0.3",
     "yaml": "^2.9.1"
+  },
+  "overrides": {
+    "domutils": "^4.1.0"
   }
 }
